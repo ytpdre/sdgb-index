@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sdgb-index · 离线镜像索引</title>
+<style>
+:root{--fg:#1f2328;--muted:#6a737d;--line:#e3e6ea;--acc:#2f6fed;--bg:#fff;--code:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--muted:#9aa4b2;--line:#2a2f36;--acc:#6ea8ff;--bg:#15181c;--code:#1d212d}}
+*{box-sizing:border-box}
+body{margin:0;padding:56px 20px;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:24px;margin:0 0 8px}
+p.sub{color:var(--muted);margin:0 0 28px}
+a.card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;text-decoration:none;color:var(--fg);transition:.15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-1px)}
+a.card b{display:block;font-size:15.5px;margin-bottom:3px;color:var(--acc)}
+a.card span{color:var(--muted);font-size:13.5px}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>sdgb-index</h1>
+<p class="sub">离线镜像与静态资源索引，不依赖原始站点。</p>
+
+<a class="card" href="./network/">
+  <b>深夜食堂 · 全站离线镜像</b>
+  <span>lemonno.xyz 的完整静态副本：130 个页面、站内资源本地化，静态资源经多镜像交叉兜底。</span>
+</a>
+
+<a class="card" href="./id/">
+  <b>舞萌DX · 收藏品查询</b>
+  <span>收藏品数据与卡面浏览。</span>
+</a>
+
+<a class="card" href="./network/_net/downloads.html">
+  <b>大文件下载 · SEGA_Alls.zip</b>
+  <span>约 324 MB，分 11 片存放于 Releases，附合并命令与 SHA-256 校验。</span>
+</a>
+
+<a class="card" href="./ogk-offline-hardening/">
+  <b>WebGL 离线加固研究</b>
+  <span>大站离线镜像的分片托管、代理兜底与验收记录。</span>
+</a>
+
+<footer>
+静态托管于 GitHub Pages。页面资源通过 gh-proxy / jsDelivr 多镜像回退；大文件走 GitHub Releases。
+</footer>
+</div>
+</body>
+</html>
