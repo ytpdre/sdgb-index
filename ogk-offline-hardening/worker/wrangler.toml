@@ -1,0 +1,11 @@
+name = "ogk-gh-proxy"
+main = "gh-proxy-worker.js"
+compatibility_date = "2025-01-01"
+
+# 免费计划够用；若担心日额度，可在 Dashboard 设置用量告警。
+workers_dev = true
+
+[vars]
+# 只允许代理本站所需仓库，避免被当成通用翻墙代理刷额度
+ALLOW = "ytpdre/ogk,ytpdre/ogk-p-a-g-e-s"
+CACHE_TTL = "86400"

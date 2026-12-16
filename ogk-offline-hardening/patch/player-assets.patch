@@ -1,0 +1,102 @@
+--- build/pages/player-assets.mjs	2026-12-16 04:28:22.000000000 +0800
++++ build/pages/player-assets.next.mjs	2026-12-16 09:19:32.000000000 +0800
+@@ -748,7 +748,11 @@
+   const RAW = 'https://raw.githubusercontent.com/' + PAGES + '/main/asset-index.json';
+   // gh-proxy 类镜像站（实测对本仓库 Release 返回 Range 206 且带 CORS），按健康度动态排序。
+   // ghproxy.net / gh-proxy.net 实测对 Release 分片不返回 206 或无 CORS，不纳入传输层。
+-  const ACC = [
++  // 自建 Cloudflare Workers 版 gh-proxy（可选）：globalThis.__OGK_SELF__ 有值时作为第一优先级，
++  // 公共镜像站降为备用。部署包见 output/ogk-worker/。
++  const SELF_RAW = String(globalThis.__OGK_SELF__ || '').trim();
++  const SELF = SELF_RAW ? (SELF_RAW.endsWith('/') ? SELF_RAW : SELF_RAW + '/') : '';
++  const ACC_BASE = [
+     'https://gh.acmsz.top/',
+     'https://gh-proxy.com/',
+     'https://gh.monlor.com/',
+@@ -757,6 +761,7 @@
+     'https://v6.gh-proxy.com/',
+     'https://cdn.gh-proxy.com/'
+   ];
++  const ACC = SELF ? [SELF].concat(ACC_BASE) : ACC_BASE;
+   const PROXIES = globalThis.__OGK_SRC__ || ACC.map(p => p + REPO).concat([REPO]);
+   const IDX_SRC = globalThis.__OGK_IDX__ || ACC.slice(0, 6).map(p => p + RAW).concat([
+     'https://cdn.jsdelivr.net/gh/' + PAGES + '@main/asset-index.json',
+@@ -805,7 +810,53 @@
+     // sizes 是按分片序号排列的大小数组，必须先用分片名数组定位序号，
+     // 否则末尾不足 4 MB 的块会被当成满块请求，触发 206 短响应判定失败。
+     const i = shardNames ? shardNames.indexOf(shard) : -1;
+-    return i >= 0 && shardSizes && typeof shardSizes[i] === 'number' ? shardSizes[i] : 0;
++    if (i >= 0 && shardSizes && typeof shardSizes[i] === 'number') return shardSizes[i];
++    // 增量分片也要能算出总长度，否则末尾块按满 4MB 请求会报分块长度不符。
++    const j = extraNames ? extraNames.indexOf(shard) : -1;
++    return j >= 0 && extraSizes && typeof extraSizes[j] === 'number' ? extraSizes[j] : 0;
++  }
++
++  // 增量索引 asset-index.extra.json：补漏资源放同一 release 的新分片，无需重打主分片。
++  // 结构 { v, shards: [...], sizes: [...], files: { path: [shardIdx, off, size] } }
++  let extraFiles = null, extraNames = null, extraSizes = null, extraPromise = null;
++  function extraIndex() {
++    if (extraFiles) return Promise.resolve(extraFiles);
++    if (!extraPromise) {
++      extraPromise = (async () => {
++        const srcs = [
++          new URL('asset-index.extra.json', location.href).href,
++          'https://cdn.jsdelivr.net/gh/' + PAGES + '@main/asset-index.extra.json',
++          'https://raw.githubusercontent.com/' + PAGES + '/main/asset-index.extra.json'
++        ];
++        for (const src of srcs) {
++          try {
++            const r = await orig(src, { cache: 'default', credentials: 'omit' });
++            if (!r.ok) continue;
++            const v = await r.json();
++            if (v && v.files && v.shards && v.sizes) {
++              extraFiles = v.files; extraNames = v.shards; extraSizes = v.sizes;
++              return extraFiles;
++            }
++          } catch (e) {}
++        }
++        return null;
++      })().catch(() => null);
++    }
++    return extraPromise;
++  }
++
++  // 增量分片名要并入主分片表，否则 ent[0] 会按主索引下标解析到错误的分片。
++  function adoptExtra(e) {
++    const name = extraNames[e[0]];
++    shardNames = shardNames || [];
++    shardSizes = shardSizes || [];
++    let gi = shardNames.indexOf(name);
++    if (gi < 0) {
++      gi = shardNames.length;
++      shardNames.push(name);
++      shardSizes.push(extraSizes[e[0]]);
++    }
++    return [gi, e[1], e[2]];
+   }
+   async function fetchRange(base, shard, start, end, want, signal, timeoutMs) {
+     const ctl = new AbortController();
+@@ -910,6 +961,23 @@
+       if (coded) ent = idx.files[coded[1]];
+     }
+     if (!ent) {
++      const ex = await extraIndex();
++      if (ex) {
++        let e2 = ex[path];
++        if (!e2) {
++          const c2 = path.match(/^(.*)-br-([a-f0-9]{24})$/);
++          if (c2) e2 = ex[c2[1]];
++        }
++        if (e2) ent = adoptExtra(e2);
++      }
++    }
++    if (!ent) {
++      // 真实游玩时收集清单外漏项，便于后续补抓进增量索引。
++      try {
++        const m = globalThis.__OGK_MISS__ = globalThis.__OGK_MISS__ || new Set();
++        m.add(path);
++        if (typeof globalThis.__OGK_MISS_SINK__ === 'function') globalThis.__OGK_MISS_SINK__(path);
++      } catch (e) {}
+       try {
+         const d = (location.pathname || new URL(location.href).pathname).replace(/[^/]*$/, '');
+         const abs = new URL(url, location.href);

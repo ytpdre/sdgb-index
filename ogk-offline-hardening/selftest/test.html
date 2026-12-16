@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>ogk patch mock test</title>
+<style>body{background:#111;color:#ddd;font:13px/1.5 monospace}</style>
+</head>
+<body>
+<!-- player-assets.mjs 顶层需要的 DOM 骨架 -->
+<div id="song-load"><span>loading</span></div>
+<div id="song-retry">retry</div>
+<pre id="result">RUNNING</pre>
+
+<script>
+  // 覆盖索引源与资源源，全部指向本地 mock server
+  window.__OGK_IDX__ = [location.origin + '/asset-index.json'];
+  window.__OGK_SRC__ = [location.origin + '/'];
+  window.__OGK_SELF__ = location.origin + '/';
+  window.__OGK_TEST__ = { logs: [] };
+</script>
+
+<script type="module">
+const out = [];
+const push = (s) => { out.push(s); document.getElementById('result').textContent = out.join('\n'); };
+
+async function sha(buf) {
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+
+try {
+  await import('./player-assets.next.mjs');
+  push('[ok] player-assets.next.mjs 已加载');
+
+  // 1) 主索引命中
+  const r1 = await fetch('Build/parts/mock-main');
+  const b1 = new Uint8Array(await r1.arrayBuffer());
+  const head1 = new TextDecoder().decode(b1.slice(0, 16));
+  const ok1 = r1.status === 200 && b1.length === 4096 && head1 === 'OGKMAINHEADER000';
+  push(`[${ok1 ? 'PASS' : 'FAIL'}] 主索引命中: status=${r1.status} len=${b1.length} head=${head1}`);
+
+  // 2) 增量索引命中（主索引里没有 sound/mock-extra.mp3）
+  const r2 = await fetch('sound/mock-extra.mp3');
+  const b2 = new Uint8Array(await r2.arrayBuffer());
+  const head2 = new TextDecoder().decode(b2.slice(0, 16));
+  const ok2 = r2.status === 200 && b2.length === 2048 && head2 === 'OGKEXTRAHEADER00';
+  push(`[${ok2 ? 'PASS' : 'FAIL'}] 增量索引命中: status=${r2.status} len=${b2.length} head=${head2}`);
+
+  // 3) 两份索引都没有 → 应记入漏项集合
+  let st3 = 0;
+  try {
+    const r3 = await fetch('sound/not-in-any-index.mp3');
+    st3 = r3.status;
+  } catch (e) {
+    st3 = 'threw:' + e.name;
+  }
+  const miss = globalThis.__OGK_MISS__ instanceof Set ? Array.from(globalThis.__OGK_MISS__) : [];
+  const ok3 = miss.includes('sound/not-in-any-index.mp3');
+  push(`[${ok3 ? 'PASS' : 'FAIL'}] 漏项记录: status=${st3} miss=${JSON.stringify(miss)}`);
+
+  // 4) Range 请求应回 206 且带 content-range
+  const r4 = await fetch('Build/parts/mock-main', { headers: { Range: 'bytes=0-1023' } });
+  const b4 = new Uint8Array(await r4.arrayBuffer());
+  const cr = r4.headers.get('content-range') || '';
+  const ok4 = r4.status === 206 && b4.length === 1024 && cr.startsWith('bytes 0-1023/4096');
+  push(`[${ok4 ? 'PASS' : 'FAIL'}] Range 206: status=${r4.status} len=${b4.length} content-range=${cr}`);
+
+  const allPass = ok1 && ok2 && ok3 && ok4;
+  push((allPass ? 'ALL_PASS' : 'HAS_FAIL') + ' sha=' + (await sha(b1)));
+  document.title = allPass ? 'ALL_PASS' : 'HAS_FAIL';
+} catch (e) {
+  push('[ERR] ' + e.name + ': ' + e.message);
+  document.title = 'ERR';
+}
+</script>
+</body>
+</html>
