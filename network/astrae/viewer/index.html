@@ -156,13 +156,19 @@ window.__AS_MOD = function (rel, hi) {
   import(window.__AS.hosts[hi] + encodeURI(window.__AS.norm(rel))).catch(function () { window.__AS_MOD(rel, hi + 1); });
 };
 window.__AS_IMPORTMAP = function (rel) {
-  document.write('<script>__AS_IMPORTMAP('viewer/vendor/three.module.min.js')</script>
+  var el = document.createElement('script');
+  el.type = 'importmap';
+  el.textContent = JSON.stringify({ imports: { three: window.__AS.abs(rel) } });
+  document.head.appendChild(el);
+};
+
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio · Astrae</title>
 <script>try{const t=localStorage.getItem('astrae-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script>__AS_CSS(['ui/theme.css?v=10','viewer/studio.css?v=44'])</script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/three-addons/"}}</script>
+<script>__AS_IMPORTMAP('viewer/vendor/three.module.min.js')</script>
 <style>/* Hosted build */#group-sources{display:none!important}</style>
 <meta name="robots" content="noindex,nofollow">
 </head>
