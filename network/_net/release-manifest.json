@@ -1,0 +1,83 @@
+{
+  "name": "SEGA_Alls.zip",
+  "size": 339625357,
+  "sha256": "4ab257d9d07ae396acfd7b6c95456e0999c91f7c46f3feb2c76405bbfd4ceb5f",
+  "release": {
+    "tag": "network-assets-v1",
+    "page": "https://github.com/ytpdre/sdgb-index/releases/tag/network-assets-v1",
+    "asset_url_prefix": "https://github.com/ytpdre/sdgb-index/releases/download/network-assets-v1/"
+  },
+  "merge": {
+    "linux": "cat SEGA_Alls.zip.part* > SEGA_Alls.zip",
+    "windows": "copy /b part01+part02+...+part11 SEGA_Alls.zip"
+  },
+  "mirror_prefixes": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/",
+    "https://gh-proxy.org/",
+    "https://v6.gh-proxy.com/",
+    "https://gh.jsdelivr.fyi/",
+    "https://github.fxxk.dedyn.io/",
+    "https://ghps.cc/",
+    ""
+  ],
+  "part_size": 33554432,
+  "parts": [
+    {
+      "name": "SEGA_Alls.zip.part01",
+      "size": 33554432,
+      "sha256": "bfcae8f5d2f9bd6541d6553aa7811ca48e565d64dfdbf260934849c6894d3c5c"
+    },
+    {
+      "name": "SEGA_Alls.zip.part02",
+      "size": 33554432,
+      "sha256": "012b0f13b42cd4669395a48bc9922a89db5b54deb2c024a1f7d5ed681049cd2f"
+    },
+    {
+      "name": "SEGA_Alls.zip.part03",
+      "size": 33554432,
+      "sha256": "478302cd0e3abdce410da43664ad880b8b19b17d135121bcebca5a20ef78d960"
+    },
+    {
+      "name": "SEGA_Alls.zip.part04",
+      "size": 33554432,
+      "sha256": "ca8bf817b65413eef614e463009ef9e0f21e8586e4e0c287bc15c923ab7c76ab"
+    },
+    {
+      "name": "SEGA_Alls.zip.part05",
+      "size": 33554432,
+      "sha256": "9067d2af1d3491699d5ee1cb20e5383fcd7f8dd5aed8ba5df84a6cb6656b343d"
+    },
+    {
+      "name": "SEGA_Alls.zip.part06",
+      "size": 33554432,
+      "sha256": "5372c58b31ca57cc054be00fb9d715397b670e22e3fb4d7d9e054d1885ddc0b9"
+    },
+    {
+      "name": "SEGA_Alls.zip.part07",
+      "size": 33554432,
+      "sha256": "11b8f2b9dc398ea758b5e996d87963355536d682466b3fd8d2d55c7e4e82e893"
+    },
+    {
+      "name": "SEGA_Alls.zip.part08",
+      "size": 33554432,
+      "sha256": "17f94e28a82f22ff9d789bb70466a961ece5d9050919b4e82782ea262ecb25fe"
+    },
+    {
+      "name": "SEGA_Alls.zip.part09",
+      "size": 33554432,
+      "sha256": "d1618dff1e6de3be2a8d0d858021e1f45c0b70ae1dd540e4f318dd73638b4eb4"
+    },
+    {
+      "name": "SEGA_Alls.zip.part10",
+      "size": 33554432,
+      "sha256": "08f3f85d8ffdf260ffff159a991e16296efbe504b3e9f54196c84ca396eede0b"
+    },
+    {
+      "name": "SEGA_Alls.zip.part11",
+      "size": 4081037,
+      "sha256": "e31d3665e5c031decef38aa0ed7db339d56b6cb4bc2be9f284ab853be73c92ac"
+    }
+  ],
+  "why_split": "GitHub 单文件硬限 100MB，Pages 站点上限 1GB 且不支持 LFS；大文件放 Releases，网页放 Pages"
+}
