@@ -1,5 +1,5 @@
 /* sdgb-index/network 多镜像兜底 Service Worker（同源优先） */
-const VER = 'net-v4';
+const VER = 'net-v3';
 const CACHE = VER + '::assets';
 const MIRRORS = [
  "https://gh-proxy.com/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network/",
@@ -71,21 +71,7 @@ function avatarFallback(req) {
   });
 }
 
-self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil((async () => {
-    try {
-      const base = self.registration.scope;
-      const r = await fetch(base + '_net/pages.json', { cache: 'no-store' });
-      if (!r.ok) return;
-      const list = await r.json();
-      const cache = await caches.open(CACHE);
-      const q = list.slice();
-      const w = async () => { while (q.length) { const rel = q.shift(); try { const u = base + rel; if (await cache.match(u)) continue; const res = await fetch(u); if (res && res.ok) await cache.put(u, res); } catch (_) {} } };
-      await Promise.all([w(), w(), w(), w()]);
-    } catch (_) {}
-  })());
-});
+self.addEventListener('install', e => { self.skipWaiting(); });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
@@ -112,29 +98,12 @@ self.addEventListener('fetch', e => {
   if (!req.url.startsWith(scope)) return;
   let rel = decodeURIComponent(req.url.slice(scope.length).split('?')[0].split('#')[0]);
   if (!rel) rel = 'index.html';
-  if (rel.startsWith('_net/')) return;
+  if (/^_net\/(sw|boot|mirrors|pages)/.test(rel)) return;
 
   // 静态站不存在的 PHP 接口：直接给空结果，避免 404 与加载卡顿
   if (rel.indexOf('action/') === 0) {
     e.respondWith(new Response('{"code":0,"msg":"offline mirror","data":[]}', { status: 200,
       headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } }));
-    return;
-  }
-
-  if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      try {
-        const res = await fetch(req);
-        if (res && res.ok) { try { await cache.put(req, res.clone()); } catch (_) {} }
-        return res;
-      } catch (_) {
-        const hit = await cache.match(req, { ignoreSearch: true });
-        if (hit) return hit;
-        const idx = await cache.match(scope + 'index.html', { ignoreSearch: true });
-        return idx || new Response('<!doctype html><meta charset="utf-8"><title>offline</title><p>page not cached yet</p>', { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
-      }
-    })());
     return;
   }
 
