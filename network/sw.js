@@ -78,6 +78,11 @@ self.addEventListener('fetch', e => {
   let rel = decodeURIComponent(req.url.slice(scope.length).split('?')[0].split('#')[0]);
   if (!rel) rel = 'index.html';
   if (rel.startsWith('_net/')) return;
+  if (rel.indexOf('action/') === 0) {
+    e.respondWith(new Response('{"code":0,"msg":"offline mirror","data":[]}', { status: 200,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } }));
+    return;
+  }
   if (!ASSET_RE.test(rel)) return;          // HTML/XML 由 Pages 直供
   if (req.headers.get('range')) return;     // Range 请求交回同源
   e.respondWith((async () => {

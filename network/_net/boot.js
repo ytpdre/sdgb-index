@@ -17,9 +17,9 @@
   var base = s && s.src ? s.src.replace(/_net\/boot\.js.*$/, '') : location.href.replace(/[^\/]*$/, '');
   window.__NET_BASE__ = base;
   window.__NET_MIRRORS__ = MIRRORS;
-  window.__NET_TAG__ = 'net-v1';
+  window.__NET_TAG__ = 'net-v2';
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register(base + '_net/sw.js', { scope: base }).then(function (reg) {
+  navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
     var once = 'netReloaded_' + window.__NET_TAG__;
     try {
       if (sessionStorage.getItem(once)) return;
