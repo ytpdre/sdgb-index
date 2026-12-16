@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+xmlns:content="http://purl.org/rss/1.0/modules/content/"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+xmlns:atom="http://www.w3.org/2005/Atom"
+xmlns:wfw="http://wellformedweb.org/CommentAPI/">
+<channel>
+<title>深夜不开门的深夜食堂 - 开心版</title>
+<link>../../../tag/开心版/index.html</link>
+<atom:link href="index.html" rel="self" type="application/rss+xml" />
+<language>zh-CN</language>
+<description></description>
+<lastBuildDate>Fri, 29 Aug 2025 14:17:00 +0800</lastBuildDate>
+<pubDate>Fri, 29 Aug 2025 14:17:00 +0800</pubDate>
+<item>
+<title>宝塔开心版去广告</title>
+<link>../../../archives/39.html</link>
+<guid>../../../archives/39.html</guid>
+<pubDate>Fri, 29 Aug 2025 14:17:00 +0800</pubDate>
+<dc:creator>Lemonno</dc:creator>
+<category><![CDATA[默认分类]]></category>
+<description><![CDATA[水一篇blog吧宝塔开心版的广告放在了/www/server/panel/BTPanel/static/js/bt.js里面，打开js文件，把里面const config下的links改成下面的...]]></description>
+<content:encoded xml:lang="zh-CN"><![CDATA[
+<p>水一篇blog吧</p><p>宝塔开心版的广告放在了<code>/www/server/panel/BTPanel/static/js/bt.js</code>里面，打开js文件，把里面const config下的links改成下面的样子。</p><pre><code>  links: {
+    top: [
+    ],
+    left: [
+    ],
+    footer: [
+    ]
+  }</code></pre><p>然后保存再重启面板，下面的广告就没有了</p><p><img src="../../../usr/uploads/2025/08/1552785240.png" alt="image.png" title="image.png"></p><p>如果发现还是有广告，可以试试清楚浏览器缓存再试。</p><p>当然你也可以选择更快速的方法，直接安装没有广告的开心版宝塔</p><p><a href="https://bt.sb/bbs/thread-25728-1-1.html">https://bt.sb/bbs/thread-25728-1-1.html</a></p>
+]]></content:encoded>
+<slash:comments>0</slash:comments>
+<comments>../../../archives/39.html</comments>
+<wfw:commentRss>archives/39.html</wfw:commentRss>
+</item>
+</channel>
+</rss>

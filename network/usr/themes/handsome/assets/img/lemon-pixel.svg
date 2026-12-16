@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chapter 05 — a 4 px vaporwave interpretation of the original lemon.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" shape-rendering="crispEdges" role="img" aria-label="Pixel vaporwave lemon">
+  <defs>
+    <!-- The fruit keeps the source artwork's high-left shoulder and heavy lower-right body. -->
+    <path id="fruit" d="M36 28H48V24H72V28H88V32H100V36H108V44H116V52H120V64H124V80H128V92H124V100H120V108H112V112H104V116H80V120H64V116H52V112H44V108H40V104H36V100H32V92H28V84H24V72H28V64H24V52H28V44H24V36H28V32H36Z"/>
+    <filter id="sunset-glow" x="-32%" y="-32%" width="164%" height="164%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sunset-core" x="-24%" y="-24%" width="148%" height="148%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- A warm glow follows the lemon itself without adding a separate sun behind it. -->
+  <g aria-hidden="true">
+    <use href="#fruit" fill="#FF8A3D" opacity=".42" filter="url(#sunset-glow)"/>
+    <use href="#fruit" fill="#FFB71B" opacity=".58" filter="url(#sunset-core)"/>
+  </g>
+
+  <!-- Restrained cyan/magenta registration echoes create the vaporwave edge. -->
+  <use href="#fruit" fill="#01CDFE" transform="translate(-4 -4)"/>
+  <use href="#fruit" fill="#FF71CE" transform="translate(4 4)"/>
+
+  <!-- Curved stem, digitised from the source artwork's upper-left hook. -->
+  <path fill="#757F3E" d="M16 12H20V20H24V24H28V28H32V32H36V36H32V40H28V36H24V32H20V28H16V24H12V16H16Z"/>
+  <rect x="16" y="16" width="4" height="8" fill="#94A61D"/>
+
+  <!-- Narrow green peel/leaf structure running down the source lemon's left side. -->
+  <path fill="#757F3E" d="M20 28H28V32H32V44H36V68H32V84H28V92H24V100H20V108H16V104H12V96H8V88H4V80H0V64H4V52H8V44H12V36H16V32H20Z"/>
+  <path fill="#94A61D" d="M20 32H24V40H20V48H16V60H12V76H16V88H20V100H16V96H12V92H8V84H4V76H0V64H4V52H8V44H12V36H20Z"/>
+
+  <!-- Main lemon body. Its stepped contour follows the original SVG rather than a generic oval. -->
+  <use href="#fruit" fill="#FCC219"/>
+
+  <!-- Orange underside follows the original diagonal shadow from left-middle to lower-right. -->
+  <path fill="#F7932A" d="M28 64H32V76H36V84H40V92H48V96H56V100H68V104H80V108H104V104H116V100H120V96H124V104H120V108H116V112H108V116H80V120H64V116H52V112H44V108H40V104H36V100H32V92H28V84H24V72H28Z"/>
+  <path fill="#E57931" d="M44 100H56V104H68V108H84V112H104V108H116V104H120V108H116V112H108V116H80V120H64V116H52V112H44Z"/>
+
+  <!-- Low-opacity horizon bars evoke the stripes of a vaporwave sunset. -->
+  <path fill="#FF78BD" opacity=".38" d="M28 76H120V80H28ZM32 88H124V92H32ZM44 100H120V104H44Z"/>
+
+  <!-- Cream highlight occupies the same upper shoulder as the source artwork. -->
+  <path fill="#FFEBC9" d="M56 32H68V36H76V40H84V44H88V48H84V52H76V48H68V44H56V40H52V36H56Z"/>
+  <rect x="56" y="32" width="12" height="4" fill="#FFF6E5"/>
+
+  <!-- Sparse peel pixels add texture without changing the reference silhouette. -->
+  <rect x="40" y="52" width="4" height="4" fill="#FFE06A"/>
+  <rect x="48" y="68" width="4" height="4" fill="#E9AD24"/>
+  <rect x="72" y="60" width="4" height="4" fill="#E9AD24"/>
+  <rect x="96" y="56" width="4" height="4" fill="#FFE06A"/>
+  <rect x="104" y="76" width="4" height="4" fill="#DB891F"/>
+  <rect x="60" y="88" width="4" height="4" fill="#F6B51D"/>
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - 收藏品查询</title>
+<link>../../../../tag/收藏品查询/index.html</link>
+<description></description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/41.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/41.html">
+<title>舞萌DX收藏品查询</title>
+<link>../../../../archives/41.html</link>
+<dc:date>2025-08-29T19:15:00+08:00</dc:date>
+<description>搓了一个舞萌DX收藏品查询的网站，或许能帮上什么忙https://sdgb.lemonno.xyz/</description>
+</item>
+</rdf:RDF>

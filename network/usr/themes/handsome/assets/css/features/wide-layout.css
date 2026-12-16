@@ -1,0 +1,86 @@
+/* Keep the boxed layout spacious on wide screens without making it full-width. */
+@media (min-width: 1440px) {
+    .app.container {
+        width: calc(100% - 96px);
+        max-width: 1760px;
+    }
+
+    /* The original pseudo-element uses width: inherit, which can shrink to a floated column. */
+    #alllayout.app.container::before {
+        right: 0;
+        left: 0;
+        width: auto;
+    }
+
+    .app.container .app-aside,
+    .app.container .app-header {
+        max-width: 1760px;
+    }
+}
+
+.home-pagination {
+    display: block;
+}
+
+.home-load-status .infinite-scroll-error {
+    display: none;
+}
+
+.home-load-status .home-load-retry,
+.home-load-status .home-load-fallback {
+    margin-top: 6px;
+}
+
+#footer.home-footer-moved {
+    display: none;
+}
+
+/* 注意：不要给 .navi-wrap 加 position:relative——#left_footer 和
+   .aside-site-footer 都是 absolute，基准必须是固定的 #aside 本体
+   （aside-fix 下为 fixed/sticky）。若基准落到会滚动的 navi-wrap 上，
+   页脚会锚在滚动内容里，nav 一长就叠在菜单上。 */
+
+.text-ellipsis.aside-site-footer {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.text-ellipsis.aside-site-footer {
+    overflow: visible;
+    white-space: normal;
+}
+
+.navbar-brand.text-lt {
+    text-align: center;
+}
+
+.navbar-brand.text-lt .hidden-folded.m-l-xs {
+    margin-left: 0 !important;
+}
+
+.app-aside-fix #aside #left_footer.home-footer-above {
+    bottom: calc(var(--aside-site-footer-height, 0px) + 20px) !important;
+}
+
+@media (max-width: 767px) {
+    .text-ellipsis.aside-site-footer {
+        position: static;
+    }
+}
+
+@media (min-width: 768px) {
+    .app-aside-folded .text-ellipsis.aside-site-footer {
+        display: none;
+    }
+
+    .app-aside-folded #left_footer.home-footer-above {
+        bottom: 0 !important;
+    }
+}

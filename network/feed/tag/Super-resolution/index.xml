@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+xmlns:content="http://purl.org/rss/1.0/modules/content/"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+xmlns:atom="http://www.w3.org/2005/Atom"
+xmlns:wfw="http://wellformedweb.org/CommentAPI/">
+<channel>
+<title>深夜不开门的深夜食堂 - Super-resolution</title>
+<link>../../../tag/Super-resolution/index.html</link>
+<atom:link href="index.html" rel="self" type="application/rss+xml" />
+<language>zh-CN</language>
+<description></description>
+<lastBuildDate>Sat, 29 Aug 2026 15:11:32 +0800</lastBuildDate>
+<pubDate>Sat, 29 Aug 2026 15:11:32 +0800</pubDate>
+<item>
+<title>RealCUGAN 网页端超·分辨率</title>
+<link>../../../archives/RealCUGAN.html</link>
+<guid>../../../archives/RealCUGAN.html</guid>
+<pubDate>Sat, 29 Aug 2026 15:11:32 +0800</pubDate>
+<dc:creator>Lemonno</dc:creator>
+<category><![CDATA[默认分类]]></category>
+<description><![CDATA[因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。你可以在博...]]></description>
+<content:encoded xml:lang="zh-CN"><![CDATA[
+<p>因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。</p><p>在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。</p><p>你可以在博客左侧边栏的其他工具中找到，或者直接点这里</p><p><a href="https://realcugan.lemonno.xyz/">RealCUGAN 超·分辨率</a></p><p><img src="../../../usr/uploads/2026/08/533522663.png" alt="请输入图片描述" title="请输入图片描述"></p><p>为什么要写这个呢，因为该死的咕咕噜到现在都不愿意收录我的这个站，提交了很多次也改了seo也不收录</p><blockquote>網頁未編入索引：<strong>已檢索 - 目前尚未建立索引</strong></blockquote><p>所以就只能这里来<del>引流</del>了</p><p>在线网站：<a href="https://realcugan.lemonno.xyz">https://realcugan.lemonno.xyz</a></p><p>本作仓库：<a href="https://github.com/lemonno2333/realcugan-ncnn-webassembly">https://github.com/lemonno2333/realcugan-ncnn-webassembly</a></p><p>原作仓库：<a href="https://github.com/hanFengSan/realcugan-ncnn-webassembly">https://github.com/hanFengSan/realcugan-ncnn-webassembly</a></p>
+]]></content:encoded>
+<slash:comments>1</slash:comments>
+<comments>../../../archives/RealCUGAN.html</comments>
+<wfw:commentRss>archives/RealCUGAN.html</wfw:commentRss>
+</item>
+</channel>
+</rss>

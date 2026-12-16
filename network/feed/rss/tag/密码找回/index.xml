@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - 密码找回</title>
+<link>../../../../tag/密码找回/index.html</link>
+<description></description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/17.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/17.html">
+<title>增霸卡v7免密码切换保护模式不完全指北</title>
+<link>../../../../archives/17.html</link>
+<dc:date>2025-08-19T20:34:00+08:00</dc:date>
+<description>不多废话，直接进入正题。首先来到增霸卡Windows软件目录下。然后下载由huzpsb制作的增霸卡密码找回工具，放入根目录内，然后运行，点击patch进行修补。随后运行网络主控端(LxMaster.exe)程序，点击左上角等待登录，直到想要控制的电脑全部上线后，点击完成登录在上方选择远程控制，并勾选需要修改配置的电脑，点击组合设置，在弹出的窗口中设置操作类型为“永久写入”，点击确定后，重启对应电脑即可。如果你想要知道机房增霸卡的密码具体是多少，可以看看这个博客请勿将此方法用于非法用途，操作前请确保您有对应设备的操作管理权，严禁危害计算机安全！此教程不保证不会对设备造成损坏，请三思而后行</description>
+</item>
+</rdf:RDF>

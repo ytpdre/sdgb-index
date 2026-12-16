@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/JavaScript/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - JavaScript</title>
+<subtitle type="text"></subtitle>
+<updated>2025-08-29T14:17:00+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/JavaScript/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[宝塔开心版去广告]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/39.html" />
+<id>../../../../archives/39.html</id>
+<updated>2025-08-29T14:17:00+08:00</updated>
+<published>2025-08-29T14:17:00+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[水一篇blog吧宝塔开心版的广告放在了/www/server/panel/BTPanel/static/js/bt.js里面，打开js文件，把里面const config下的links改成下面的...]]></summary>
+<content type="html" xml:base="../../../../archives/39.html" xml:lang="zh-CN"><![CDATA[
+<p>水一篇blog吧</p><p>宝塔开心版的广告放在了<code>/www/server/panel/BTPanel/static/js/bt.js</code>里面，打开js文件，把里面const config下的links改成下面的样子。</p><pre><code>  links: {
+    top: [
+    ],
+    left: [
+    ],
+    footer: [
+    ]
+  }</code></pre><p>然后保存再重启面板，下面的广告就没有了</p><p><img src="../../../../usr/uploads/2025/08/1552785240.png" alt="image.png" title="image.png"></p><p>如果发现还是有广告，可以试试清楚浏览器缓存再试。</p><p>当然你也可以选择更快速的方法，直接安装没有广告的开心版宝塔</p><p><a href="https://bt.sb/bbs/thread-25728-1-1.html">https://bt.sb/bbs/thread-25728-1-1.html</a></p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/39.html" thr:count="0" />
+<link rel="replies" type="application/atom+xml" href="archives/39.html" thr:count="0"/>
+</entry>
+</feed>

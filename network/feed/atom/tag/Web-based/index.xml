@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/Web-based/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - Web-based</title>
+<subtitle type="text"></subtitle>
+<updated>2026-08-29T15:11:32+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/Web-based/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[RealCUGAN 网页端超·分辨率]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/RealCUGAN.html" />
+<id>../../../../archives/RealCUGAN.html</id>
+<updated>2026-08-29T15:11:32+08:00</updated>
+<published>2026-08-29T15:11:32+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。你可以在博...]]></summary>
+<content type="html" xml:base="../../../../archives/RealCUGAN.html" xml:lang="zh-CN"><![CDATA[
+<p>因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。</p><p>在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。</p><p>你可以在博客左侧边栏的其他工具中找到，或者直接点这里</p><p><a href="https://realcugan.lemonno.xyz/">RealCUGAN 超·分辨率</a></p><p><img src="../../../../usr/uploads/2026/08/533522663.png" alt="请输入图片描述" title="请输入图片描述"></p><p>为什么要写这个呢，因为该死的咕咕噜到现在都不愿意收录我的这个站，提交了很多次也改了seo也不收录</p><blockquote>網頁未編入索引：<strong>已檢索 - 目前尚未建立索引</strong></blockquote><p>所以就只能这里来<del>引流</del>了</p><p>在线网站：<a href="https://realcugan.lemonno.xyz">https://realcugan.lemonno.xyz</a></p><p>本作仓库：<a href="https://github.com/lemonno2333/realcugan-ncnn-webassembly">https://github.com/lemonno2333/realcugan-ncnn-webassembly</a></p><p>原作仓库：<a href="https://github.com/hanFengSan/realcugan-ncnn-webassembly">https://github.com/hanFengSan/realcugan-ncnn-webassembly</a></p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/RealCUGAN.html" thr:count="1" />
+<link rel="replies" type="application/atom+xml" href="archives/RealCUGAN.html" thr:count="1"/>
+</entry>
+</feed>

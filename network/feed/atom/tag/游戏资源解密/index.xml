@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/游戏资源解密/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - 游戏资源解密</title>
+<subtitle type="text"></subtitle>
+<updated>2025-08-23T21:25:00+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/游戏资源解密/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[maimaiDX游戏资源解密教程]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/35.html" />
+<id>../../../../archives/35.html</id>
+<updated>2025-08-23T21:25:00+08:00</updated>
+<published>2025-08-23T21:25:00+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[我们将对的游戏音频资源和图像资源进行解密音频资源在\Sinmai_Data\StreamingAssets\A000\SoundData目录下，你会看到以.acb结尾的文件，这些就是游戏内的音频...]]></summary>
+<content type="html" xml:base="../../../../archives/35.html" xml:lang="zh-CN"><![CDATA[
+<p>我们将对的游戏音频资源和图像资源进行解密</p><h1>音频资源</h1><p>在<code>\Sinmai_Data\StreamingAssets\A000\SoundData</code>目录下，你会看到以.acb结尾的文件，这些就是游戏内的音频文件</p><ul><li>Mai2Cue.acb：这是游戏BGM的文件，你可以在这里找到游戏内所有的背景音乐</li><li>musicXXXXXXXX.acb：这是游戏内歌曲的文件</li><li>Voice_Partner_000xxxxx：这是游戏内旅行伙伴的语音文件</li></ul><p>此时你需要三个软件来实现对上述文件的解密</p><p><a href="https://github.com/LazyBone152/ACE">ACE</a>：用来对歌曲和语音进行解密（此工具也能对BGM进行解密，但大部分BGM文件会出现严重的失真效果）</p><p><a href="https://github.com/vgmstream/vgmstream">vgmstream</a>：对BGM进行解密</p><p><a href="https://sourceforge.net/projects/vgmtoolbox/files/vgmtoolbox/VGMToolbox%20r1040/vgmtoolbox_bin_r1040.7z/download">vgmtoolbox</a>：拆分BGM文件</p><h2>BGM解密</h2><p>首先打开vgmtoolbox，在左侧找到Misc.Tools-Extraction Tools-Streams-CRI ADX Extractor，然后将Mai2Cue.acb拖入窗口右侧的CRI ADX Extractor进行拆分</p><p><img src="../../../../usr/uploads/2025/08/3599040254.png" alt="image.png" title="image.png"></p><p>拆分完成后，在你的Mai2Cue.acb的目录下找到生成的Mai2Cue_ADXs文件夹，里面会存放有Mai2Cue开头，adx结尾的音频文件，此时在vgmstream-win目录下打开CMD或者Powershell，键入<code>vgmstream-cli [你的adx文件路径]</code>Powershell需要使用<code>.\vgmstream-cli</code>。</p><p><img src="../../../../usr/uploads/2025/08/1898880943.png" alt="image.png" title="image.png"></p><p>运行过后，你就能在adx文件目录下找到.wav结尾的音频文件。</p><h2>乐曲/旅行伙伴音频解密</h2><p>首先打开ACE，再将你需要解密的acb文件拖入程序窗口就能完成解密</p><p><img src="../../../../usr/uploads/2025/08/4214423064.png" alt="image.png" title="image.png"></p><h1>图像资源</h1><p>首先下载<a href="https://github.com/Perfare/AssetStudio">AssetStudio</a></p><h2>游戏UI资源</h2><p>在<code>\Sinmai_Data\</code>目录下的resources.assets文件存储着游戏的UI资源，将此文件拖入AssetStudio，并点击Asset List，Type选择Texture2D即可</p><p><img src="../../../../usr/uploads/2025/08/109398627.png" alt="image.png" title="image.png"></p><h2>曲绘/姓名框/背景等图像资源</h2><p>在<code>\Sinmai_Data\StreamingAssets\A000\AssetBundleImages</code>内存放着这些资源</p><ul><li>chara为旅行伙伴</li><li>frame为背景</li><li>icon为头像</li><li>jacket为曲绘</li><li>nameplate为姓名框</li><li>navichara为搭档</li><li>photoframe为照片贴图</li></ul><p>同样，将这些文件夹内的ab文件拖入AssetStudio即可解密</p><p>想要了解更多？请移步<a href="https://www.cnblogs.com/Dinnerbone/p/16902829.html">乌蒙滴叉自制谱上机教程</a>或<a href="https://blog.chyk.ink/2023/05/21/extract-resources-from-certain-rhythm-game/">某款心胸狭窄的公司开发的音乐游戏的资源提取小记</a></p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/35.html" thr:count="1" />
+<link rel="replies" type="application/atom+xml" href="archives/35.html" thr:count="1"/>
+</entry>
+</feed>

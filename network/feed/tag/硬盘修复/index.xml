@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+xmlns:content="http://purl.org/rss/1.0/modules/content/"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+xmlns:atom="http://www.w3.org/2005/Atom"
+xmlns:wfw="http://wellformedweb.org/CommentAPI/">
+<channel>
+<title>深夜不开门的深夜食堂 - 硬盘修复</title>
+<link>../../../tag/硬盘修复/index.html</link>
+<atom:link href="index.html" rel="self" type="application/rss+xml" />
+<language>zh-CN</language>
+<description></description>
+<lastBuildDate>Sat, 23 Aug 2025 17:11:00 +0800</lastBuildDate>
+<pubDate>Sat, 23 Aug 2025 17:11:00 +0800</pubDate>
+<item>
+<title>SEGA ALLS基板折腾记录</title>
+<link>../../../archives/27.html</link>
+<guid>../../../archives/27.html</guid>
+<pubDate>Sat, 23 Aug 2025 17:11:00 +0800</pubDate>
+<dc:creator>Lemonno</dc:creator>
+<category><![CDATA[默认分类]]></category>
+<description><![CDATA[闲来无事在x鱼上买了个ALLS带mx2系统的硬盘到货了就插在电脑上试了试，发现直接从硬盘启动系统和在windows环境下尝试解密bitlocker都会卡死，后面才发现磁盘最后的扇区已经死了，把硬...]]></description>
+<content:encoded xml:lang="zh-CN"><![CDATA[
+<p>闲来无事在x鱼上买了个ALLS带mx2系统的硬盘</p><p><img src="../../../usr/uploads/2025/08/1099028808.jpg" alt="结果买回来才发现硬盘有坏区" title="结果买回来才发现硬盘有坏区"></p><p>到货了就插在电脑上试了试，发现直接从硬盘启动系统和在windows环境下尝试解密bitlocker都会卡死，后面才发现磁盘最后的扇区已经死了，把硬盘克隆了一份到另一个硬盘才能用。</p><p>首先附上ALLS系统分区Bitlocker密钥和MX基板Bios密钥（Love From <a href="https://blog.1loli.link/archives/97/">Moe Blog</a>）</p><p>Bitlocker：<code>049852-117117-208450-538263-125499-347534-252868-099484</code></p><p>MX1: iG4k8yDa</p><p>MX2: i7DAXst4</p><p>但在非ALLS基板直接启动原版镜像你会发现</p><p><img src="../../../usr/uploads/2025/08/884910388.png" alt="蓝屏钙，好喝的钙" title="蓝屏钙，好喝的钙"></p><p>他蓝屏了，从报错可以看到是驱动导致的蓝屏，去系统盘把SEGA的驱动全部删掉就好，就是sg开头的这些</p><p><img src="../../../usr/uploads/2025/08/4227837109.png" alt="image.png" title="image.png"></p><p>然后，再次开机，就能进入segaboot了</p><p><img src="../../../usr/uploads/2025/08/867208703.jpg" alt="请输入图片描述" title="请输入图片描述"></p><p>但此时SEGABoot并不能引导游戏，因为没有加密狗，而且主板也并非ALLS基板。</p><p>而系统本身也对按键输入等其他功能进行了限制，所以要启用资源管理器，我们还需要对这些限制进行移除</p><p>相关操作还请移步至<a href="https://blog.1loli.link/archives/97/">Alls MX2研究记录</a></p><p>同时附上一份<a href="../../../_net/downloads.html">SegaBoot</a>供各位学习研究使用</p><p>如果你想要深入了解KeyChip，Bios密钥提取以及其他硬件信息，可以移步至<a href="https://github.com/diva-eng/sega-nu">Sega-Nu</a></p><p>如果你想要了解如何手动提取Bitlocker分区恢复密钥，请移步<a href="https://r1ce.net/2023/12/23/sega-nu-preservation/index.html">Sega Nu Preservation</a></p><p>目前已知，segaboot以<code>-s test</code>参数启动会进入测试模式</p>
+]]></content:encoded>
+<slash:comments>0</slash:comments>
+<comments>../../../archives/27.html</comments>
+<wfw:commentRss>archives/27.html</wfw:commentRss>
+</item>
+</channel>
+</rss>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/OPT解包/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - OPT解包</title>
+<subtitle type="text"></subtitle>
+<updated>2025-08-19T20:51:00+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/OPT解包/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[SEGA系街机游戏APP/OPT解包的不完全指南]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/18.html" />
+<id>../../../../archives/18.html</id>
+<updated>2025-08-19T20:51:00+08:00</updated>
+<published>2025-08-19T20:51:00+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[本文仅用于技术交流与学习探讨，请尊重相关版权。如本文内容涉及您的合法权益，请及时与我联系。首先感谢 Azalea 的博客《Maimai 街机音游逆向！》。文中的大部分内容至今仍然有效，不过随着时...]]></summary>
+<content type="html" xml:base="../../../../archives/18.html" xml:lang="zh-CN"><![CDATA[
+<p class="center" style="color:red">本文仅用于技术交流与学习探讨，请尊重相关版权。如本文内容涉及您的合法权益，请及时与我联系。</p><p>首先感谢 Azalea 的博客《Maimai 街机音游逆向！》。文中的大部分内容至今仍然有效，不过随着时间推移，其中部分步骤已经有了更加方便的替代方案。</p><p>由于我自己在折腾 Maimai App 解密与文件提取的过程中踩了不少坑，因此决定把整个流程重新整理一遍，希望能帮助后来者少走一些弯路。</p><hr><h1>准备工具</h1><p>开始之前，你需要准备以下内容：</p><ul><li>待解密的 App 原包</li><li><code>fsdecrypt.exe</code></li><li><code>calculate_iv.py</code></li><li><code>RStudioPortable.exe</code></li><li>unsega.exe</li></ul><p>其中：</p><ul><li><code>fsdecrypt.exe</code></li><li><code>calculate_iv.py</code></li></ul><p>均可从 <a href="https://gitdab.com/SEGA/sega/src/branch/master/tools/Filesystem">SEGA Decryption Guide</a> 获取。</p><hr><h1>推荐方案：使用 unsega 快速解密</h1><p>如果你的目标只是获取 App 内部文件，那么推荐优先使用 <a href="../../../../usr/uploads/2025/08/unsega.exe">unsega.exe</a>。</p><p>相比传统流程，它省去了手动获取 Key1、修改 Bin 文件等繁琐步骤。</p><h2>使用方法</h2><p>将 App 文件直接拖动到 <code>unsega.exe</code> 图标上即可。</p><p>程序会自动完成解密工作，并生成对应的 VHD 文件。</p><p>解密完成后，可以直接跳转至：</p><blockquote><a href="https://chatgpt.com/c/6aaf5c0a-c444-83ea-b2a4-25a7d925864d#%E6%96%87%E4%BB%B6%E6%8F%90%E5%8F%96">文件提取</a></blockquote><hr><h1>传统方案：使用 fsdecrypt 手动解密</h1><p>如果你希望了解解密流程，或者在使用 unsega 时遇到问题，可以使用传统方案。</p><h2>获取 AES Key</h2><p>首先需要一个包含 AES Key 的 Bin 文件。</p><p>如果暂时没有，可以尝试前往：</p><p><a href="https://gitdab.com/SEGA/sega/src/branch/master/keys/AES128_Nu_ALLS">AES128\_Nu\_ALLS</a></p><p>查找对应版本的 Key 文件。</p><p>如果不确定应该选择哪个 Bin 文件，可以尝试从 App 文件名称中寻找对应版本信息。</p><hr><h2>修改 Bin 文件</h2><p>使用十六进制编辑器打开 Bin 文件。</p><p>这里以 Sublime Text 为例：</p><p><img src="../../../../usr/uploads/2025/08/1816876877.png" alt="可以从这里用16进制打开" title="可以从这里用16进制打开"></p><p>在文件末尾换行写入：</p><pre><code class="lang-text">EB 52 90 4E 54 46 53 20 20 20 20 00 10 01 00 00</code></pre><p>如果你使用的是 Sublime Text：</p><ul><li>请将字母转换为小写</li><li>使用英文输入法输入空格</li></ul><p>随后保存文件。</p><hr><h2>第一次解密</h2><p>在当前目录打开 CMD 或 PowerShell，并执行：</p><pre><code class="lang-bash">fsdecrypt &lt;PCB CODE&gt;.bin 0x200000 &lt;path/to/app&gt; &lt;out.vhd&gt;</code></pre><p>参数说明：</p><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>&lt;PCB CODE&gt;.bin</code></td><td>修改后的 Bin 文件</td></tr><tr><td><code>&lt;path/to/app&gt;</code></td><td>App 文件完整路径</td></tr><tr><td><code>&lt;out.vhd&gt;</code></td><td>输出的 VHD 文件名</td></tr></tbody></table><p>执行时请去掉参数两侧的 <code>&lt; &gt;</code>。</p><p>成功后，目录中应出现类似：</p><pre><code class="lang-text">out.vhd</code></pre><p>的文件。</p><hr><h2>获取 Key1</h2><p>接下来需要使用 <code>calculate_iv.py</code>。</p><p>请确保系统已经安装 Python 环境。</p><p>为了避免一些异常情况，可以将脚本精简为：</p><pre><code class="lang-python">import os
+import glob
+
+def byte_xor(ba1, ba2):
+    return bytes([_a ^ _b for _a, _b in zip(ba1, ba2)])
+
+print(&quot;You must decrypt the opt first using fstools and the OPT.bin\nPlace everything in the same directory\nONLY HAVE ONE VHD IN THE DIRECTORY AT A TIME&quot;)
+cwd = os.getcwd()
+
+with open(str(cwd) + &quot;/exfat.bin&quot;, &quot;rb&quot;) as f:
+    exfat_HEADER = f.read(-1)
+    print(&quot;exFAT Header = &quot; + str(exfat_HEADER.hex()))
+
+placeholder = glob.glob(&quot;*.vhd&quot;)
+vhd = str(placeholder[0])
+
+with open(str(cwd) + &quot;/&quot; + vhd, &quot;rb&quot;) as f:
+    key1 = f.read(16)
+    print(&quot;key1 =&quot; + str(key1.hex()))</code></pre><p>请确保：</p><ul><li><code>.py</code></li><li><code>.vhd</code></li></ul><p>位于同一目录下。</p><p>执行：</p><pre><code class="lang-bash">python calculate_iv.py</code></pre><p>程序会输出：</p><pre><code class="lang-text">key1 = xxxxxxxxxxxxxxxx</code></pre><p>复制输出的 Key1。</p><p>随后重新打开 Bin 文件，将刚才写入的内容替换为 Key1。</p><hr><h2>第二次解密</h2><p>再次执行：</p><pre><code class="lang-bash">fsdecrypt &lt;PCB CODE&gt;.bin 0x200000 &lt;path/to/app&gt; &lt;out.vhd&gt;</code></pre><p>至此即可获得最终解密完成的 VHD 文件。</p><hr><h1>文件提取</h1><h2>使用 R-Studio 打开镜像</h2><p>打开 R-Studio：</p><ol><li>点击左上角驱动器列表</li><li>选择「打开镜像」</li><li>加载解密得到的 VHD 文件</li></ol><p>正常情况下，如果该 App 属于某个大版本的数据包，你应该能够看到：</p><pre><code class="lang-text">internal_0</code></pre><p>如下图所示：</p><p><img src="../../../../usr/uploads/2025/08/2956431499.png" alt="如果你的app文件是大版本更新的数据包，那么右侧应该为internal_0" title="如果你的app文件是大版本更新的数据包，那么右侧应该为internal_0"></p><hr><h2>关于 internal\_1.vhd</h2><p>这是很多人第一次解包时最容易遇到的问题。</p><p>如果打开镜像后发现出现的是：</p><pre><code class="lang-text">internal_1.vhd</code></pre><p>通常说明当前数据包属于增量内容，而非完整数据包。</p><p>换句话说，它需要依赖上一大版本的数据才能正确读取。</p><h3>解决方法</h3><p>假设当前版本为：</p><pre><code class="lang-text">1.41</code></pre><p>那么你还需要获取：</p><pre><code class="lang-text">1.40</code></pre><p>对应的大版本 App。</p><p>随后：</p><ol><li>解包 1.40 App</li><li>获取 <code>internal_0.vhd</code></li><li>打开当前版本的 <code>internal_1.vhd</code></li><li>在 R-Studio 中选择对应的 <code>internal_0.vhd</code></li></ol><p>完成后即可获得完整文件结构。</p><h2>关于 OPT</h2><p>opt的vhd解密方法和app完全一致，且不需要internal_0.vhd等其他文件，将vhd文件放入R-Studio就能得到opt的内容</p><hr><h1>脱壳</h1><p>从 App 中提取出的游戏本体后，常见需要处理的文件包括：</p><ul><li><code>AMDaemon.NET.dll</code></li><li><code>Assembly-CSharp.dll</code></li><li><code>amdaemon_api.dll</code></li><li><code>amdaemon.exe</code></li><li><code>Sinmai.exe</code></li></ul><p>不过建议先使用：</p><ul><li>Detect It Easy（DIE）</li></ul><p>确认文件是否真的存在壳保护后再决定是否要脱壳。</p><hr><h2>常用工具</h2><p>目前 CrackProof 相关保护已经有比较成熟的处理方案。</p><p>这里推荐两个工具：</p><h3>Nyadecrypt</h3><p><a href="https://github.com/Naominet/Nyadecrypt">https://github.com/Naominet/Nyadecrypt</a></p><h3>Senbei</h3><p><a href="https://github.com/Momoko-Ayase/Senbei">https://github.com/Momoko-Ayase/Senbei</a></p><p>具体使用方式请参考各项目仓库中的 README 文档。</p><p>这里不再重复说明。</p><hr><h1>运行游戏</h1><p>完成解包与脱壳后，如果需要运行游戏，还需要：</p><ul><li>Segatools</li></ul><p>用于绕过游戏的机台环境检测。</p><p>这一部分先咕咕咕了吧，有空再写:P</p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/18.html" thr:count="2" />
+<link rel="replies" type="application/atom+xml" href="archives/18.html" thr:count="2"/>
+</entry>
+</feed>

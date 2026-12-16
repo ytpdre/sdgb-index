@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+xmlns:content="http://purl.org/rss/1.0/modules/content/"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+xmlns:atom="http://www.w3.org/2005/Atom"
+xmlns:wfw="http://wellformedweb.org/CommentAPI/">
+<channel>
+<title>深夜不开门的深夜食堂 - 网站</title>
+<link>../../../tag/网站/index.html</link>
+<atom:link href="index.html" rel="self" type="application/rss+xml" />
+<language>zh-CN</language>
+<description></description>
+<lastBuildDate>Fri, 29 Aug 2025 19:15:00 +0800</lastBuildDate>
+<pubDate>Fri, 29 Aug 2025 19:15:00 +0800</pubDate>
+<item>
+<title>舞萌DX收藏品查询</title>
+<link>../../../archives/41.html</link>
+<guid>../../../archives/41.html</guid>
+<pubDate>Fri, 29 Aug 2025 19:15:00 +0800</pubDate>
+<dc:creator>Lemonno</dc:creator>
+<category><![CDATA[默认分类]]></category>
+<description><![CDATA[搓了一个舞萌DX收藏品查询的网站，或许能帮上什么忙https://sdgb.lemonno.xyz/]]></description>
+<content:encoded xml:lang="zh-CN"><![CDATA[
+<p>搓了一个舞萌DX收藏品查询的网站，或许能帮上什么忙<br><a href="https://sdgb.lemonno.xyz/">https://sdgb.lemonno.xyz/</a></p><p><img src="../../../usr/uploads/2025/08/206053131.png" alt="image.png" title="image.png"></p>
+]]></content:encoded>
+<slash:comments>2</slash:comments>
+<comments>../../../archives/41.html</comments>
+<wfw:commentRss>archives/41.html</wfw:commentRss>
+</item>
+</channel>
+</rss>

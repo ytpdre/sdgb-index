@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/盗版软件/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - 盗版软件</title>
+<subtitle type="text"></subtitle>
+<updated>2025-08-22T15:19:00+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/盗版软件/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[Mac系学习软件网站不完全指南]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/23.html" />
+<id>../../../../archives/23.html</id>
+<updated>2025-08-22T15:19:00+08:00</updated>
+<published>2025-08-22T15:19:00+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[从Win换到Mac过后，第一个难事就是找盗版软件不如从前方便了，WIn还有果核剥壳，克隆窝这两个资源比较全而且不限速不付费的网站，Mac上一搜全是排骨人网站，资源不仅旧，还得付费。所以我找到了几...]]></summary>
+<content type="html" xml:base="../../../../archives/23.html" xml:lang="zh-CN"><![CDATA[
+<p>从Win换到Mac过后，第一个难事就是找盗版软件不如从前方便了，WIn还有<a href="https://www.ghxi.com/special/ghlr">果核剥壳</a>，<a href="https://www.uy5.net/">克隆窝</a>这两个资源比较全而且不限速不付费的网站，Mac上一搜全是排骨人网站，资源不仅旧，还得付费。</p><p>所以我找到了几个免费好用无广告的Mac资源站。</p><p>首先是唯一真神<a href="https://qiuchenlyopensource.github.io/Documentaions/starter-topic.html">injectlib</a> :如果你不知道应该用什么，用这个就对了</p><p><a href="https://xmac.app/">XMac</a>：界面很简洁，想下什么直接搜索就好，但是没有分类，只能搜什么下什么</p><p><a href="https://macwk.cn/">MacWk</a>：有应用分类，但是下载链接一般是夸克云盘，比较蛋疼</p><p><a href="https://macked.app/">MacKed</a>：可能需要稳定的网络环境，应用比较全</p><p><a href="https://appstorrent.ru/">Appstorrent</a>：需要关掉代理访问，TNT的破解资源就是在这里发布的</p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/23.html" thr:count="0" />
+<link rel="replies" type="application/atom+xml" href="archives/23.html" thr:count="0"/>
+</entry>
+</feed>

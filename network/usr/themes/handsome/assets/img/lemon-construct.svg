@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chapter 03 — constructivism. The chapter-01 lemon silhouette cut by a
+     diagonal, a wedge and a disc into flat ochre / red / black / cream planes.
+     The ochre base keeps it reading as a lemon; the cuts keep it constructivist.
+     No outline, no texture: hard edges and pure fields only. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Constructivist lemon">
+  <defs>
+    <clipPath id="lc-body">
+      <path d="M20,78 A46,42 -14 0 1 104,58 A46,42 -14 0 1 20,78 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Leaf, drawn first so the body overlaps its base and it reads as attached. -->
+  <path d="M76,42 L94,26 L100,35 L83,49 Z" fill="#181614"/>
+
+  <g clip-path="url(#lc-body)">
+    <rect x="0" y="0" width="128" height="128" fill="#e8a72c"/>
+    <!-- Red field below the diagonal axis. -->
+    <path d="M0,128 L128,128 L128,54 L0,112 Z" fill="#d52d21"/>
+    <!-- Black wedge driving up from the lower left. -->
+    <path d="M6,98 L64,56 L64,104 Z" fill="#181614"/>
+    <!-- Cream bar echoing the diagonal axis. A disc here reads as an eye or a
+         hole punched in the fruit; a bar stays purely constructivist. -->
+    <path d="M0,104 L128,46 L128,58 L0,116 Z" fill="#ece2cf"/>
+  </g>
+</svg>

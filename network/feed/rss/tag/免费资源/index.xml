@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - 免费资源</title>
+<link>../../../../tag/免费资源/index.html</link>
+<description></description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/23.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/23.html">
+<title>Mac系学习软件网站不完全指南</title>
+<link>../../../../archives/23.html</link>
+<dc:date>2025-08-22T15:19:00+08:00</dc:date>
+<description>从Win换到Mac过后，第一个难事就是找盗版软件不如从前方便了，WIn还有果核剥壳，克隆窝这两个资源比较全而且不限速不付费的网站，Mac上一搜全是排骨人网站，资源不仅旧，还得付费。所以我找到了几个免费好用无广告的Mac资源站。首先是唯一真神injectlib :如果你不知道应该用什么，用这个就对了XMac：界面很简洁，想下什么直接搜索就好，但是没有分类，只能搜什么下什么MacWk：有应用分类，但是下载链接一般是夸克云盘，比较蛋疼MacKed：可能需要稳定的网络环境，应用比较全Appstorrent：需要关掉代理访问，TNT的破解资源就是在这里发布的</description>
+</item>
+</rdf:RDF>

@@ -1,0 +1,2606 @@
+<!DOCTYPE HTML>
+<html class="small-scroll-bar no-js bg" lang="zh-cmn-Hans">
+<head>
+<script src="../_net/boot.js" data-net-boot="1"></script>
+    <script>
+        (function () {
+            var key = 'handsome_theme_preference';
+            var preference = 'auto';
+            try {
+                var saved = window.localStorage.getItem(key);
+                if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+                    preference = saved;
+                }
+            } catch (e) {}
+
+            var dark = preference === 'dark' ||
+                (preference === 'auto' && window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches);
+            var root = document.documentElement;
+            if (dark) {
+                root.classList.add('theme-dark');
+            } else {
+                root.classList.remove('theme-dark');
+            }
+            root.style.colorScheme = dark ? 'dark' : 'light';
+            root.setAttribute('data-theme-preference', preference);
+            window.handsomeThemePreference = preference;
+        }());
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="UTF-8">
+    <!--IE 8浏览器的页面渲染方式-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+    <!--默认使用极速内核：针对国内浏览器产商-->
+    <meta name="renderer" content="webkit">
+    <!--chrome Android 地址栏颜色-->
+    <meta name="theme-color" content="#FFF0F5"/>
+<!--    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">-->
+<!--    <meta name="mobile-web-app-capable" content="yes">-->
+<!--    <meta name="apple-mobile-web-app-capable" content="yes">-->
+<!--    <meta name="apple-mobile-web-app-status-bar-style" content="default">-->
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+
+    
+    <title>微信小票机P4的不完全折腾笔记 - 深夜不开门的深夜食堂</title>
+            <link rel="icon" type="image/ico" href="../favicon.png">
+        <link rel="canonical" href="P4.html" />
+<link rel="pingback" href="..#/index.html" />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="..#/index.html?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="..#/index.html?wlw" />
+<link rel="alternate" type="application/rss+xml" title="微信小票机P4的不完全折腾笔记 &raquo; 深夜不开门的深夜食堂 &raquo; RSS 2.0" href="../feed/archives/P4.html" />
+<link rel="alternate" type="application/rdf+xml" title="微信小票机P4的不完全折腾笔记 &raquo; 深夜不开门的深夜食堂 &raquo; RSS 1.0" href="../feed/rss/archives/P4.html" />
+<link rel="alternate" type="application/atom+xml" title="微信小票机P4的不完全折腾笔记 &raquo; 深夜不开门的深夜食堂 &raquo; ATOM 1.0" href="../feed/atom/archives/P4.html" />
+<meta name="description" content="前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整..." />
+<meta name="keywords" content="小票机,P4,购买" />
+<meta name="generator" content="Typecho 1.3.0" />
+<meta name="template" content="handsome" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="P4.html" />
+<meta name="twitter:title" property="og:title" itemprop="name" content="微信小票机P4的不完全折腾笔记" />
+<meta name="twitter:description" property="og:description" itemprop="description" content="前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整..." />
+<meta property="og:site_name" content="深夜不开门的深夜食堂" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:domain" content="../index.html" />
+
+
+    
+    <script type="text/javascript">
+
+        window['LocalConst'] = {
+            //base
+            BASE_SCRIPT_URL: '../usr/themes/handsome/index.html',
+            BLOG_URL: '../index.html',
+            BLOG_URL_N: '../index.html',
+            STATIC_PATH: '../usr/themes/handsome/assets/index.html',
+            BLOG_URL_PHP: '../index.html',
+            VDITOR_CDN: 'https://cdn.jsdelivr.net/npm/vditor@3.9.4',
+            ECHART_CDN: 'https://cdnjs.cloudflare.com/ajax/libs/echarts/4.5.0',
+            HIGHLIGHT_CDN: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.3',
+
+            MATHJAX_SVG_CDN: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js',
+            THEME_VERSION: '10.1.020250302301',
+            THEME_VERSION_PRO: '10.1.0',
+            DEBUG_MODE: '0',
+
+            //comment
+            COMMENT_NAME_INFO: '必须填写昵称或姓名',
+            COMMENT_EMAIL_INFO: '必须填写电子邮箱地址',
+            COMMENT_URL_INFO: '必须填写网站或者博客地址',
+            COMMENT_EMAIL_LEGAL_INFO: '邮箱地址不合法',
+            COMMENT_URL_LEGAL_INFO: '网站或者博客地址不合法',
+            COMMENT_CONTENT_INFO: '必须填写评论内容',
+            COMMENT_SUBMIT_ERROR: '提交失败，请重试！',
+            COMMENT_CONTENT_LEGAL_INFO: '无法获取当前评论(评论已复制到剪切板)，可能原因如下：',
+            COMMENT_NOT_IN_FIRST_PAGE:'尝试请前往评论第一页查看',
+            COMMENT_NOT_BELONG_CURRENT_TAG:'当前评论不属于该标签，请关闭标签筛选后查看',
+            COMMENT_NO_EMAIL:'如果没有填写邮箱则进入审核队列',
+            COMMENT_PAGE_CACHED:'页面如果被缓存无法显示最新评论',
+            COMMENT_BLOCKED:'评论可能被拦截且无反馈信息',
+            COMMENT_AJAX_ERROR:'评论请求失败',
+            COMMENT_TITLE: '评论通知',
+            STAR_SUCCESS:'点赞成功',
+            STAR_REPEAT:'您已点赞',
+            STAR_ERROR_NETWORK:'点赞请求失败',
+            STAR_ERROR_CODE:'点赞返回未知错误码',
+            COOKIE_PREFIX: '07daeaaea8db24bbe5b108363bde8a26',
+            COOKIE_PATH: '/',
+
+            //login
+            LOGIN_TITLE: '登录通知',
+            REGISTER_TITLE: '注册通知',
+            LOGIN_USERNAME_INFO: '必须填写用户名',
+            LOGIN_PASSWORD_INFO: '请填写密码',
+            REGISTER_MAIL_INFO: '请填写邮箱地址',
+            LOGIN_SUBMIT_ERROR: '登录失败，请重新登录',
+            REGISTER_SUBMIT_ERROR: '注册失败，请稍后重试',
+            LOGIN_SUBMIT_INFO: '用户名或者密码错误，请重试',
+            LOGIN_SUBMIT_SUCCESS: '登录成功',
+            REGISTER_SUBMIT_SUCCESS: '注册成功，您的密码是：',
+            CLICK_TO_REFRESH: '点击以刷新页面',
+            PASSWORD_CHANGE_TIP: '初始密码仅显示一次，可在管理后台修改密码',
+            LOGOUT_SUCCESS_REFRESH: '退出成功，正在刷新当前页面',
+
+            LOGOUT_ERROR: '退出失败，请重试',
+            LOGOUT_SUCCESS: '退出成功',
+            SUBMIT_PASSWORD_INFO: '密码错误，请重试',
+            SUBMIT_TIME_MACHINE:'发表新鲜事',
+            REPLY_TIME_MACHINE:'回应',
+
+            //comment
+            ChANGYAN_APP_KEY: '',
+            CHANGYAN_CONF: '',
+
+            COMMENT_SYSTEM: '0',
+            COMMENT_SYSTEM_ROOT: '0',
+            COMMENT_SYSTEM_CHANGYAN: '1',
+            COMMENT_SYSTEM_OTHERS: '2',
+            EMOJI: '表情',
+            COMMENT_NEED_EMAIL: '1',
+            COMMENT_NEED_URL: '',
+            COMMENT_REJECT_PLACEHOLDER: '居然什么也不说，哼',
+            COMMENT_PLACEHOLDER: '说点什么吧……',
+
+            //pjax
+            IS_PJAX: '',
+            IS_PAJX_COMMENT: '1',
+            PJAX_ANIMATE: 'default',
+            PJAX_TO_TOP: 'auto',
+            TO_TOP_SPEED: '100',
+
+
+            USER_COMPLETED: {"data":""},
+            VDITOR_COMPLETED: {"data":""},
+
+            //ui
+            OPERATION_NOTICE: '操作通知',
+            SCREENSHOT_BEGIN: '正在生成当前页面截图……',
+            SCREENSHOT_NOTICE: '点击顶部下载按钮保存当前卡片',
+            SCREENSHORT_ERROR: '由于图片跨域原因导致截图失败',
+            SCREENSHORT_SUCCESS: '截图成功',
+
+            //music
+            MUSIC_NOTICE: '播放通知',
+            MUSIC_FAILE: '当前音乐地址无效，自动为您播放下一首',
+            MUSIC_FAILE_END: '当前音乐地址无效',
+            MUSIC_LIST_SUCCESS: '歌单歌曲加载成功',
+            MUSIC_AUTO_PLAY_NOTICE:"即将自动播放，点击<a class='stopMusic'>停止播放</a>",
+            MUSIC_API: '../action/handsome-meting-api/index.html',
+            MUSIC_API_PARSE: '../action/handsome-meting-api/index.html',
+
+            //tag
+            EDIT:'编辑',
+            DELETE:'删除',
+            OPERATION_CONFIRMED:'确认',
+            OPERATION_CANCELED:'取消',
+
+            TAG_EDIT_TITLE: '编辑提示',
+            TAG_EDIT_DESC: '请输入修改后的标签名称（如果输入标签名称已存在，则会合并这两个标签）：',
+            TAG_DELETE_TITLE: '删除提示',
+            TAG_DELETE_DESC: '确认要删除该标签吗，删除该标签的同时会删除与该标签绑定的评论列表',
+
+            CROSS_DELETE_DESC:'确认删除该条时光机吗？将无法恢复',
+
+
+            //option
+            TOC_TITLE: '文章目录',
+            HEADER_FIX: '固定头部',
+            ASIDE_FIX: '固定导航',
+            ASIDE_FOLDED: '折叠导航',
+            ASIDE_DOCK: '置顶导航',
+            CONTAINER_BOX: '盒子模型',
+            DARK_MODE: '深色模式',
+            DARK_MODE_AUTO: '深色模式（自动）',
+            DARK_MODE_FIXED: '深色模式（固定）',
+            EDITOR_CHOICE: 'origin',
+            NO_LINK_ICO:'',
+            NO_SHOW_RIGHT_SIDE_IN_POST: '',
+
+            CDN_NAME: '',
+            LAZY_LOAD: '',
+            PAGE_ANIMATE: '1',
+            THEME_COLOR: '19',
+            THEME_COLOR_EDIT: 'white-white-white',
+            THEME_HEADER_FIX: '1',
+            THEME_ASIDE_FIX: '1',
+            THEME_ASIDE_FOLDED: '',
+            THEME_ASIDE_DOCK: '',
+            THEME_CONTAINER_BOX: '1',
+            THEME_HIGHLIGHT_CODE: '1',
+            THEME_TOC: '1',
+            THEME_DARK_MODE: 'auto',
+
+            THEME_DARK_MODE_VALUE: 'auto',
+            SHOW_SETTING_BUTTON: '1',
+
+            THEME_DARK_HOUR: '18',
+            THEME_LIGHT_HOUR: '6',
+            THUMB_STYLE: 'normal',
+            AUTO_READ_MODE: '',
+            SHOW_LYRIC:'',
+            AUTO_SHOW_LYRIC:'1',
+            //代码高亮
+            CODE_STYLE_LIGHT: 'mac_light',
+            CODE_STYLE_DARK: 'mac_dark',
+            THEME_POST_CONTENT:'2',
+            //other
+            OFF_SCROLL_HEIGHT: '55',
+            SHOW_IMAGE_ALT: '1',
+            USER_LOGIN: '',
+            USE_CACHE: '1',
+            POST_SPEECH: '1',
+            POST_MATHJAX: '',
+            SHOW_FOOTER:'1',
+            IS_TRANSPARENT:'',
+            LOADING_IMG:'',
+            PLUGIN_READY:'1',
+            EXPERT_ERROR: '',
+            PLUGIN_URL:'../usr/plugins/index.html',
+            FIRST_SCREEN_ANIMATE:'',
+            RENDER_LANG:'zh_CN',
+            SERVICE_WORKER_INSTALLED:false,
+            CLOSE_LEFT_RESIZE:'',
+            CLOSE_RIGHT_RESIZE:'',
+            CALENDAR_GITHUB:'',
+            LATEST_POST_TIME:'1795940509',
+            LATEST_TIME_COMMENT_TIME:'1796798457',
+            LEFT_LOCATION: '1',
+
+            INPUT_NEW_TAG:'输入结束后加空格创建新标签'
+        };
+
+        function clearCache(needRefresh = false) {
+            window.caches && caches.keys && caches.keys().then(function (keys) {
+                keys.forEach(function (key) {
+                    console.log("delete cache",key);
+                    caches.delete(key);
+                    if (needRefresh){
+                        window.location.reload();
+                    }
+                });
+            });
+        }
+
+        function unregisterSW() {
+            navigator.serviceWorker.getRegistrations()
+                .then(function (registrations) {
+                    for (var index in registrations) {
+                        // 清除缓存
+                        registrations[index].unregister();
+                    }
+                });
+        }
+
+        function registerSW() {
+            navigator.serviceWorker.register(LocalConst.BLOG_URL + 'sw.min.js?v=10.1.020250302301')
+                .then(function (reg) {
+                    if (reg.active){
+                        LocalConst.SERVICE_WORKER_INSTALLED = true;
+                    }
+                }).catch(function (error) {
+                console.log('cache failed with ' + error); // registration failed
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+            if (LocalConst.USE_CACHE && !isSafari) {//safari的sw兼容性较差目前关闭
+                registerSW();
+            } else {
+                unregisterSW();
+                clearCache();
+            }
+        }
+    </script>
+
+    <!-- 第三方CDN加载CSS -->
+    <link href="../usr/themes/handsome/assets/libs/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- 本地css静态资源 -->
+
+        <link rel="stylesheet" href="../usr/themes/handsome/assets/css/origin/function.min.css?v=10.1.020250302301-2" type="text/css"/>
+    <link rel="stylesheet"
+          href="../usr/themes/handsome/assets/css/handsome.min.css?v=10.1.020250302301-motion3"
+          type="text/css"/>
+    <link rel="stylesheet" type="text/css"
+          href="../usr/themes/handsome/assets/css/features/theme.min.css?v=10.1.020250302301">
+    <link id="theme_dark_css" rel="stylesheet" type="text/css"
+          href="../usr/themes/handsome/assets/css/features/dark.min.css?v=10.1.020250302301">
+
+    
+    <!--主题组件css文件加载-->
+    
+    <!--引入英文字体文件-->
+            <link rel="stylesheet" href="../usr/themes/handsome/assets/css/features/font.min.css?v=10.1.020250302301" type="text/css"/>
+    
+    <style type="text/css">
+        
+        html.bg {
+        background: url(../usr/themes/handsome/Background.jpg) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+        .cool-transparent .off-screen+#content {
+        background: url(../usr/themes/handsome/Background.jpg) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+@media (max-width:767px){
+    html.bg {
+        background: url(#EFEFEF) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+        .cool-transparent .off-screen+#content {
+        background: url(#EFEFEF) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+}
+    </style>
+
+    <link rel="stylesheet"
+          href="../usr/themes/handsome/assets/css/features/wide-layout.css?v=10.1.020250302301-5"
+          type="text/css"/>
+    <link rel="stylesheet"
+          href="../usr/themes/handsome/assets/css/cyberpunk.min.css?v=10.1.020250302301-77"
+          type="text/css"/>
+
+    <!--全站jquery-->
+    <script src="../usr/themes/handsome/assets/libs/jquery/jquery.min.js"></script>
+    <script>
+        if (LocalConst.USE_CACHE && !window.jQuery){
+            console.log("jQuery is Bad",document.cookie.indexOf("error_cache_refresh"));
+            if (document.cookie && document.cookie.indexOf("error_cache_refresh")===-1){//半个小时内没有刷新过
+                console.log("jQuery is Bad，we need clear cache,retry refresh");
+                document.cookie = "error_cache_refresh=1;max-age=1800;path=/";
+                clearCache(true);
+                if ('serviceWorker' in navigator) {
+                    //todo 尝试注销sw后再启用sw
+                }
+            }
+        }
+    </script>
+    <!--网站统计代码-->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "深夜不开门的深夜食堂",
+  "alternateName": "",
+  "url": "../index.html"
+}
+</script>
+
+
+
+</head>
+
+<body id="body" class="fix-padding skt-loading">
+	<!-- aside -->
+	  
+    <div id="alllayout" class="app app-aside-fix container app-header-fixed ">  <!-- headnav -->
+  <header id="header" class="app-header navbar box-shadow-bottom-lg fix-padding" role="menu">
+    <!-- navbar header（交集处） -->
+    <div id="header_left" class="text-ellipsis navbar-header bg-white">
+    <button type="button" class="pull-right visible-xs" ui-toggle-class="show animated animated-lento fadeIn" target=".navbar-collapse"
+            aria-label="打开搜索" title="打开搜索">
+        <span class="menu-icons"><i data-feather="search"></i></span>
+    </button>
+    <button type="button" class="cyber-theme-toggle cyber-theme-toggle-mobile pull-right visible-xs"
+            data-theme-toggle aria-label="主题模式：自动跟随系统" title="主题模式：自动跟随系统">
+        <span class="menu-icons"><i data-feather="monitor"></i></span>
+    </button>
+    <button type="button" class="pull-left visible-xs" ui-toggle-class="off-screen animated" target=".app-aside" ui-scroll="app"
+            aria-label="打开侧边栏" title="打开侧边栏">
+        <span class="menu-icons"><i data-feather="menu"></i></span>
+    </button>
+    <!-- brand -->
+    <a href="../index.html" class="navbar-brand text-lt">
+                <span class="hidden-folded m-l-xs cyber-brand-text"><span class="cyber-brand-char">深</span><span class="cyber-brand-char">夜</span><span class="cyber-brand-char">不</span><span class="cyber-brand-char">开</span><span class="cyber-brand-char">门</span><span class="cyber-brand-char">的</span><span class="cyber-brand-char">深</span><span class="cyber-brand-char">夜</span><span class="cyber-brand-char">食</span><span class="cyber-brand-char">堂</span></span>
+    </a>
+    <!-- / brand -->
+    </div>
+    <!-- / navbar header -->
+
+    <!-- navbar collapse（顶部导航栏） -->
+    <div id="header_right" class="collapse pos-rlt navbar-collapse bg-white">
+    <!-- statitic info-->
+        <ul class="nav navbar-nav hidden-sm">
+        <li class="dropdown pos-stc">
+            <a id="statistic_pane" data-status="false" href="#" data-toggle="dropdown" class="dropdown-toggle feathericons dropdown-toggle"
+               aria-expanded="false">
+                <i data-feather="pie-chart"></i>
+                <span class="caret"></span>
+            </a>
+            <div class="dropdown-menu wrapper w-full bg-white">
+                <div class="row">
+                    <div class="col-sm-8 b-l b-light">
+                        <div class="m-l-xs m-t-xs  font-bold">动态日历                        </div>
+                        <div class="text-muted m-l-xs " style="font-size: 12px">统计近10个月的博主文章和评论数目</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="post-calendar" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">分类雷达图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="category-radar" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">发布统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="posts-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">分类统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="categories-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">标签统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="tags-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+    
+    <!-- search form -->
+
+    <form id="searchform1" class="searchform navbar-form navbar-form-sm navbar-left shift" method="post"
+          role="search">
+        <div class="form-group">
+            <div class="input-group rounded bg-white-pure box-shadow-wrap-normal">
+                <input  autocomplete="off" id="search_input" type="search" name="s" class="transparent rounded form-control input-sm no-borders padder" required placeholder="搜索（Ctrl + K）">
+                <!--搜索提示-->
+                <ul id="search_tips_drop" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu hide" style="display:
+                 block;top:
+                30px; left: 0px;">
+                </ul>
+                <span id="search_submit" class="transparent input-group-btn">
+                  <button  type="submit" class="transparent btn btn-sm">
+                      <span class="feathericons icon-search"><i data-feather="search"></i></span>
+                      <span class="feathericons animate-spin  hide spin-search"><i
+                                  data-feather="loader"></i></span>
+                  </button>
+              </span>
+            </div>
+            <a href="#search_modal" class="btn btn-sm btn-icon open_search_modal_mobile" data-toggle="modal"
+               aria-label="在弹窗中搜索" title="在弹窗中搜索"><i data-feather="external-link"></i></a>
+        </div>
+    </form>
+    <a href="" style="display: none" id="searchUrl"></a>
+    <!-- / search form -->
+        <ul class="nav navbar-nav navbar-right">
+                <li class="hidden-xs cyber-search-item">
+            <button type="button" class="cyber-search-trigger feathericons" aria-label="打开搜索" title="打开搜索">
+                <i data-feather="search"></i>
+            </button>
+        </li>
+        <li class="dropdown hidden-xs cyber-theme-dropdown">
+            <a href="#" class="cyber-theme-toggle feathericons dropdown-toggle"
+               data-toggle="dropdown" data-theme-menu-trigger aria-haspopup="true" aria-expanded="false"
+               aria-label="主题模式：自动跟随系统" title="主题模式：自动跟随系统">
+                <span data-theme-icon><i data-feather="monitor"></i></span>
+            </a>
+            <ul class="dropdown-menu cyber-theme-menu cyber-dropdown-enter" role="menu">
+                <li data-theme-option="auto" class="active">
+                    <a href="#" role="menuitemradio" aria-checked="true">
+                        <i data-feather="monitor"></i><span>自动跟随系统</span>
+                    </a>
+                </li>
+                <li data-theme-option="light">
+                    <a href="#" role="menuitemradio" aria-checked="false">
+                        <i data-feather="sun"></i><span>浅色模式</span>
+                    </a>
+                </li>
+                <li data-theme-option="dark">
+                    <a href="#" role="menuitemradio" aria-checked="false">
+                        <i data-feather="moon"></i><span>深色模式</span>
+                    </a>
+                </li>
+            </ul>
+        </li>
+                            <!--闲言碎语-->
+            <li class="dropdown">
+                <a href="#" data-toggle="dropdown" class="feathericons dropdown-toggle">
+                    <i data-feather="twitch"></i>
+                    <span class="visible-xs-inline">
+              时光机              </span>
+                    <span class="badge badge-sm up bg-danger pull-right-xs notify_talk">新</span>
+                </a>
+                <!-- dropdown -->
+                <div id="small-talk" class="dropdown-menu w-xl animated fadeInUp">
+                    <div class="panel bg-white">
+                        <div class="panel-heading b-light bg-white">
+                            <strong>
+                                <span class="nav-icon"><i data-feather="instagram"></i></span>
+                                时光机                            </strong>
+                        </div>
+                        <div class="list-group" id="smallRecording">
+                                                    </div>
+                    </div>
+                </div>
+            </li>
+            <!--/闲言碎语-->
+                            <!--登录管理-->
+            <li class="dropdown" id="easyLogin">
+                <a onclick="return false" data-toggle="dropdown" class="dropdown-toggle clear" data-toggle="dropdown">
+                                            <span class="feathericons"><i data-feather="key"></i></span>
+                                        <b class="caret"></b><!--下三角符号-->
+                </a>
+                <!-- dropdown(已经登录) -->
+                                    <div class="dropdown-menu w-lg wrapper bg-white cyber-dropdown-enter" aria-labelledby="navbar-login-dropdown" id="user_panel">
+
+                        <div class="tab-container post_tab" data-stopPropagation="true">
+                            
+                            <div class="tab-content no-border">
+                                <div role="tabpanel" id="login_container" class="tab-pane fade active in">
+                                    <form id="login_form" action="../index.php/action/login/index.html" method="post">
+                                        <div class="form-group">
+                                            <label for="navbar-login-user">用户名</label>
+                                            <input type="text" name="name" id="navbar-login-user" class="form-control" placeholder="用户名或电子邮箱"></div>
+                                        <div class="form-group">
+                                            <label for="navbar-login-password">密码</label>
+                                            <input autocomplete type="password" name="password" id="navbar-login-password"
+                                                   class="form-control" placeholder="密码"></div>
+                                        <button style="width: 100%" type="submit"  class="user_op_submit btn-rounded box-shadow-wrap-lg btn-gd-primary padder-lg">
+                                            <span>登录</span>
+                                            <span class="text-active">登录中...</span>
+                                            <i class="animate-spin  fontello fontello-spinner hide"></i>
+                                        </button>
+
+                                        <input type="hidden" name="referer" value="../index.html"></form>
+                                </div>
+
+                                                            </div>
+                        </div>
+                    </div>
+                            </li>
+            <!--/登录管理-->
+            </ul>
+    </div>
+    <!-- / navbar collapse -->
+</header>
+  <div id="search_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="search_modal_title" aria-describedby="search_modal_status">
+   <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content box-shadow-wrap-lg">
+     <div class="modal-header">
+        <div class="search-modal-heading">
+            <div id="search_modal_title" class="search-modal-kicker">SEARCH / ARCHIVE</div>
+            <button type="button" class="close" data-dismiss="modal" aria-label="关闭搜索"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <form id="search_modal_form" class="form-group" role="search">
+            <div class="input-group box-shadow-wrap-normal slight-border">
+                <input autocomplete="off" id="search_modal_input" type="search" name="s" class="transparent form-control input-sm padder" required placeholder="输入关键词搜索…" aria-controls="search_modal_list time_search_modal_list">
+                <!--搜索提示-->
+                <span id="search_modal_submit" class="transparent input-group-btn">
+                  <button type="submit" class="transparent btn btn-sm" aria-label="提交搜索">
+                      <span class="feathericons icon-search"><i data-feather="search"></i></span>
+                      <span class="feathericons animate-spin hide spin-search"><i data-feather="loader"></i></span>
+                  </button>
+                </span>
+            </div>
+        </form>
+        <div id="search_modal_status" class="search-modal-status" role="status" aria-live="polite"></div>
+     </div> 
+     <div class="modal-body"> 
+      <div class="tab-container post_tab"> 
+       <ul class="nav no-padder b-b scroll-hide" role="tablist"> 
+        <li class="nav-item active" role="presentation"><a id="search_modal_tab_posts" class="nav-link active" style="" data-toggle="tab" role="tab" data-target="#post_search_content" aria-controls="post_search_content" aria-selected="true" tabindex="0">文章</a></li> 
+        <li class="nav-item " role="presentation"><a id="search_modal_tab_time" class="nav-link " style="" data-toggle="tab" role="tab" data-target="#time_search_content" aria-controls="time_search_content" aria-selected="false" tabindex="0">时光机</a></li> 
+       </ul> 
+       <div class="tab-content no-border no-padder">
+       <div role="tabpanel" id="post_search_content" class="tab-pane fade active in" aria-labelledby="search_modal_tab_posts" tabindex="0">
+       <ul id="search_modal_list" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu">
+                </ul>
+        </div>
+        
+        
+       <div role="tabpanel" id="time_search_content" class="tab-pane fade" aria-labelledby="search_modal_tab_time" tabindex="0">
+       <ul id="time_search_modal_list" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu">
+                </ul>
+        </div>
+                
+       </div>
+       <!--tab-content--> 
+      </div> 
+      <!--tab-container-->
+     </div> 
+     <!--modal-body--> 
+    </div>
+    <!--modal-content--> 
+   </div>
+   <!--modal-dialog--> 
+  </div>
+  <!--modal-->  <!-- / headnav -->
+
+  <!--选择侧边栏的颜色-->
+  <aside id="aside" class="gpu-speed app-aside hidden-xs bg-white">  <!--<aside>-->
+        <div class="aside-wrap" layout="column">
+          <!-- user：放在 navi-wrap（滚动层）之外。aside-wrap 是 flex column，
+               头像名片固定在顶部，下方导航在 navi-wrap 自己的层里滚动 -->
+          <div class="clearfix hidden-xs text-center hide  show" id="aside-user">
+            <div class="dropdown wrapper m-t-sm ">
+                <div ui-nav>
+                    <span class="thumb-lg w-auto-folded avatar  ">
+                                                <a href="../start-page.html" no-pjax data-no-instant>
+                            <img src="https://secure.gravatar.com/avatar/4def66041e55b5dbc57b2af220c6d9d4?s=220&amp;r=X&amp;d=mm" class="img-full img-circle">
+                        </a>
+                        
+                      <i class="md b-white bottom hide" id="auto_status" data-toggle="tooltip" data-placement="left"
+                           title=""></i>
+                                      </span>
+                </div>
+                              <a href="#" data-toggle="dropdown" class="dropdown-toggle hidden-folded  ">
+                <span class="clear">
+                  <span class="block">
+                    <strong class="font-bold text-lt">柠檬</strong>
+                    <b class="caret"></b>
+                  </span>
+                  <span class="text-muted text-xs block">无限摸鱼</span>
+                </span>
+              </a>
+              <!-- dropdown -->
+              <ul class="dropdown-menu animated fadeIn w hidden-folded no-padder">
+                <li class="wrapper b-b m-b-sm bg-info m-n">
+                  <span class="arrow top hidden-folded arrow-info"></span>
+                  <div>
+                                                <p>晚上好，注意早点休息</p>
+                                  </div>
+                  <div class="progress progress-xs m-b-none dker">
+                    <div class="progress-bar bg-white" data-toggle="tooltip" data-original-title="时间已经度过8.33%" style="width: 8.33%"></div>
+                  </div>
+                </li>
+              </ul>
+              <!-- / dropdown -->
+                            </div>
+          </div>
+          <!-- / user -->
+
+        <div class="navi-wrap scroll-y scroll-hide" flex>
+          <!-- nav -->
+          <nav ui-nav class="navi clearfix">
+            <ul class="nav">
+             <!--index-->
+                <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+<!--                <span>--><!--</span>-->
+              </li>
+                                          <!--主页-->
+              <li>
+                <a href="../index.html" class="auto">
+                    <span class="nav-icon"><i data-feather="home"></i></span>
+                    <span>首页</span>
+                </a>
+              </li>
+              <!-- /主页 -->
+                            <li> <a target="_self" href="" 
+class ="auto"><span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span><span class="nav-icon" ><i data-feather="tool"></i></span><span >小站的其他工具</span></a><ul class="nav nav-sub dk"><li> <a target="_self" href="https://realcugan.lemonno.xyz/" 
+class ="auto"><span class="nav-icon" ><i data-feather="cpu"></i></span><span >动漫图片超分辨率</span></a></li></ul></li>                              <li class="line dk"></li>
+			<!--Components-->
+              <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+<!--                <span>--><!--</span>-->
+              </li>
+              <!--分类category-->
+                              <li >
+                <a class="auto">
+                  <span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span>
+<!--                  <i class="glyphicon glyphicon-th"></i>-->
+                    <span class="nav-icon"><i data-feather="grid"></i></span>
+
+                    <span>分类</span>
+                </a>
+                <ul class="nav nav-sub dk">
+<!--                  <li class="nav-sub-header">-->
+<!--                    <a>-->
+<!--                      <span>--><!--</span>-->
+<!--                    </a>-->
+<!--                  </li>-->
+                  <!--循环输出分类-->
+
+                    <li class="category-level-0 category-parent"><a  href="../category/default/index.html"><b class="badge pull-right">18</b>默认分类</a></li>
+                    <!--/循环输出分类-->
+
+                </ul>
+              </li>
+                                    <!--独立页面pages-->
+              <li>
+                <a class="auto">
+                  <span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span>
+                    <span class="nav-icon"><i data-feather="file"></i></span>
+                  <span>页面</span>
+                </a>
+                <ul class="nav nav-sub dk">
+<!--                  <li class="nav-sub-header">-->
+<!--                    <a data-no-instant>-->
+<!--                      <span>--><!--</span>-->
+<!--                    </a>-->
+<!--                  </li>-->
+                    <!--这个字段不会被显示出来-->
+                  <!--循环输出独立页面-->
+                                                                                   <li><a href="../start-page.html" no-pjax data-no-instant><span>关于</span></a></li>
+                                                                 <li><a href="../cross.html"><span>时光机</span></a></li>
+                                                                 <li><a href="../friends.html" no-pjax data-no-instant><span>友情链接</span></a></li>
+                                   </ul>
+              </li>
+                                                    <!--友情链接：直接进入星际友链页面（阿卡宇宙）-->
+                              <li>
+                <a href="../friends.html" no-pjax data-no-instant>
+                    <span class="nav-icon"><i data-feather="globe"></i></span>
+                  <span>友链</span>
+                </a>
+              </li>
+                                                </ul>
+          </nav>
+          <!-- nav -->
+        </div>
+          <!--end of .navi-wrap-->
+            <!--left_footer-->
+                            <div id="left_footer" class="social_icon box-shadow-wrap-normal aside-items b-normal nav-xs lt">
+                    <a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="评论RSS订阅"
+                           target="_blank"  href="../feed/index.xml" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="message-square"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="文章RSS订阅"
+                           target="_blank"  href="../feed/index.xml" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="rss"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="舞萌DX — 收藏品查询"
+                           target="_self"  href="https://sdgb.lemonno.xyz/" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="smile"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="我的Github"
+                           target="_self"  href="https://github.com/lemonno2333" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="github"></i></span>
+                        </a>                </div>
+                  </div><!--.aside-wrap-->
+  </aside>
+<!-- content -->
+<div id="content" class="app-content">
+    <div class="resize-pane">
+        <div id="trigger_left_content" class="trigger_content"><div class="trigger_drag_content"></div></div>
+        <div id="trigger_left_button" data-placement="right" data-toggle="tooltip" data-original-title="点击展开左侧边栏" class="normal-widget resize-pane-trigger box-shadow-wrap-lg"><i data-feather="sidebar"></i></div>
+    </div>
+    <!--loading animate-->
+    <div id="loading" class="butterbar active hide">
+            <span class="bar"></span>
+        </div>	<!-- / aside -->
+<!-- <div id="content" class="app-content"> -->
+   <a class="off-screen-toggle hide"></a>
+   <main class="app-content-body animated fadeIn">
+    <div class="hbox hbox-auto-xs hbox-auto-sm">
+    <!--文章-->
+     <div class="col center-part gpu-speed" id="post-panel">
+         <!--生成分享图片必须的HTML结构-->
+             <!--标题下的一排功能信息图标：作者/时间/浏览次数/评论数/分类-->
+      
+        <header id="small_widgets" class="bg-light lter wrapper-md">
+             <h1 class="entry-title m-n font-thin text-black l-h">微信小票机P4的不完全折腾笔记</h1>
+             <div class="toolset" aria-label="文章工具">
+                 <span class="toolset-label">阅读设置</span><button type="button" class="reading-tool reading-font-size" data-reading-action="font" aria-pressed="false" aria-label="调整文章字号" data-toggle="tooltip" data-original-title="调整文章字号"><i data-feather="type"></i></button><button type="button" class="reading-tool reading-line-height" data-reading-action="line" aria-pressed="false" aria-label="调整行距" data-toggle="tooltip" data-original-title="调整行距"><i data-feather="align-justify"></i></button><button type="button" class="reading-tool reading-width" data-reading-action="width" aria-pressed="false" aria-label="调整正文宽度" data-toggle="tooltip" data-original-title="调整正文宽度"><i data-feather="maximize-2"></i></button><button type="button" class="reading-tool reading-reset" data-reading-action="reset" aria-label="恢复阅读设置" data-toggle="tooltip" data-original-title="恢复阅读设置"><i data-feather="rotate-ccw"></i></button><a class="speech-button m-l-sm superscript" data-toggle="tooltip" data-original-title="朗读文章"><i data-feather="mic"></i></a><a data-morphing style="vertical-align: -1px;" id="morphing" data-src="#morphing-content" href="javascript:;" class="read_mode reading-tool superscript m-l-sm" 
+data-toggle="tooltip" data-placement="right" data-original-title="阅读模式"><i data-feather="book-open"></i></a></div>       <!--文章标题下面的小部件-->
+                  <ul  class="entry-meta text-muted list-inline m-b-none small
+             post-head-icon">
+             <!--作者-->
+             <li class="meta-author"><span class="post-icons"><i data-feather="user"></i></span><span
+                         class="sr-only">博主：</span> <a class="meta-value" href="../author/1/index.html" rel="author"> Lemonno</a></li>
+             <!--发布时间-->
+             <li class="meta-date" data-toggle="tooltip" data-html="true" data-original-title="2026 年 08 月 25 日 11 : 58  PM"><span class="post-icons"><i data-feather="clock"></i></span><span class="sr-only">发布时间：</span><time class="meta-value">2026 年 08 月 25 日</time></li>
+             <!--浏览数-->
+             <li class="meta-views"><span class="post-icons"><i data-feather="eye"></i></span><span class="meta-value">2511&nbsp;次浏览</span></li>
+                              <!--评论数-->
+                 <li class="meta-comments"><span class="post-icons"><i data-feather="message-circle"></i></span><a
+                             class="meta-value" href="#comments">9 条评论</a></li>
+             
+             <!--文字数目-->
+             <li class="meta-word"><span class="post-icons"><i data-feather="pen-tool"></i></span><span class="meta-value">5897字数</span></li>
+             <!--分类-->
+             <li class="meta-categories"><span class="post-icons"><i data-feather="hash"></i></span><span class="sr-only">分类：</span> <span class="meta-value" id="post_category"><a href="../category/default/index.html">默认分类</a></span></li>
+         </ul>
+      </header>
+      <div class="wrapper-md">
+	   <ol class="breadcrumb bg-white-pure panel no-shadow" itemscope=""><li class="breadcrumb-capsule breadcrumb-capsule-nav">
+                     <a href="../index.html" itemprop="breadcrumb" title="返回首页" data-toggle="tooltip"><span class="home-icons"><i data-feather="home"></i></span>首页</a>
+                     <span class="breadcrumb-nav-separator" aria-hidden="true">/</span><span class="breadcrumb-nav-current active">正文</span></li>
+              <li class="breadcrumb-capsule breadcrumb-capsule-share">
+   <span class="breadcrumb-share-label">分享到：</span>
+   <style>
+   .breadcrumb i.iconfont.icon-qzone:after {
+    padding: 0 0 0 5px;
+    color: #ccc;
+    content: "/\00a0";
+    }
+    
+   </style>
+   <a href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=P4.html&title=微信小票机P4的不完全折腾笔记&site=__SELF__/index.html" itemprop="breadcrumb" target="_blank" title="" data-toggle="tooltip" data-original-title="分享到QQ空间" onclick="window.open(this.href, 'qzone-share', 'width=550,height=335');return false;"><i style ="font-size:15px;" class="iconfont icon-qzone" aria-hidden="true"></i></a>
+   <a href="https://service.weibo.com/share/share.php?url=P4.html&title=微信小票机P4的不完全折腾笔记" target="_blank" itemprop="breadcrumb" title="" data-toggle="tooltip" data-original-title="分享到微博" onclick="window.open(this.href, 'weibo-share', 'width=550,height=335');return false;"><i style ="font-size:15px;" class="fontello fontello-weibo" aria-hidden="true"></i></a></li></ol>       <!--博客文章样式 begin with .blog-post-->
+       <div id="postpage" class="blog-post">
+        <article class="single-post panel">
+        <!--文章页面的头图-->
+        <div class="entry-thumbnail" aria-hidden="true"><div class="item-thumb lazy"  style="background-image: url(../usr/uploads/2026/08/2828754244.png)"></div></div>         <!--文章内容-->
+         <div id="post-content" class="wrapper-lg" data-reading-id="77">
+
+             <script>
+        LocalConst.POST_MATHJAX = ""
+        LocalConst.EDITOR_CHOICE = "origin"
+</script><div class="content-edit" data-edit_action="../action/content-edit/index.html" data-cid="" style="display: none">
+<form method="post" class="post-edit-content slight-border">
+<div class="grow-wrap">
+<textarea onInput="this.parentNode.dataset.replicatedValue = this.value" name="text"  rows="3" maxlength="65525" class="border-radius-6-top textarea form-control no-border" data-tribute="true">
+前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。
+
+![请输入图片描述](../usr/uploads/2026/08/2828754244.png)
+
+到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整5卷纸我又不是真的商户什么时候才能用完。
+
+搜了一下，唯一一个有记载的就是N站的一个帖子 [1元买了台微信收款小票机4G版P5](https://www.nodeseek.com/post-655319-1) ，但是也并没有什么用，里面没有任何有用的消息。在多方询问下，得知，后台小程序里有一个可以给小票自定义推广位的页面，在那里设置完推广位之后，选择打印，就能打印推广位了。
+
+如果你这个时候不小心打开了抓包软件，就能在里面找到
+
+```
+https://xxxxxxxxxx/smartqr/printerad/printad
+```
+
+从api名称就能看到，这个接口确实是留给打印广告的，里面的内容大致为
+
+```js
+{
+  "device_sn": "",
+  "ad_content": {
+    "user_define_template": {
+      "root": [
+        {
+          "text": {
+            "column": [
+              {
+                "value": "123"
+              }
+            ],
+            "column_align": [
+              {}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "account_type": ,
+  "sid": ""
+}
+```
+
+聪明的你一定就知道下一步该做什么了，随后，你就可以用这个小票机打印你想打印的东西了。
+
+但还没完，只知道能打印文字那也太无聊了，这个小票机能做到的上限是什么呢，在和gpt一起捣鼓了两天之后，也算是把目前能做到摸了个大概了。
+
+如果你懒得看下面的内容的话，可以直接下载[WeChat Printer](https://github.com/lemonno2333/WeChat-Printer)进行使用
+
+![请输入图片描述](../usr/uploads/2026/08/128160615.jpg)
+
+PS：这里的sid是有有效期的，过期之后得重新抓一次
+
+## 接口结构
+
+所有打印内容都通过：
+
+```json
+{
+  "ad_content": {
+    "user_define_template": {
+      "root": []
+    }
+  }
+}
+```
+
+发送。
+
+其中 `root` 是一个数组。
+
+数组中的元素会按照顺序从上到下依次打印。
+
+目前确认存在三种组件：
+
+* content（表格/文本）
+* icon（二维码/图片）
+* text（简单文本）
+
+---
+
+## content：最重要的组件
+
+目前绝大多数排版都是通过 `content` 完成的。
+
+例如：
+
+```json
+{
+  "content": {
+    "column_align": [
+      {
+        "column_width": 20,
+        "style": {
+          "justification": 0
+        }
+      },
+      {
+        "column_width": 10,
+        "style": {
+          "justification": 2
+        }
+      }
+    ],
+    "lines": {
+      "linelist": [
+        {
+          "column": [
+            "可乐",
+            "3"
+          ]
+        }
+      ]
+    },
+    "maxcolumn": 2,
+    "style": {
+      "height": 0,
+      "width": 0
+    }
+  }
+}
+```
+
+---
+
+### 列数
+
+目前已经验证：
+
+```text
+1列
+2列
+3列
+5列
+```
+
+都可以正常工作。
+
+五列表格测试结果也完全正常。
+
+例如：
+
+```text
+#   项目          单价   数量   小计
+1   手冲咖啡超大杯  28     2     56
+```
+
+---
+
+### 列宽
+
+`column_width` 不是实际宽度。
+
+而是权重。
+
+例如：
+
+```text
+10 : 20
+```
+
+和：
+
+```text
+20 : 40
+```
+
+最终效果完全一致。
+
+因此可以理解为类似 CSS 的 flex 权重。
+
+---
+
+### 对齐
+
+```json
+{
+  "style": {
+    "justification": 0
+  }
+}
+```
+
+对应：
+
+```text
+0 = 左对齐
+1 = 居中
+2 = 右对齐
+```
+
+无论是整行还是单列都支持，图片/二维码/表格也都支持用这个设置对齐方式。
+
+---
+
+### 字体大小
+
+目前确认：
+
+```text
+height = 0
+width  = 0
+```
+
+标准字体。
+
+```text
+height = 1
+width  = 1
+```
+
+双倍字体。
+
+```text
+height = 2
+width  = 2
+```
+
+也能正常使用。你也可以单独设定height和width的值，例如
+
+```text
+height = 1
+width  = 0
+```
+
+就可以得到一个窄窄的字，反之则是宽宽的字。在不能换字体的情况下，也算是多了一点可玩性。
+
+---
+
+### 自动换行
+
+如果某列文字超出分配宽度：
+
+```text
+手冲咖啡超大杯
+```
+
+会自动折行，而且不会影响其它列，例如：
+
+```text
+手冲咖啡超
+大杯
+```
+
+右边价格列依旧保持正常对齐，排版逻辑比我想象中完善很多。
+
+---
+
+### content 的一个坑
+
+我原本以为
+
+```json
+{
+  "lines": {
+    "linelist": [
+      {...},
+      {...}
+    ]
+  }
+}
+```
+
+可以实现多行表格，结果直接打印空白。这玩意儿还不能和其他的小票机一样content里面塞完整个小票的内容，一个 content 节点只能渲染一行。如果要实现：
+
+```text
+商品A
+商品B
+商品C
+```
+
+就只能这样写
+
+```json
+{
+  "root": [
+    { "content": {...} },
+    { "content": {...} },
+    { "content": {...} }
+  ]
+}
+```
+
+---
+
+## icon：二维码与图片
+
+### 二维码
+
+在官方小程序中，二维码是这样实现的
+
+```json
+{
+  "icon": {
+    "type": 1,
+    "value": "https://example.com"
+  }
+}
+```
+
+value的值并不是一个图片链接，而是一个链接，在多次测试后得知
+
+```text
+type = 1
+```
+
+就是二维码组件，value既可以是 URL，也可以是任意字符串，最后打印的时候会自动转换成二维码打印出来。但是这个小票机的精度很低，这里塞的值太长的话，二维码容易糊在一起，就扫不了了。
+
+---
+
+### 图片
+
+依旧是官方小程序，图片就简单多了，是这样实现的
+
+```json
+{
+  "icon": {
+    "type": 3,
+    "value": "https://example.com/test.png"
+  }
+}
+```
+
+```text
+type = 3
+```
+
+也就是图片组件了，我刚开始以为图片的url只能用官方的接口，或者只能用腾讯的域名，毕竟那张联通卡很有可能是一个物联卡，可能并不能访问非腾讯的资源，但是我错了，这里的url什么都能填，唯一需要注意的是，url不能太长，太长小票机就会读不到图片了。
+
+以及不管你传入什么尺寸的图片，都只会按照固定大小和固定比例1：1打印出来，而且如果是png图片，透明像素会被填充为黑色。
+
+#### 进阶：灰度图片
+
+这里踩了很久的坑，由于小票机只能打印黑色，所以这里打印图片都会被二值化，根本没法看，唯一的解决办法就是在交给小票机之前，手动将图片抖动处理比如Floyd-Steinberg，Atkinson，Bayer，处理之后，图片中灰色的地方就能用密集度不一样的小点打印出来，视觉上看起来就会有颜色的过渡。
+
+### 其他 type
+
+其他的type我也试过了，要么打印出来是空白，要么服务器直接拒绝了，摸黑测试过于困难于是就放弃了，交给有缘人吧
+
+---
+
+## text：简单文本组件
+
+除了 content 之外，还存在一个组件
+
+```json
+{
+  "text": {
+    "value": "Hello World"
+  }
+}
+```
+
+不过目前看比较鸡肋，因为它的样式基本不会生效，字体大小也无法调整，除非你懒得写太多东西进json，否则大多数场景下直接用 content 更方便，能自定义的东西也更多。
+
+---
+
+## 特殊控制符
+
+目前发现一个有意思的地方。
+
+```json
+{
+  "text": {
+    "value": "__EOL__"
+  }
+}
+```
+
+会输出一个空白行，相当于换行符，但
+
+```text
+__LINE__
+__CUT__
+```
+
+只会被当作普通文字打印出来。
+
+## 可以打印的特殊字符
+
+### 特殊符号
+
+```
+∞、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈〉《》「」『』〖〗【】
+±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥
+∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※
+→←↑↓〓〡〢〣〤〥〦〧〨〩㊣
+㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕
+︰￢￤℡ˊˋ˙–―‥‵℅℉
+↖↗↘↙∕∟∣≒≦≧⊿
+═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬
+╭╮╯╰╱╲╳
+▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▓▔▕
+▼▽◢◣◤◥☉⊕〒〝〞
+```
+
+### 罗马数字
+
+```
+ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ
+ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ
+```
+
+### 带圈、带括号数字
+
+```
+⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛
+⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇
+①②③④⑤⑥⑦⑧⑨⑩
+㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩
+```
+
+### 拼音字母
+
+```
+āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü
+```
+
+### 希腊字母
+
+```
+ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ
+αβγδεζηθικλμνξοπρστυφχψω
+```
+
+### 已确认可打印的上标样式字符
+
+```
+˙  *  ′
+```
+
+## 已知支持的能力
+
+目前已经确认支持：
+
+* 普通文本
+* 大字体
+* 超大字体
+* 自动换行
+* 左中右对齐
+* 单列表格
+* 双列表格
+* 三列表格
+* 五列表格
+* 二维码
+* 图片 URL
+* 图文混排
+* 空白行
+
+---
+
+## 目前还没搞清楚的部分
+
+虽然已经能正常打印复杂内容了，但还有几个地方没测试：
+
+### root 最大节点数
+
+目前还没测试过上限，理论上应该存在服务端限制，但谁能写那么多东西呢，大不了多打几次嘛
+
+### 是否存在更多组件
+
+目前只发现：
+
+```text
+content
+icon
+text
+```
+
+三个组件，不确定是否存在
+
+```text
+barcode
+line
+table
+```
+
+之类隐藏组件。
+
+---
+
+### icon.type 是否还有其它合法值
+
+目前已知
+
+```text
+1 = QRCode
+3 = Image
+```
+
+但理论上应该还有其它枚举值，只是暂时没找到。
+
+type：2的话能被服务器接受，但是打出来是空白
+
+## 总结
+
+折腾了半天发现这玩意儿也没什么好玩的，所以搓了一个小程序让他可以打印聊天记录，找不到我人的时候就可以飞鸽传书了。但每次打印的时候都有一个巨大的语音播报，所以干脆拆机给喇叭拔了。至于他还能做什么呢，我也就不知道了，等其他有缘人来折腾吧。![请输入图片描述](../usr/uploads/2026/08/807847754.png)
+
+</textarea>
+</div>
+<div class="panel-footer bg-light lter border-radius-6-bottom">
+<button type="submit" class="btn-xs btn m-b-xs btn-info btn-addon submit">确认</button> 
+<button type="button" class="btn-xs btn m-b-xs btn btn-addon cancel">取消</button>
+</div>
+</form></div><div class="entry-content l-h-2x" id="md_handsome_origin"><p>前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。</p><p><img src="../usr/uploads/2026/08/2828754244.png" alt="请输入图片描述" title="请输入图片描述" style=""></p><p>到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整5卷纸我又不是真的商户什么时候才能用完。</p><p>搜了一下，唯一一个有记载的就是N站的一个帖子 <span class="external-link"><a class="no-external-link" href="https://www.nodeseek.com/post-655319-1" target="_blank"><i data-feather="external-link"></i>1元买了台微信收款小票机4G版P5</a></span> ，但是也并没有什么用，里面没有任何有用的消息。在多方询问下，得知，后台小程序里有一个可以给小票自定义推广位的页面，在那里设置完推广位之后，选择打印，就能打印推广位了。</p><p>如果你这个时候不小心打开了抓包软件，就能在里面找到</p><pre><code>https://xxxxxxxxxx/smartqr/printerad/printad</code></pre><p>从api名称就能看到，这个接口确实是留给打印广告的，里面的内容大致为</p><pre><code class="lang-js">{
+  &quot;device_sn&quot;: &quot;&quot;,
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: [
+        {
+          &quot;text&quot;: {
+            &quot;column&quot;: [
+              {
+                &quot;value&quot;: &quot;123&quot;
+              }
+            ],
+            &quot;column_align&quot;: [
+              {}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  &quot;account_type&quot;: ,
+  &quot;sid&quot;: &quot;&quot;
+}</code></pre><p>聪明的你一定就知道下一步该做什么了，随后，你就可以用这个小票机打印你想打印的东西了。</p><p>但还没完，只知道能打印文字那也太无聊了，这个小票机能做到的上限是什么呢，在和gpt一起捣鼓了两天之后，也算是把目前能做到摸了个大概了。</p><p>如果你懒得看下面的内容的话，可以直接下载<span class="external-link"><a class="no-external-link" href="https://github.com/lemonno2333/WeChat-Printer" target="_blank"><i data-feather="external-link"></i>WeChat Printer</a></span>进行使用</p><p><img src="../usr/uploads/2026/08/128160615.jpg" alt="请输入图片描述" title="请输入图片描述" style=""></p><p>PS：这里的sid是有有效期的，过期之后得重新抓一次</p><h2>接口结构</h2><p>所有打印内容都通过：</p><pre><code class="lang-json">{
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: []
+    }
+  }
+}</code></pre><p>发送。</p><p>其中 <code>root</code> 是一个数组。</p><p>数组中的元素会按照顺序从上到下依次打印。</p><p>目前确认存在三种组件：</p><ul><li>content（表格/文本）</li><li>icon（二维码/图片）</li><li>text（简单文本）</li></ul><hr><h2>content：最重要的组件</h2><p>目前绝大多数排版都是通过 <code>content</code> 完成的。</p><p>例如：</p><pre><code class="lang-json">{
+  &quot;content&quot;: {
+    &quot;column_align&quot;: [
+      {
+        &quot;column_width&quot;: 20,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 0
+        }
+      },
+      {
+        &quot;column_width&quot;: 10,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 2
+        }
+      }
+    ],
+    &quot;lines&quot;: {
+      &quot;linelist&quot;: [
+        {
+          &quot;column&quot;: [
+            &quot;可乐&quot;,
+            &quot;3&quot;
+          ]
+        }
+      ]
+    },
+    &quot;maxcolumn&quot;: 2,
+    &quot;style&quot;: {
+      &quot;height&quot;: 0,
+      &quot;width&quot;: 0
+    }
+  }
+}</code></pre><hr><h3>列数</h3><p>目前已经验证：</p><pre><code class="lang-text">1列
+2列
+3列
+5列</code></pre><p>都可以正常工作。</p><p>五列表格测试结果也完全正常。</p><p>例如：</p><pre><code class="lang-text">#   项目          单价   数量   小计
+1   手冲咖啡超大杯  28     2     56</code></pre><hr><h3>列宽</h3><p><code>column_width</code> 不是实际宽度。</p><p>而是权重。</p><p>例如：</p><pre><code class="lang-text">10 : 20</code></pre><p>和：</p><pre><code class="lang-text">20 : 40</code></pre><p>最终效果完全一致。</p><p>因此可以理解为类似 CSS 的 flex 权重。</p><hr><h3>对齐</h3><pre><code class="lang-json">{
+  &quot;style&quot;: {
+    &quot;justification&quot;: 0
+  }
+}</code></pre><p>对应：</p><pre><code class="lang-text">0 = 左对齐
+1 = 居中
+2 = 右对齐</code></pre><p>无论是整行还是单列都支持，图片/二维码/表格也都支持用这个设置对齐方式。</p><hr><h3>字体大小</h3><p>目前确认：</p><pre><code class="lang-text">height = 0
+width  = 0</code></pre><p>标准字体。</p><pre><code class="lang-text">height = 1
+width  = 1</code></pre><p>双倍字体。</p><pre><code class="lang-text">height = 2
+width  = 2</code></pre><p>也能正常使用。你也可以单独设定height和width的值，例如</p><pre><code class="lang-text">height = 1
+width  = 0</code></pre><p>就可以得到一个窄窄的字，反之则是宽宽的字。在不能换字体的情况下，也算是多了一点可玩性。</p><hr><h3>自动换行</h3><p>如果某列文字超出分配宽度：</p><pre><code class="lang-text">手冲咖啡超大杯</code></pre><p>会自动折行，而且不会影响其它列，例如：</p><pre><code class="lang-text">手冲咖啡超
+大杯</code></pre><p>右边价格列依旧保持正常对齐，排版逻辑比我想象中完善很多。</p><hr><h3>content 的一个坑</h3><p>我原本以为</p><pre><code class="lang-json">{
+  &quot;lines&quot;: {
+    &quot;linelist&quot;: [
+      {...},
+      {...}
+    ]
+  }
+}</code></pre><p>可以实现多行表格，结果直接打印空白。这玩意儿还不能和其他的小票机一样content里面塞完整个小票的内容，一个 content 节点只能渲染一行。如果要实现：</p><pre><code class="lang-text">商品A
+商品B
+商品C</code></pre><p>就只能这样写</p><pre><code class="lang-json">{
+  &quot;root&quot;: [
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} }
+  ]
+}</code></pre><hr><h2>icon：二维码与图片</h2><h3>二维码</h3><p>在官方小程序中，二维码是这样实现的</p><pre><code class="lang-json">{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 1,
+    &quot;value&quot;: &quot;https://example.com&quot;
+  }
+}</code></pre><p>value的值并不是一个图片链接，而是一个链接，在多次测试后得知</p><pre><code class="lang-text">type = 1</code></pre><p>就是二维码组件，value既可以是 URL，也可以是任意字符串，最后打印的时候会自动转换成二维码打印出来。但是这个小票机的精度很低，这里塞的值太长的话，二维码容易糊在一起，就扫不了了。</p><hr><h3>图片</h3><p>依旧是官方小程序，图片就简单多了，是这样实现的</p><pre><code class="lang-json">{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 3,
+    &quot;value&quot;: &quot;https://example.com/test.png&quot;
+  }
+}</code></pre><pre><code class="lang-text">type = 3</code></pre><p>也就是图片组件了，我刚开始以为图片的url只能用官方的接口，或者只能用腾讯的域名，毕竟那张联通卡很有可能是一个物联卡，可能并不能访问非腾讯的资源，但是我错了，这里的url什么都能填，唯一需要注意的是，url不能太长，太长小票机就会读不到图片了。</p><p>以及不管你传入什么尺寸的图片，都只会按照固定大小和固定比例1：1打印出来，而且如果是png图片，透明像素会被填充为黑色。</p><h4>进阶：灰度图片</h4><p>这里踩了很久的坑，由于小票机只能打印黑色，所以这里打印图片都会被二值化，根本没法看，唯一的解决办法就是在交给小票机之前，手动将图片抖动处理比如Floyd-Steinberg，Atkinson，Bayer，处理之后，图片中灰色的地方就能用密集度不一样的小点打印出来，视觉上看起来就会有颜色的过渡。</p><h3>其他 type</h3><p>其他的type我也试过了，要么打印出来是空白，要么服务器直接拒绝了，摸黑测试过于困难于是就放弃了，交给有缘人吧</p><hr><h2>text：简单文本组件</h2><p>除了 content 之外，还存在一个组件</p><pre><code class="lang-json">{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;Hello World&quot;
+  }
+}</code></pre><p>不过目前看比较鸡肋，因为它的样式基本不会生效，字体大小也无法调整，除非你懒得写太多东西进json，否则大多数场景下直接用 content 更方便，能自定义的东西也更多。</p><hr><h2>特殊控制符</h2><p>目前发现一个有意思的地方。</p><pre><code class="lang-json">{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;__EOL__&quot;
+  }
+}</code></pre><p>会输出一个空白行，相当于换行符，但</p><pre><code class="lang-text">__LINE__
+__CUT__</code></pre><p>只会被当作普通文字打印出来。</p><h2>可以打印的特殊字符</h2><h3>特殊符号</h3><pre><code>∞、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈〉《》「」『』〖〗【】
+±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥
+∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※
+→←↑↓〓〡〢〣〤〥〦〧〨〩㊣
+㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕
+︰￢￤℡ˊˋ˙–―‥‵℅℉
+↖↗↘↙∕∟∣≒≦≧⊿
+═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬
+╭╮╯╰╱╲╳
+▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▓▔▕
+▼▽◢◣◤◥☉⊕〒〝〞</code></pre><h3>罗马数字</h3><pre><code>ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ
+ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ</code></pre><h3>带圈、带括号数字</h3><pre><code>⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛
+⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇
+①②③④⑤⑥⑦⑧⑨⑩
+㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩</code></pre><h3>拼音字母</h3><pre><code>āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü</code></pre><h3>希腊字母</h3><pre><code>ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ
+αβγδεζηθικλμνξοπρστυφχψω</code></pre><h3>已确认可打印的上标样式字符</h3><pre><code>˙  *  ′</code></pre><h2>已知支持的能力</h2><p>目前已经确认支持：</p><ul><li>普通文本</li><li>大字体</li><li>超大字体</li><li>自动换行</li><li>左中右对齐</li><li>单列表格</li><li>双列表格</li><li>三列表格</li><li>五列表格</li><li>二维码</li><li>图片 URL</li><li>图文混排</li><li>空白行</li></ul><hr><h2>目前还没搞清楚的部分</h2><p>虽然已经能正常打印复杂内容了，但还有几个地方没测试：</p><h3>root 最大节点数</h3><p>目前还没测试过上限，理论上应该存在服务端限制，但谁能写那么多东西呢，大不了多打几次嘛</p><h3>是否存在更多组件</h3><p>目前只发现：</p><pre><code class="lang-text">content
+icon
+text</code></pre><p>三个组件，不确定是否存在</p><pre><code class="lang-text">barcode
+line
+table</code></pre><p>之类隐藏组件。</p><hr><h3>icon.type 是否还有其它合法值</h3><p>目前已知</p><pre><code class="lang-text">1 = QRCode
+3 = Image</code></pre><p>但理论上应该还有其它枚举值，只是暂时没找到。</p><p>type：2的话能被服务器接受，但是打出来是空白</p><h2>总结</h2><p>折腾了半天发现这玩意儿也没什么好玩的，所以搓了一个小程序让他可以打印聊天记录，找不到我人的时候就可以飞鸽传书了。但每次打印的时候都有一个巨大的语音播报，所以干脆拆机给喇叭拔了。至于他还能做什么呢，我也就不知道了，等其他有缘人来折腾吧。<img src="../usr/uploads/2026/08/807847754.png" alt="请输入图片描述" title="请输入图片描述" style=""></p></div>
+
+                          <!--文章的页脚部件：打赏和其他信息的输出-->
+             <div class="show-foot"><div class="notebook" data-toggle="tooltip" data-original-title="2026 年 08 月 31 日 01 : 45  AM">
+                     <i class="fontello fontello-clock-o"></i>
+                     <span>最后修改：2026 年 08 月 31 日</span>
+                 </div><div class="copyright" data-toggle="tooltip" data-html="true" data-original-title="转载请保留本文转载地址，著作权归作者所有"><span>© 允许规范转载</span>
+                 </div>
+             </div>
+                         <!--打赏模块-->
+<!--             -->             <div class="support-author">
+                 <button id="support_author"  data-toggle="modal" data-target="#myModal" class="box-shadow-wrap-lg btn_post_footer btn btn-pay btn-yellow btn-rounded"><svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="icon" aria-hidden="true"><path d="M10.084 7.606c3.375-1.65 7.65-1.154 10.493 1.487 3.497 3.25 3.497 8.519 0 11.77-3.498 3.25-9.167 3.25-12.665 0-.897-.834-2.488-2.96-2.488-5.085" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.392 14.78s1.532-1.318-.053-2.79c-1.585-1.473-3.17-.404-3.719.403-.549.807.495 2.082.93 2.69.434.61 1.364 2.182-.054 3.202-1.417 1.012-3.002.658-4.153-.708-1.15-1.367-.602-3.365 0-3.924M17.338 11.982l1.159-1.076M9.87 18.922l.937-.871" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path d="M.8 1.205s7.15 4.673 8.773 6.182c1.623 1.508 3.231 4.008 1.616 5.509-2.195 2.04-4.054.595-6.737-.75-.884-.447-3.15-1.777-3.15-1.777M10.136.9l1.047 3.188" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>打赏</span></button> <div id="myModal" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+                 <div class="modal-dialog modal-sm" role="document">
+                     <div class="modal-content box-shadow-wrap-lg">
+                         <div class="modal-header box-shadow-bottom-normal">
+                             <button type="button" class="close" data-dismiss="modal"><i style="vertical-align: bottom;" data-feather="x-circle"></i></button>
+                             <h4 class="modal-title">赞赏作者</h4>
+                         </div>
+                         <div class="modal-body">
+                             <div class="solid-tab tab-container post_tab">
+                                <ul class="nav no-padder b-b scroll-hide" role="tablist"> <li class="nav-item active" role="presentation"><a class="nav-link active" style="" data-toggle="tab"  role="tab" data-target="#alipay_author"><i class="iconfont icon-alipay" aria-hidden="true"></i>支付宝</a></li><li class="nav-item " role="presentation"><a class="nav-link " style="" data-toggle="tab"  role="tab" data-target="#wechatpay_author"><i class="iconfont icon-wechatpay" aria-hidden="true"></i>微信</a></li>        </ul>
+                                <div class="tab-content no-border"><div role="tabpanel" id="alipay_author" class="tab-pane fade active in">
+                            <img noGallery class="pay-img tab-pane" id="alipay_author" role="tabpanel" src="../usr/themes/handsome/assets/img/loading.svg" data-original="https://selfhold.pages.dev/img/setting_require.png" />
+                            </div><div role="tabpanel" id="wechatpay_author" class="tab-pane fade  ">
+                            <img noGallery  class="pay-img tab-pane" id="wechatpay_author" role="tabpanel" src="../usr/themes/handsome/assets/img/loading.svg" data-original="https://selfhold.pages.dev/img/setting_require.png" />
+                            </div>    </div><!--tab-content-->
+                             </div> <!--tab-container--></div> <!--modal-body-->
+                         </div><!--modal-content-->
+                     </div><!--modal-dialog-->
+                 </div><!--modal-->
+        <button id="star_post" data-cid="77" class="box-shadow-wrap-lg btn_post_footer like_button btn btn-pay btn-rounded">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shake-little unlike_svg feather feather-thumbs-up"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                 <div class="circle-rounded"></div>
+                 <svg class="liked_svg" style="transform: scale(2.2);" xmlns="http://www.w3.org/2000/svg" viewBox="30 30 60 60" width="60" height="60" preserveAspectRatio="xMidYMid meet">
+                    <g clip-path="url(#__lottie_element_1061)">
+                        <g style="display: block;" transform="matrix(1,-0.0000012433954452717444,0.0000012433954452717444,1,47.87498474121094,47.057003021240234)" opacity="1">
+                            <g class="like_rotate">
+                                <g opacity="1" transform="matrix(1,0,0,1,14.376999855041504,11.416000366210938)">
+                                    <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10" stroke="rgb(255,255,255)" stroke-opacity="1" stroke-width="2" d=" M-7.936999797821045,9.531000137329102 C-7.936999797821045,9.531000137329102 3.378000020980835,9.531000137329102 3.378000020980835,9.531000137329102 C3.815999984741211,9.531000137329102 4.209000110626221,9.258999824523926 4.360000133514404,8.847000122070312 C4.360000133514404,8.847000122070312 7.501999855041504,0.36000001430511475 7.501999855041504,0.36000001430511475 C8.020000457763672,-1.0360000133514404 6.986000061035156,-2.5199999809265137 5.497000217437744,-2.5199999809265137 C5.497000217437744,-2.5199999809265137 -0.5669999718666077,-2.5199999809265137 -0.5669999718666077,-2.5199999809265137 C-0.6399999856948853,-2.5199999809265137 -0.6859999895095825,-2.5969998836517334 -0.6499999761581421,-2.6600000858306885 C-0.36800000071525574,-3.1679999828338623 0.6269999742507935,-4.922999858856201 0.8870000243186951,-5.764999866485596 C1.309000015258789,-7.13100004196167 0.847000002861023,-8.715999603271484 -1.4539999961853027,-9.519000053405762 C-1.4759999513626099,-9.526000022888184 -1.4989999532699585,-9.527000427246094 -1.5180000066757202,-9.519000053405762 C-1.5299999713897705,-9.513999938964844 -1.5410000085830688,-9.505999565124512 -1.5490000247955322,-9.494000434875488 C-1.7309999465942383,-9.234999656677246 -2.6489999294281006,-7.934000015258789 -3.6419999599456787,-6.52400016784668 C-4.795000076293945,-4.888000011444092 -6.050000190734863,-3.1059999465942383 -6.380000114440918,-2.638000011444092 C-6.434000015258789,-2.562000036239624 -6.519000053405762,-2.5199999809265137 -6.611000061035156,-2.5199999809265137 C-6.611000061035156,-2.5199999809265137 -7.938000202178955,-2.5199999809265137 -7.938000202178955,-2.5199999809265137 C-7.982999801635742,-2.5199999809265137 -8.020000457763672,-2.4839999675750732 -8.020000457763672,-2.437999963760376 C-8.020000457763672,-2.437999963760376 -8.020000457763672,9.447999954223633 -8.020000457763672,9.447999954223633 C-8.020000457763672,9.494000434875488 -7.982999801635742,9.531000137329102 -7.936999797821045,9.531000137329102z"></path>
+                                    <path fill="rgb(255,255,255)" fill-opacity="1" d=" M-7.936999797821045,9.531000137329102 C-7.936999797821045,9.531000137329102 3.378000020980835,9.531000137329102 3.378000020980835,9.531000137329102 C3.815999984741211,9.531000137329102 4.209000110626221,9.258999824523926 4.360000133514404,8.847000122070312 C4.360000133514404,8.847000122070312 7.501999855041504,0.36000001430511475 7.501999855041504,0.36000001430511475 C8.020000457763672,-1.0360000133514404 6.986000061035156,-2.5199999809265137 5.497000217437744,-2.5199999809265137 C5.497000217437744,-2.5199999809265137 -0.5669999718666077,-2.5199999809265137 -0.5669999718666077,-2.5199999809265137 C-0.6399999856948853,-2.5199999809265137 -0.6859999895095825,-2.5969998836517334 -0.6499999761581421,-2.6600000858306885 C-0.36800000071525574,-3.1679999828338623 0.6269999742507935,-4.922999858856201 0.8870000243186951,-5.764999866485596 C1.309000015258789,-7.13100004196167 0.847000002861023,-8.715999603271484 -1.4539999961853027,-9.519000053405762 C-1.4759999513626099,-9.526000022888184 -1.4989999532699585,-9.527000427246094 -1.5180000066757202,-9.519000053405762 C-1.5299999713897705,-9.513999938964844 -1.5410000085830688,-9.505999565124512 -1.5490000247955322,-9.494000434875488 C-1.7309999465942383,-9.234999656677246 -2.6489999294281006,-7.934000015258789 -3.6419999599456787,-6.52400016784668 C-4.795000076293945,-4.888000011444092 -6.050000190734863,-3.1059999465942383 -6.380000114440918,-2.638000011444092 C-6.434000015258789,-2.562000036239624 -6.519000053405762,-2.5199999809265137 -6.611000061035156,-2.5199999809265137 C-6.611000061035156,-2.5199999809265137 -7.938000202178955,-2.5199999809265137 -7.938000202178955,-2.5199999809265137 C-7.982999801635742,-2.5199999809265137 -8.020000457763672,-2.4839999675750732 -8.020000457763672,-2.437999963760376 C-8.020000457763672,-2.437999963760376 -8.020000457763672,9.447999954223633 -8.020000457763672,9.447999954223633 C-8.020000457763672,9.494000434875488 -7.982999801635742,9.531000137329102 -7.936999797821045,9.531000137329102z"></path>
+                                </g>
+                                <g opacity="1" transform="matrix(1,0,0,1,2.694000005722046,14.967000007629395)">
+                                    <path fill="rgb(255,255,255)" fill-opacity="1" d=" M0.5019999742507935,7.0269999504089355 C0.5019999742507935,7.0269999504089355 -0.5019999742507935,7.0269999504089355 -0.5019999742507935,7.0269999504089355 C-0.7789999842643738,7.0269999504089355 -1.003999948501587,6.802000045776367 -1.003999948501587,6.525000095367432 C-1.003999948501587,6.525000095367432 -1.003999948501587,-6.525000095367432 -1.003999948501587,-6.525000095367432 C-1.003999948501587,-6.802000045776367 -0.7789999842643738,-7.0269999504089355 -0.5019999742507935,-7.0269999504089355 C-0.5019999742507935,-7.0269999504089355 0.5019999742507935,-7.0269999504089355 0.5019999742507935,-7.0269999504089355 C0.7789999842643738,-7.0269999504089355 1.003999948501587,-6.802000045776367 1.003999948501587,-6.525000095367432 C1.003999948501587,-6.525000095367432 1.003999948501587,6.525000095367432 1.003999948501587,6.525000095367432 C1.003999948501587,6.802000045776367 0.7789999842643738,7.0269999504089355 0.5019999742507935,7.0269999504089355z"></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                 </svg>
+                 <span>赞&nbsp;<span id="like_label" class="like_label">1</span></span>
+                 </button><div class="mt20 text-center article__reward-info">
+                        <span class="mr10">如果觉得我的文章对你有用，请随意赞赏</span>
+                       </div>
+                     </div><!--support-author-->             <!--/文章的页脚部件：打赏和其他信息的输出-->
+         </div>
+        </article>
+       </div>
+          <div id="refer_container" class="tab-container post_tab panel tab-content" data-url="../action/content-get/index.html">
+              <ul class="nav no-padder b-b">
+                  <li class="nav-item active"><a class="nav-link" href="" data-toggle="tab" data-target="#refer_posts">文章引用</a></li>
+                  <li class="nav-item"><a class="nav-link" href="" data-toggle="tab" data-target="#used_posts">反向引用</a></li>
+              </ul>
+              <div class="loading-panel text-center m-t-lg m-b-lg">
+                  <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+              </div>
+              <div class="tab-pane active" id="refer_posts">
+              <div class="empty" style="display: none">暂未引用其他文章</div>
+                  <ul class="nav nav-sub dk padder-md">
+                  </ul>
+              </div>
+              <div class="tab-pane" id="used_posts">
+                  <div class="empty" style="display: none">暂未被其它文章引用</div>
+                  <ul class="nav nav-sub dk padder-md">
+                  </ul>
+              </div>
+          </div>
+       <!--上一篇&下一篇-->
+       <nav class="m-t-lg m-b-lg">
+        <ul class="pager">
+        <li class="next"> <a class="box-shadow-wrap-normal" href="Apple.html" title="Apple 钥匙串异常修复日志" data-toggle="tooltip"><span class="pager-label">下一篇</span><strong>Apple 钥匙串异常修复日志</strong></a></li>   <li class="previous"> <a class="box-shadow-wrap-normal" href="RealCUGAN.html" title="RealCUGAN 网页端超·分辨率" data-toggle="tooltip"><span class="pager-label">上一篇</span><strong>RealCUGAN 网页端超·分辨率</strong></a></li>        </ul>
+       </nav>
+       <!--评论-->
+        
+            <style>
+            textarea#comment{
+                background-image: url('https://s2.ax1x.com/2019/07/20/ZzaGcV.png');
+                background-color: #ffffff;
+                transition: background-position 0.32s cubic-bezier(0, 0.634, 0.289, 0.989) 0s;
+            }
+            textarea#comment:focus {
+                background-position-y: 105px;
+                transition: background-position 0.32s cubic-bezier(0, 0.634, 0.289, 0.989) 0s;
+            }
+        </style>
+    
+    
+    <div id="comments">
+
+                    <!--评论列表-->
+            <div id="post-comment-list" class="skt-loading"><h4 class="comments-title m-t-lg m-b">9 条评论</h4><nav class="loading-nav text-center m-t-lg m-b-lg hide">
+<p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+</nav><ol class="comment-list">
+        <!--自定义评论代码结构-->
+
+        <li id="comment-15" class="comment-body comment-parent comment-odd">
+            <div id="div-comment-15" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=474985908&s=100" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">紫橙ccc</b>
+                                <a data-coid="15" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-15"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-11-05T17:25:45+08:00">November 5th, 2026 at 05:25 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b></b></span><div class="comment-content-true">
+                            <p>sn码现在得从抓包里面拿，网络状态里面的sn比机器底部或者小程序底部显示的SN长一大截</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=15#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-15', 15, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    
+        <!--自定义评论代码结构-->
+
+        <li id="comment-13" class="comment-body comment-parent comment-even">
+            <div id="div-comment-13" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://cravatar.cn/avatar/3517d47f70a71b8263b810ceac86dbf4?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">clipboard</b>
+                                <a data-coid="13" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-13"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-09-05T19:31:24+08:00">September 5th, 2026 at 07:31 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b></b></span><div class="comment-content-true">
+                            <div class="hideContent">该评论仅登录用户及评论双方可见</div>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=13#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-13', 13, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    
+        <!--自定义评论代码结构-->
+
+        <li id="comment-8" class="comment-body comment-parent comment-odd">
+            <div id="div-comment-8" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://cravatar.cn/avatar/806ec84d2d67f01b3a56fc5bc728e0b4?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">kuuuuuuumoo</b>
+                                <a data-coid="8" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-8"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-08-29T03:27:48+08:00">August 29th, 2026 at 03:27 am</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b></b></span><div class="comment-content-true">
+                            <p>撕了一下电源附近的贴纸，发现露出了一个micro usb但是插上好像没有用？不知道作者有做过测试吗（<br>以及这台设备是不是没有改装成USB打印机的可能性</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=8#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-8', 8, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断开始 -->
+                <div class="comment-children list-unstyled m-l-xxl">
+                    <ol class="comment-list">
+        <!--自定义评论代码结构-->
+
+        <li id="comment-10" class="comment-body comment-child comment-level-odd comment-even comment-by-author">
+            <div id="div-comment-10" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://cravatar.cn/avatar/4def66041e55b5dbc57b2af220c6d9d4?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">                    <label data-toggle="tooltip" data-placement="right" title="博主" class="label comment-author-logo m-l-xs"><span><i data-feather="zap"></i></span></label>
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn"><a href="../index.html"target="_blank" rel="external nofollow" class="no-external-link">Lemonno</a></b>
+                                <a data-coid="10" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count">1</span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-10"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-08-29T23:55:14+08:00">August 29th, 2026 at 11:55 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-8">@kuuuuuuumoo</a></b></span><div class="comment-content-true">
+                            <p>我在我的p4上确实没找到除了电源意外的其他接口</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=10#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-10', 10, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断开始 -->
+                <div class="comment-children list-unstyled m-l-xxl">
+                    <ol class="comment-list">
+        <!--自定义评论代码结构-->
+
+        <li id="comment-16" class="comment-body comment-child2 comment-level-even comment-even">
+            <div id="div-comment-16" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=474985908&s=100" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">紫橙ccc</b>
+                                <a data-coid="16" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-16"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-11-05T17:27:46+08:00">November 5th, 2026 at 05:27 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-10">@Lemonno</a></b></span><div class="comment-content-true">
+                            <p>在主板，接近打印功能区块附近的地方有GND,D+（好像是我看错了？螺丝拧起来了懒得拆了）VBUS等触点，感觉可以捣鼓一下</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=16#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-16', 16, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断开始 -->
+                <div class="comment-children list-unstyled m-l-xxl">
+                    <ol class="comment-list">
+        <!--自定义评论代码结构-->
+
+        <li id="comment-18" class="comment-body comment-child2 comment-level-odd comment-odd">
+            <div id="div-comment-18" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=474985908&s=100" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">紫橙ccc</b>
+                                <a data-coid="18" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-18"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-11-05T22:56:13+08:00">November 5th, 2026 at 10:56 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-16">@紫橙ccc</a></b></span><div class="comment-content-true">
+                            <p>失误了，这个应该是ttl</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=18#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-18', 18, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    </ol> <!-- 嵌套评论所有内容-->
+                </div>
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    
+        <!--自定义评论代码结构-->
+
+        <li id="comment-12" class="comment-body comment-child2 comment-level-even comment-odd">
+            <div id="div-comment-12" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://cravatar.cn/avatar/3517d47f70a71b8263b810ceac86dbf4?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">clipboard</b>
+                                <a data-coid="12" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-12"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-09-05T19:26:10+08:00">September 5th, 2026 at 07:26 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-10">@Lemonno</a></b></span><div class="comment-content-true">
+                            <p>可以看看拆开之后电源的那个小板</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=12#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-12', 12, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    </ol> <!-- 嵌套评论所有内容-->
+                </div>
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    
+        <!--自定义评论代码结构-->
+
+        <li id="comment-9" class="comment-body comment-child comment-level-odd comment-odd comment-by-author">
+            <div id="div-comment-9" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://cravatar.cn/avatar/4def66041e55b5dbc57b2af220c6d9d4?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">                    <label data-toggle="tooltip" data-placement="right" title="博主" class="label comment-author-logo m-l-xs"><span><i data-feather="zap"></i></span></label>
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn"><a href="../index.html"target="_blank" rel="external nofollow" class="no-external-link">Lemonno</a></b>
+                                <a data-coid="9" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-9"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-08-29T14:30:04+08:00">August 29th, 2026 at 02:30 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-8">@kuuuuuuumoo</a></b></span><div class="comment-content-true">
+                            <p>原来还有这个接口吗，我去琢磨琢磨</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=9#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-9', 9, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断开始 -->
+                <div class="comment-children list-unstyled m-l-xxl">
+                    <ol class="comment-list">
+        <!--自定义评论代码结构-->
+
+        <li id="comment-28" class="comment-body comment-child2 comment-level-even comment-odd">
+            <div id="div-comment-28" class="comment-body">
+
+                <a class="pull-left thumb-sm comment-avatar" rel="nofollow">
+                    <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=2262954455&s=100" class="img-40px photo img-square normal-shadow">                    
+                </a>
+                <div class="m-b m-l-xxl">
+                    <div class="comment-meta">
+            <span class="comment-author vcard">
+              <b class="fn">鸭鸭</b>
+                                <a data-coid="28" class="post-comment-star text-muted star_talk"><i class="glyphicon glyphicon-heart-empty"></i>&nbsp;<span class="star_count"></span></a>
+                              </span>
+                        <div class="comment-metadata">
+                            <a href="#comment-28"><time class="format_time text-muted text-xs block m-t-xs" pubdate="pubdate" datetime="2026-11-27T14:37:29+08:00">November 27th, 2026 at 02:37 pm</time></a>
+                        </div>
+                    </div>
+                    <!--回复内容-->
+                    <div class="comment-content m-t-sm">
+                        <span class="comment-author-at"><b><a href="#comment-9">@Lemonno</a></b></span><div class="comment-content-true">
+                            <p>期待大佬</p>                        </div>
+                    </div>
+                    <!--回复按钮-->
+                    <div class="comment-reply m-t-sm">
+                        <a href="P4.html?replyTo=28#respond-post-77" rel="nofollow" onclick="return TypechoComment.reply('comment-28', 28, this);">回复</a>                    </div>
+                </div>
+
+            </div>
+            <!-- 单条评论者信息及内容 -->
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    </ol> <!-- 嵌套评论所有内容-->
+                </div>
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    </ol> <!-- 嵌套评论所有内容-->
+                </div>
+             <!-- 是否嵌套评论判断结束 -->
+        </li><!--匹配`自定义评论的代码结构`下面的li标签-->
+    </ol><nav id="comment-navigation" class="text-center m-t-lg m-b-lg" role="navigation"></nav><script type="text/javascript" id='outputCommentJS'>
+(function () {
+        window.TypechoComment = {
+        dom : function (id) {
+            return document.getElementById(id);
+        },
+    
+        create : function (tag, attr) {
+            var el = document.createElement(tag);
+        
+            for (var key in attr) {
+                el.setAttribute(key, attr[key]);
+            }
+        
+            return el;
+        },
+
+        flip : function (el, fromRect) {
+            if (!el || !fromRect || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                return;
+            }
+
+            var toRect = el.getBoundingClientRect(),
+                deltaX = fromRect.left - toRect.left,
+                deltaY = fromRect.top - toRect.top;
+
+            if (Math.abs(deltaX) < 1 && Math.abs(deltaY) < 1) {
+                return;
+            }
+
+            var dist = Math.sqrt(deltaX * deltaX + deltaY * deltaY),
+                duration = Math.min(460, Math.max(300, Math.round(260 + dist * 0.22))),
+                easing = 'cubic-bezier(0, 0.634, 0.289, 0.989)';
+
+            if (typeof el.animate === 'function') {
+                var anim = el.animate([
+                    { transform: 'translate3d(' + deltaX.toFixed(2) + 'px, ' + deltaY.toFixed(2) + 'px, 0)' },
+                    { transform: 'translate3d(0, 0, 0)' }
+                ], {
+                    duration: duration,
+                    easing: easing,
+                    fill: 'none'
+                });
+                el._flipAnim = anim;
+                anim.onfinish = anim.oncancel = function () {
+                    if (el._flipAnim === anim) {
+                        el._flipAnim = null;
+                    }
+                };
+                return;
+            }
+
+            el.style.transition = 'none';
+            el.style.transform = 'translate3d(' + deltaX.toFixed(2) + 'px, ' + deltaY.toFixed(2) + 'px, 0)';
+            el.offsetWidth;
+            window.requestAnimationFrame(function () {
+                el.style.setProperty('transition', 'transform ' + duration + 'ms ' + easing, 'important');
+                el.style.transform = '';
+                var cleanup = function () {
+                    el.style.removeProperty('transition');
+                    el.style.transform = '';
+                    el.removeEventListener('transitionend', cleanup);
+                };
+                el.addEventListener('transitionend', cleanup);
+                window.setTimeout(cleanup, duration + 50);
+            });
+        },
+
+        reply : function (cid, coid) {
+            var comment = this.dom(cid), parent = comment.parentNode,
+                response = this.dom('respond-post-77'), input = this.dom('comment-parent'),
+                form = 'form' == response.tagName ? response : response.getElementsByTagName('form')[0],
+                textarea = response.getElementsByTagName('textarea')[0],
+                responseRect = response.getBoundingClientRect();
+
+            if (response._flipAnim) {
+                response._flipAnim.cancel();
+                response._flipAnim = null;
+            }
+
+            if (null == input) {
+                input = this.create('input', {
+                    'type' : 'hidden',
+                    'name' : 'parent',
+                    'id'   : 'comment-parent'
+                });
+
+                form.appendChild(input);
+            }
+
+            input.setAttribute('value', coid);
+
+            if (null == this.dom('comment-form-place-holder')) {
+                var holder = this.create('div', {
+                    'id' : 'comment-form-place-holder'
+                });
+
+                response.parentNode.insertBefore(holder, response);
+            }
+
+            comment.appendChild(response);
+            this.dom('cancel-comment-reply-link').style.display = '';
+            var targetRect = response.getBoundingClientRect();
+            this.flip(response, responseRect);
+
+            if (null != textarea && 'text' == textarea.name) {
+                try {
+                    textarea.focus({ preventScroll: true });
+                } catch (e) {
+                    textarea.focus();
+                }
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                if (targetRect.top < 72 || targetRect.bottom > vh) {
+                    var targetTop = (window.pageYOffset || document.documentElement.scrollTop || 0) + targetRect.top - 96;
+                    try {
+                        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                    } catch (e) {}
+                }
+            }
+
+            return false;
+        },
+
+        cancelReply : function () {
+            var response = this.dom('respond-post-77'),
+            holder = this.dom('comment-form-place-holder'), input = this.dom('comment-parent'),
+            responseRect = response ? response.getBoundingClientRect() : null;
+
+            if (response && response._flipAnim) {
+                response._flipAnim.cancel();
+                response._flipAnim = null;
+            }
+
+            if (null != input) {
+                input.parentNode.removeChild(input);
+            }
+
+            if (null == holder) {
+                return true;
+            }
+
+            this.dom('cancel-comment-reply-link').style.display = 'none';
+            holder.parentNode.insertBefore(response, holder);
+            this.flip(response, responseRect);
+            return false;
+        }
+    };
+})();
+</script>
+<script type="text/javascript">
+var registCommentEvent = function() {
+    var event = document.addEventListener ? {
+        add: 'addEventListener',
+        focus: 'focus',
+        load: 'DOMContentLoaded'
+    } : {
+        add: 'attachEvent',
+        focus: 'onfocus',
+        load: 'onload'
+    };
+    
+    var r = document.getElementById('respond-post-77');
+    if (null != r) {
+        var forms = r.getElementsByTagName('form');
+        if (forms.length > 0) {
+            var f = forms[0], textarea = f.getElementsByTagName('textarea')[0], added = false;
+            var submitButton = f.querySelector('button[type="submit"]');
+            if (null != textarea && 'text' == textarea.name) {
+                var referSet =  function () {
+                    if (!added) {
+//                        console.log('commentjs');
+                        const child = f.querySelector('input[name="_"]');
+                        const child2 = f.querySelector('input[name="checkReferer"]');
+                        if (child!=null){
+                            f.removeChild(child);                        
+                        } 
+                        if (child2!=null){
+                            f.removeChild(child2);                        
+                        } 
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = '_';
+                            input.value = (function () {
+    var _dVVxtew = //'Qm'
+'d5'+//'gm4'
+'e9'+//'N'
+'c8e'+//'Ic'
+'a'+/* 'b'//'b' */''+/* 'S9'//'S9' */''+/* 'cJh'//'cJh' */''+'4'//'JjX'
++//'p'
+'d'+'9'//'om'
++'be1'//'zHx'
++//'4J'
+'5'+//'y'
+'y'+'ad7'//'2b'
++'7'//'47k'
++/* 'Xk'//'Xk' */''+//'gRg'
+'5'+'9'//'mr'
++//'h1Y'
+'e8'+//'M7Y'
+'f'+'8'//'5lh'
++//'xp'
+'6d'+//'m3'
+'8'+'f22'//'cK'
++'8'//'fg'
+, _lEkX = [[15,16]];
+    
+    for (var i = 0; i < _lEkX.length; i ++) {
+        _dVVxtew = _dVVxtew.substring(0, _lEkX[i][0]) + _dVVxtew.substring(_lEkX[i][1]);
+    }
+
+    return _dVVxtew;
+})();
+                    
+                        f.appendChild(input);
+                        
+                        input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'checkReferer';
+                        input.value = 'false';
+                        
+                        f.appendChild(input);
+                        
+
+                        added = true;
+                    }
+                };//end of reset
+                referSet();
+            }
+        }
+    }
+};
+
+$(function(){
+    registCommentEvent();
+});
+</script></div>        
+        <!--如果允许评论，会出现评论框和个人信息的填写-->
+                                    <div id="respond-post-77" class="respond comment-respond no-borders">
+
+                    <h4 id="reply-title" class="comment-reply-title m-t-lg m-b-none">发表评论                        <small class="cancel-comment-reply">
+                            <a id="cancel-comment-reply-link" href="P4.html#respond-post-77" rel="nofollow" onclick="return TypechoComment.cancelReply();">取消回复</a>                        </small>
+                        <div class="text-muted m-t-xs" style="font-size: 13px;line-height: 18px;">
+                            <i style="vertical-align: -2px;width:14px;height: 14px" data-feather="alert-circle"></i>
+                            使用cookie技术保留您的个人信息以便您下次快速评论，继续评论表示您已同意该条款                        </div>
+                    </h4>
+                    <form id="comment_form" method="post" action="P4.html/comment/index.html"  class="comment-form" role="form">
+                        <input type="hidden" name="receiveMail" id="receiveMail" value="yes" />
+                        <div class="comment-form-comment form-group">
+                            <label class="padder-v-sm" for="comment">评论                                <span class="required text-danger">*</span></label>
+                            <textarea id="comment" class="textarea form-control OwO-textarea" name="text" rows="5" placeholder="说点什么吧……" onkeydown="if(event.ctrlKey&&event.keyCode==13){document.getElementById('submit').click();return false};"></textarea>
+                            <div class="OwO padder-v-sm"></div>
+                                                        <div class="secret_comment" id="secret_comment" data-toggle="tooltip"
+                            data-original-title="开启该功能，您的评论仅作者和评论双方可见">
+                                <label class="secret_comment_label control-label">私密评论</label>
+                                <div class="secret_comment_check">
+                                    <label class="i-switch i-switch-sm bg-info m-b-ss m-r">
+                                        <input type="checkbox" id="secret_comment_checkbox">
+                                        <i></i>
+                                    </label>
+                                </div>
+                            </div>
+                                                    </div>
+                        <!--判断是否登录-->
+                                                                            <div id="author_info" class="row row-sm">
+                                                                <div class="comment-form-author form-group col-sm-6 col-md-4">
+                                    <label for="author">名称                                        <span class="required text-danger">*</span></label>
+                                    <div>
+                                                                                <img class="author-avatar" src="https://cravatar.cn/avatar/d41d8cd98f00b204e9800998ecf8427e?s=65&r=PG&d=" nogallery/>
+                                        <input id="author" class="form-control" name="author" type="text" value="" maxlength="245" placeholder="姓名或昵称">
+                                                                                <div class="random_user_name shake-constant">🎲</div>
+                                                                            </div>
+                                </div>
+
+                                <div class="comment-form-email form-group col-sm-6 col-md-4">
+                                    <label for="email">邮箱                                                                                <span class="required text-danger">*</span>
+                                                                            </label>
+                                    <input type="text" name="mail" id="mail" class="form-control" placeholder="邮箱 (必填,将保密)" value="" />
+                                </div>
+
+                                <div class="comment-form-url form-group col-sm-12 col-md-4">
+                                    <label for="url">地址                                                                            </label>
+                                    <input id="url" class="form-control" name="url" type="url" value="" maxlength="200" placeholder="网站或博客"></div>
+                            </div>
+                                                        <!--提交按钮-->
+                            <div class="form-group">
+                                <button type="submit" name="submit" id="submit" class="submit btn-rounded box-shadow-wrap-lg btn-gd-primary padder-lg">
+                                    <span>发表评论</span>
+                                    <span class="text-active">提交中...</span>
+                                </button>
+                                <i class="animate-spin fontello fontello-spinner hide" id="spin"></i>
+                                <input type="hidden" name="comment_post_ID" id="comment_post_ID">
+                                <input type="hidden" name="comment_parent" id="comment_parent">
+                            </div>
+                    </form>
+                </div>
+                    
+            </div>
+
+
+      </div>
+         <div class="resize-pane">
+        <div id="trigger_right_content" class="trigger_content"><div class="trigger_drag_content"></div></div>
+        <div id="trigger_right_button" data-placement="left" data-toggle="tooltip" data-original-title="点击展开右侧边栏" class="normal-widget resize-pane-trigger box-shadow-wrap-lg"><i data-feather="sidebar"></i></div>
+    </div>     </div>
+     <!--文章右侧边栏开始-->
+             <aside id="rightAside" class="asideBar col w-md bg-white-only bg-auto no-border-xs" role="complementary">
+     <div id="sidebar">
+               <section id="right_first_section" class="widget widget_tabs clear">
+       <div class="nav-tabs-alt no-js-hide new-nav-tab-wrap">
+        <ul class="nav nav-tabs nav-justified box-shadow-wrap-normal tablist new-nav-tab" role="tablist">
+            <li  data-index="0" class="active" role="presentation"> <a  data-target="#widget-tabs-4-hots" role="tab"
+                                                                   aria-controls="widget-tabs-4-hots" aria-expanded="true" data-toggle="tab"><div class="sidebar-icon" data-toggle="tooltip" title="热门文章" data-container="body"><i data-feather="thumbs-up"></i><span class="sr-only">热门文章</span></div> </a></li>
+                            <li role="presentation" data-index="1"> <a data-target="#widget-tabs-4-comments" role="tab" aria-controls="widget-tabs-4-comments" aria-expanded="false" data-toggle="tab"><div data-toggle="tooltip" title="最新评论" data-container="body" class="sidebar-icon"><i  data-feather="message-square"></i><span class="sr-only">最新评论</span></div>  </a></li>
+                        <span class="navs-slider-bar"></span>
+        </ul>
+       </div>
+       <div class="tab-content new-nav-tab-content">
+       <!--热门文章-->
+        <div id="widget-tabs-4-hots" class="tab-pane  fade in wrapper-md active" role="tabpanel">
+<!--         <h5 class="widget-title m-t-none text-md">--><!--</h5>-->
+         <ul class="list-group no-bg no-borders pull-in m-b-none">
+          <li class="list-group-item">
+                <a href="37.html" class="pull-left thumb-sm m-r"><img src="../usr/themes/handsome/assets/img/sj2/9.jpg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="37.html" title="小米电视4A Root并移除系统广告"> 小米电视4A Root并移除系统广告 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">9</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="P4.html" class="pull-left thumb-sm m-r"><img src="../usr/themes/handsome/assets/img/sj2/4.jpg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="P4.html" title="微信小票机P4的不完全折腾笔记"> 微信小票机P4的不完全折腾笔记 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">9</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="Apple.html" class="pull-left thumb-sm m-r"><img src="../usr/themes/handsome/assets/img/sj2/5.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="Apple.html" title="Apple 钥匙串异常修复日志"> Apple 钥匙串异常修复日志 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">4</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="18.html" class="pull-left thumb-sm m-r"><img src="../usr/themes/handsome/assets/img/sj2/16.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="18.html" title="SEGA系街机游戏APP/OPT解包的不完全指南"> SEGA系街机游戏APP/OPT解包的不完全指南 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">2</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="41.html" class="pull-left thumb-sm m-r"><img src="../usr/themes/handsome/assets/img/sj2/19.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="41.html" title="舞萌DX收藏品查询"> 舞萌DX收藏品查询 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">2</span>
+                    </span></small></div></li>         </ul>
+        </div>
+                   <!--最新评论-->
+        <div id="widget-tabs-4-comments" class="tab-pane fade wrapper-md no-js-show" role="tabpanel">
+<!--         <h5 class="widget-title m-t-none text-md">--><!--</h5>-->
+         <ul class="list-group no-borders pull-in auto m-b-none no-bg">
+                              <li class="list-group-item">
+
+              <a href="P4.html#comment-28" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=2262954455&s=100" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="P4.html#comment-28" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="P4.html#comment-28" title="鸭鸭"> 鸭鸭 </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          期待大佬                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="18.html#comment-27" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/d7b8c2335f873eeccc149092ecc2fbeb?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="18.html#comment-27" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="18.html#comment-27" title="看透一切的匿名人士"> 看透一切的匿名人士 </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          可以問一下rstudio免費版沒辦法解超過1Mb的檔案 有其他...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="Apple.html#comment-26" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/52cd1a47da68e7c85a76bbae28cd46a5?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="Apple.html#comment-26" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="Apple.html#comment-26" title="CVY.AI"> CVY.AI </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          文末补充的 TLK share 记录处理流程（未受信任 Mac...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="RealCUGAN.html#comment-25" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/6ffe44a9ffd9a0cf73a9572466b53308?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="RealCUGAN.html#comment-25" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="RealCUGAN.html#comment-25" title="PicToText"> PicToText </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          文中提到在原仓库基础上增加了几个模型，但没有列出名称或适用场景...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="37.html#comment-20" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=729117569&s=100" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="37.html#comment-20" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="37.html#comment-20" title="ECS-tasy"> ECS-tasy </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          为啥我发表评论，填了邮箱，能知道我的头像？                      </span>
+                  </small>
+              </div>
+          </li>
+                   </ul>
+        </div>
+                  </div>
+      </section>
+         
+               <!--博客信息-->
+               <section id="blog_info" class="widget widget_categories wrapper-md padder-v-none clear">
+       <h5 class="widget-title m-t-none">博客信息</h5>
+       <ul class="list-group box-shadow-wrap-normal">
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="award"></i></span> <span
+                       class="badge
+           pull-right">18</span>文章数目</div></li>
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="message-circle"></i></span>
+               <span class="badge
+           pull-right">29</span>评论数目</div></li>
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="calendar"></i></span>
+               <span class="badge
+           pull-right">2年258天</span>运行天数</div></li>
+           <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="activity"></i></span> <span
+                       class="badge
+           pull-right">2 个月前</span>最后活动</div></li>
+       </ul>
+      </section>
+                        <!--非文章页面-->
+                <!--文章页面-->
+          <section id="tag_cloud-post" class="widget widget_tag_cloud wrapper-md clear">
+              <h5 class="widget-title m-t-none">文章标签</h5>
+              <div class="tags l-h-2x panel wrapper-sm padder-v-ssm">
+                  <a href="../tag/小票机/index.html">小票机</a> <a href="../tag/P4/index.html">P4</a> <a href="../tag/购买/index.html">购买</a>              </div>
+          </section>
+          <div id="tag_toc_body" class="tag_toc_body">
+              <section id="tag_toc" class="widget widget_categories wrapper-md clear">
+                  <h5 class="widget-title m-t-none">文章目录</h5>
+                  <div class="tags l-h-2x box-shadow-wrap-normal">
+                      <div id="toc" class="small-scroll-bar overflow-y-auto"></div>
+                  </div>
+              </section>
+          </div>
+
+        </div>
+     </aside>
+       <!--文章右侧边栏结束-->
+    </div>
+   </main>
+
+
+    
+<div id="morphing-content" class="hidden read_mode_article">
+        <div class="page">
+            <h1 class="title">微信小票机P4的不完全折腾笔记</h1>
+            <div class="metadata singleline"><a href="#" rel="author" class="byline">Lemonno</a>&nbsp;•&nbsp;<span class="delimiter"></span><time class="date">2026 年 08 月 25 日</time></div>     
+            <div id="morphing-content-content"></div>
+        </div>
+    </div>
+<!-- footer -->
+	</div><!-- /content -->
+
+<!--right panel-->
+    <script type="text/template" id="tmpl-customizer">
+        <div class="settings panel panel-default setting_body_panel right_panel" aria-hidden="true">
+            <button class="rightSettingBtn btn btn-default pos-abt border-radius-half-left"
+                    data-toggle="tooltip" data-placement="left" data-original-title="夜/日间模式"
+                    data-toggle-class=".settings=active, .settings-icon=animate-spin-span,.tocify-mobile-panel=false">
+                  <span class="settings-icon"><i width="13px" height="13px"
+                                                 data-feather="settings"></i></span>
+            </button>
+            <div class="panel-heading">
+                <button class="mode-set pull-right btn btn-xs btn-rounded btn-danger " name="reset" data-toggle="tooltip"
+                        data-placement="left" data-original-title="恢复默认值" >重置</button>
+                夜/日间模式
+            </div>
+            <div class="setting_body">
+                <div class="panel-body">
+                    <# for ( var keys = _.keys( data.sections.settings ), i = 0, name; keys.length > i; ++i ) { #>
+                    <div<# if ( i !== ( keys.length - 1 ) ) print( ' class="m-b-sm"' ); else print(' id="mode_set" class="mode_set"')
+                    #>>
+                    <label class="i-switch bg-info pull-right">
+                        <input type="checkbox" name="{{ keys[i] }}" <#
+                        print( ' value="'+handsome_UI.mode+data
+                        .defaults[keys[i]]+'"' )
+                        if ((data.defaults[keys[i]]=="auto" && handsome_UI.mode =="dark") || data
+                        .defaults[keys[i]] == true) print( ' checked="checked"' );
+                        #> />
+                        <i></i>
+                    </label>
+
+                    <span> <# if(data.defaults[keys[i]]=="auto") print(LocalConst.DARK_MODE_AUTO); else if(data
+                      .sections.settings[keys[i]] == LocalConst.DARK_MODE) {print(LocalConst.DARK_MODE_FIXED)
+                      }else print(data.sections.settings[keys[i]]);#></span>
+                    <# if ( i == ( keys.length - 1 ) ) {print( ' <small id="auto_info"'); if(data.defaults[keys[i]]!=="auto") print(' style="display:none"') ;print('><i class="glyphicon glyphicon-info-sign" data-toggle="tooltip" data-placement="bottom" data-original-title="网站深色模式自动依据您的设备关于深色模式的设置进行切换"></i></small>')}; #>
+                </div>
+                <# } #>
+            </div>
+            <div class="wrapper b-t b-light bg-light lter r-b">
+                <div class="row row-sm">
+                    <div class="col-xs-3">
+                        <#
+                        _.each( data.sections.colors, function( color, i ) {
+                        var newColumnBefore = ( i % 6 ) === 5;
+                        #>
+                        <label class="i-checks block<# if ( !newColumnBefore ) print( ' m-b-sm' ); #>">
+                            <input type="radio" name="color" value="{{ i }}"<# if ( data.defaults['color'] === i ) print( ' checked="checked"' ); #> />
+                            <span class="block bg-light clearfix pos-rlt">
+								<span class="active pos-abt w-full h-full bg-black-opacity text-center">
+									<i class="fontello fontello-check text-md text-white m-t-xs"></i>
+								</span>
+								<b class="{{ color.navbarHeader }} header"></b>
+								<b class="{{ color.navbarCollapse }} header"></b>
+								<b class="{{ color.aside.replace( ' b-r', '' ) }}"></b>
+							</span>
+                        </label>
+                        <#
+                        if ( newColumnBefore && ( i + 1 ) < data.sections.colors.length )
+                        print( '</div><div class="col-xs-3">' );
+                        } );
+                        #>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </script>
+<div class="topButton panel panel-default">
+    <button id="goToTop" class=" btn btn-default rightSettingBtn  pos-abt cyber-top-hidden
+          border-radius-half-left"
+            data-toggle="tooltip" data-placement="left" data-original-title="返回顶部">
+        <span class="settings-icon2"><i width="13px" height="13px" data-feather="corner-right-up"></i></span>
+        <!--              <i class="fontello fontello-chevron-circle-up" aria-hidden="true"></i>-->
+    </button>
+</div>
+    <div class="tag_toc_body hide">
+        <div class="tocify-mobile-panel panel panel-default setting_body_panel right_panel" aria-hidden="true">
+            <button class="rightSettingBtn border-radius-half-left btn btn-default pos-abt "
+                    data-toggle="tooltip"
+                    data-placement="left"
+                    data-original-title="目录" data-toggle-class=".tocify-mobile-panel=active,
+                    .settings=false">
+                <span class="settings-icon2"><i width="13px" height="13px" data-feather="list"></i></span>
+            </button>
+            <div class="panel-heading">文章目录</div>
+            <div class="setting_body toc-mobile-body">
+                <div class="panel-body">
+                    <div id="tocTree" class="tocTree"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<footer id="footer" class="app-footer" role="footer">
+
+        <span class="text-ellipsis">&copy;&nbsp;2026 All rights reserved.
+                        </span>
+
+</footer>
+
+
+
+  </div><!--end of .app app-header-fixed-->
+
+
+
+
+<!--定义全局变量-->
+
+
+<style>
+    .setting_body .panel-body .m-b-sm{
+        display: none;
+    }
+    .setting_body .panel-body ~ .wrapper{
+        display: none;
+    }
+</style>
+
+<!--主题核心js-->
+
+
+
+
+
+    <script src="../usr/themes/handsome/assets/js/function.min.js?v=10.1.020250302301-1"></script>
+
+    <script src="../usr/themes/handsome/assets/js/core.min.js?v=10.1.020250302301-5"></script>
+
+
+<!-- Bootstrap 的遮罩层会追加到 body。打赏 Modal 原本嵌套在文章卡片中，
+     可能受祖先层叠上下文影响而被遮罩层盖住，因此在显示前临时提升到 body。 -->
+<script>
+    $(document)
+        .on('show.bs.modal', '#myModal', function () {
+            if (this.parentNode !== document.body) {
+                var placeholder = document.createComment('reward-modal-placeholder');
+                this.parentNode.insertBefore(placeholder, this);
+                $(this).data('reward-modal-placeholder', placeholder).appendTo(document.body);
+            }
+        })
+        .on('hidden.bs.modal', '#myModal', function () {
+            var placeholder = $(this).data('reward-modal-placeholder');
+            if (placeholder && placeholder.parentNode) {
+                placeholder.parentNode.insertBefore(this, placeholder);
+                placeholder.parentNode.removeChild(placeholder);
+            }
+            $(this).removeData('reward-modal-placeholder');
+        });
+</script>
+
+<script>
+    $(function () {
+        if ('serviceWorker' in navigator) {
+            if (LocalConst.USE_CACHE) {
+                navigator.serviceWorker.addEventListener('controllerchange', function (ev) {
+                    try {
+                        if (LocalConst.SERVICE_WORKER_INSTALLED){
+                            $.message({
+                                title:"检测到本地缓存需要更新",
+                                message:"<a href='#' onclick='window.location.reload();'>点击刷新页面</a>更新本地缓存",
+                                type:'warning',
+                                time: '300000'
+                            });
+                        }else{
+                            console.log("controllerchange:first sw install success");
+                        }
+                    }catch (e) {
+                        console.log("controllerchange error",e);
+                    }
+                });
+            }
+        }
+    })
+</script>
+
+<!--主题组件js加载-->
+
+    <!--平滑滚动组件-->
+    <script src="../usr/themes/handsome/assets/js/features/SmoothScroll.min.js"></script>
+
+
+<!--pjax动画组件-->
+
+
+
+
+
+
+<!--主题组件js加载结束-->
+
+<!--用户自定义js-->
+<script type="text/javascript">
+    try{
+            }catch (e){
+        handsome_util.settingError("外观设置————开发者设置——自定义js");
+        console.error(e);
+    }
+</script>
+
+
+<!-- 首页需要时由 home-feed.js 动态加载 InfiniteScroll，避免非首页请求该库。 -->
+<script src="../usr/themes/handsome/assets/js/features/home-feed.js?v=10.1.020250302301-10"></script>
+<script src="../usr/themes/handsome/assets/js/cyberpunk.js?v=10.1.020250302301-46"></script>
+<script src="../usr/themes/handsome/assets/js/features/reading.js?v=10.1.020250302301-2"></script>
+
+
+<script>window.__CF$cv$params={r:'a6afc5cf5eefbdf3',t:'MTc5NzQ0NTk2Nw==',u:'01a28020df2870edb737838a76eb6d3b',ut:'Co8DZn2t_Yr6DPLWSoeFmF0pEL6oAE32wTfHpHcDh1lhfBqQwuYWP3yujME3tXnrK7PWKqAAByFpQUlrpfsGnnYedFBpiLtzpq2oQd2wO5X7uz6Uwcy_Iaoj9PboxZ2_KYWqkY3xTW_-Gwy2xWO8XIOnoxMHLP4C3KYAva9rgpSRww5OzANgZG6dbtrHfTAUKQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new url(l.origin).origin}catch(e){try{o=new URL(new url(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6afc5cf5eefbdf3',s=document.createElement('script');s.src=o?new url(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html><!--html end-->
+
+  	<!-- / footer -->
+
+

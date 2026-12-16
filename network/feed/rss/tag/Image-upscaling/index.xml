@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - Image upscaling</title>
+<link>../../../../tag/Image-upscaling/index.html</link>
+<description></description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/RealCUGAN.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/RealCUGAN.html">
+<title>RealCUGAN 网页端超·分辨率</title>
+<link>../../../../archives/RealCUGAN.html</link>
+<dc:date>2026-08-29T15:11:32+08:00</dc:date>
+<description>因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。你可以在博客左侧边栏的其他工具中找到，或者直接点这里RealCUGAN 超·分辨率为什么要写这个呢，因为该死的咕咕噜到现在都不愿意收录我的这个站，提交了很多次也改了seo也不收录網頁未編入索引：已檢索 - 目前尚未建立索引所以就只能这里来引流了在线网站：https://realcugan.lemonno.xyz本作仓库：https://github.com/lemonno2333/realcugan-ncnn-webassembly原作仓库：https://github.com/hanFengSan/realcugan-ncnn-webassembly</description>
+</item>
+</rdf:RDF>

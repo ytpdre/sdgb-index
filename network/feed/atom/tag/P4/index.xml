@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+xmlns:thr="http://purl.org/syndication/thread/1.0"
+xml:lang="zh-CN"
+xml:base="../../../../tag/P4/index.html"
+>
+<title type="text">深夜不开门的深夜食堂 - P4</title>
+<subtitle type="text"></subtitle>
+<updated>2026-08-25T23:58:00+08:00</updated>
+<generator uri="https://typecho.org/" version="1.3.0">Typecho</generator>
+<link rel="alternate" type="text/html" href="../../../../tag/P4/index.html" />
+<id>index.html</id>
+<link rel="self" type="application/atom+xml" href="index.html" />
+<entry>
+<title type="html"><![CDATA[微信小票机P4的不完全折腾笔记]]></title>
+<link rel="alternate" type="text/html" href="../../../../archives/P4.html" />
+<id>../../../../archives/P4.html</id>
+<updated>2026-08-25T23:58:00+08:00</updated>
+<published>2026-08-25T23:58:00+08:00</published>
+<author>
+    <name>Lemonno</name>
+    <uri>../../../../index.html</uri>
+</author>
+<category scheme="../../../../category/default/index.html" term="默认分类" />
+<summary type="html"><![CDATA[前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整...]]></summary>
+<content type="html" xml:base="../../../../archives/P4.html" xml:lang="zh-CN"><![CDATA[
+<p>前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。</p><p><img src="../../../../usr/uploads/2026/08/2828754244.png" alt="请输入图片描述" title="请输入图片描述"></p><p>到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整5卷纸我又不是真的商户什么时候才能用完。</p><p>搜了一下，唯一一个有记载的就是N站的一个帖子 <a href="https://www.nodeseek.com/post-655319-1">1元买了台微信收款小票机4G版P5</a> ，但是也并没有什么用，里面没有任何有用的消息。在多方询问下，得知，后台小程序里有一个可以给小票自定义推广位的页面，在那里设置完推广位之后，选择打印，就能打印推广位了。</p><p>如果你这个时候不小心打开了抓包软件，就能在里面找到</p><pre><code>https://xxxxxxxxxx/smartqr/printerad/printad</code></pre><p>从api名称就能看到，这个接口确实是留给打印广告的，里面的内容大致为</p><pre><code class="lang-js">{
+  &quot;device_sn&quot;: &quot;&quot;,
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: [
+        {
+          &quot;text&quot;: {
+            &quot;column&quot;: [
+              {
+                &quot;value&quot;: &quot;123&quot;
+              }
+            ],
+            &quot;column_align&quot;: [
+              {}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  &quot;account_type&quot;: ,
+  &quot;sid&quot;: &quot;&quot;
+}</code></pre><p>聪明的你一定就知道下一步该做什么了，随后，你就可以用这个小票机打印你想打印的东西了。</p><p>但还没完，只知道能打印文字那也太无聊了，这个小票机能做到的上限是什么呢，在和gpt一起捣鼓了两天之后，也算是把目前能做到摸了个大概了。</p><p>如果你懒得看下面的内容的话，可以直接下载<a href="https://github.com/lemonno2333/WeChat-Printer">WeChat Printer</a>进行使用</p><p><img src="../../../../usr/uploads/2026/08/128160615.jpg" alt="请输入图片描述" title="请输入图片描述"></p><p>PS：这里的sid是有有效期的，过期之后得重新抓一次</p><h2>接口结构</h2><p>所有打印内容都通过：</p><pre><code class="lang-json">{
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: []
+    }
+  }
+}</code></pre><p>发送。</p><p>其中 <code>root</code> 是一个数组。</p><p>数组中的元素会按照顺序从上到下依次打印。</p><p>目前确认存在三种组件：</p><ul><li>content（表格/文本）</li><li>icon（二维码/图片）</li><li>text（简单文本）</li></ul><hr><h2>content：最重要的组件</h2><p>目前绝大多数排版都是通过 <code>content</code> 完成的。</p><p>例如：</p><pre><code class="lang-json">{
+  &quot;content&quot;: {
+    &quot;column_align&quot;: [
+      {
+        &quot;column_width&quot;: 20,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 0
+        }
+      },
+      {
+        &quot;column_width&quot;: 10,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 2
+        }
+      }
+    ],
+    &quot;lines&quot;: {
+      &quot;linelist&quot;: [
+        {
+          &quot;column&quot;: [
+            &quot;可乐&quot;,
+            &quot;3&quot;
+          ]
+        }
+      ]
+    },
+    &quot;maxcolumn&quot;: 2,
+    &quot;style&quot;: {
+      &quot;height&quot;: 0,
+      &quot;width&quot;: 0
+    }
+  }
+}</code></pre><hr><h3>列数</h3><p>目前已经验证：</p><pre><code class="lang-text">1列
+2列
+3列
+5列</code></pre><p>都可以正常工作。</p><p>五列表格测试结果也完全正常。</p><p>例如：</p><pre><code class="lang-text">#   项目          单价   数量   小计
+1   手冲咖啡超大杯  28     2     56</code></pre><hr><h3>列宽</h3><p><code>column_width</code> 不是实际宽度。</p><p>而是权重。</p><p>例如：</p><pre><code class="lang-text">10 : 20</code></pre><p>和：</p><pre><code class="lang-text">20 : 40</code></pre><p>最终效果完全一致。</p><p>因此可以理解为类似 CSS 的 flex 权重。</p><hr><h3>对齐</h3><pre><code class="lang-json">{
+  &quot;style&quot;: {
+    &quot;justification&quot;: 0
+  }
+}</code></pre><p>对应：</p><pre><code class="lang-text">0 = 左对齐
+1 = 居中
+2 = 右对齐</code></pre><p>无论是整行还是单列都支持，图片/二维码/表格也都支持用这个设置对齐方式。</p><hr><h3>字体大小</h3><p>目前确认：</p><pre><code class="lang-text">height = 0
+width  = 0</code></pre><p>标准字体。</p><pre><code class="lang-text">height = 1
+width  = 1</code></pre><p>双倍字体。</p><pre><code class="lang-text">height = 2
+width  = 2</code></pre><p>也能正常使用。你也可以单独设定height和width的值，例如</p><pre><code class="lang-text">height = 1
+width  = 0</code></pre><p>就可以得到一个窄窄的字，反之则是宽宽的字。在不能换字体的情况下，也算是多了一点可玩性。</p><hr><h3>自动换行</h3><p>如果某列文字超出分配宽度：</p><pre><code class="lang-text">手冲咖啡超大杯</code></pre><p>会自动折行，而且不会影响其它列，例如：</p><pre><code class="lang-text">手冲咖啡超
+大杯</code></pre><p>右边价格列依旧保持正常对齐，排版逻辑比我想象中完善很多。</p><hr><h3>content 的一个坑</h3><p>我原本以为</p><pre><code class="lang-json">{
+  &quot;lines&quot;: {
+    &quot;linelist&quot;: [
+      {...},
+      {...}
+    ]
+  }
+}</code></pre><p>可以实现多行表格，结果直接打印空白。这玩意儿还不能和其他的小票机一样content里面塞完整个小票的内容，一个 content 节点只能渲染一行。如果要实现：</p><pre><code class="lang-text">商品A
+商品B
+商品C</code></pre><p>就只能这样写</p><pre><code class="lang-json">{
+  &quot;root&quot;: [
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} }
+  ]
+}</code></pre><hr><h2>icon：二维码与图片</h2><h3>二维码</h3><p>在官方小程序中，二维码是这样实现的</p><pre><code class="lang-json">{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 1,
+    &quot;value&quot;: &quot;https://example.com&quot;
+  }
+}</code></pre><p>value的值并不是一个图片链接，而是一个链接，在多次测试后得知</p><pre><code class="lang-text">type = 1</code></pre><p>就是二维码组件，value既可以是 URL，也可以是任意字符串，最后打印的时候会自动转换成二维码打印出来。但是这个小票机的精度很低，这里塞的值太长的话，二维码容易糊在一起，就扫不了了。</p><hr><h3>图片</h3><p>依旧是官方小程序，图片就简单多了，是这样实现的</p><pre><code class="lang-json">{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 3,
+    &quot;value&quot;: &quot;https://example.com/test.png&quot;
+  }
+}</code></pre><pre><code class="lang-text">type = 3</code></pre><p>也就是图片组件了，我刚开始以为图片的url只能用官方的接口，或者只能用腾讯的域名，毕竟那张联通卡很有可能是一个物联卡，可能并不能访问非腾讯的资源，但是我错了，这里的url什么都能填，唯一需要注意的是，url不能太长，太长小票机就会读不到图片了。</p><p>以及不管你传入什么尺寸的图片，都只会按照固定大小和固定比例1：1打印出来，而且如果是png图片，透明像素会被填充为黑色。</p><h4>进阶：灰度图片</h4><p>这里踩了很久的坑，由于小票机只能打印黑色，所以这里打印图片都会被二值化，根本没法看，唯一的解决办法就是在交给小票机之前，手动将图片抖动处理比如Floyd-Steinberg，Atkinson，Bayer，处理之后，图片中灰色的地方就能用密集度不一样的小点打印出来，视觉上看起来就会有颜色的过渡。</p><h3>其他 type</h3><p>其他的type我也试过了，要么打印出来是空白，要么服务器直接拒绝了，摸黑测试过于困难于是就放弃了，交给有缘人吧</p><hr><h2>text：简单文本组件</h2><p>除了 content 之外，还存在一个组件</p><pre><code class="lang-json">{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;Hello World&quot;
+  }
+}</code></pre><p>不过目前看比较鸡肋，因为它的样式基本不会生效，字体大小也无法调整，除非你懒得写太多东西进json，否则大多数场景下直接用 content 更方便，能自定义的东西也更多。</p><hr><h2>特殊控制符</h2><p>目前发现一个有意思的地方。</p><pre><code class="lang-json">{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;__EOL__&quot;
+  }
+}</code></pre><p>会输出一个空白行，相当于换行符，但</p><pre><code class="lang-text">__LINE__
+__CUT__</code></pre><p>只会被当作普通文字打印出来。</p><h2>可以打印的特殊字符</h2><h3>特殊符号</h3><pre><code>∞、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈〉《》「」『』〖〗【】
+±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥
+∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※
+→←↑↓〓〡〢〣〤〥〦〧〨〩㊣
+㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕
+︰￢￤℡ˊˋ˙–―‥‵℅℉
+↖↗↘↙∕∟∣≒≦≧⊿
+═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬
+╭╮╯╰╱╲╳
+▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▓▔▕
+▼▽◢◣◤◥☉⊕〒〝〞</code></pre><h3>罗马数字</h3><pre><code>ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ
+ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ</code></pre><h3>带圈、带括号数字</h3><pre><code>⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛
+⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇
+①②③④⑤⑥⑦⑧⑨⑩
+㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩</code></pre><h3>拼音字母</h3><pre><code>āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü</code></pre><h3>希腊字母</h3><pre><code>ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ
+αβγδεζηθικλμνξοπρστυφχψω</code></pre><h3>已确认可打印的上标样式字符</h3><pre><code>˙  *  ′</code></pre><h2>已知支持的能力</h2><p>目前已经确认支持：</p><ul><li>普通文本</li><li>大字体</li><li>超大字体</li><li>自动换行</li><li>左中右对齐</li><li>单列表格</li><li>双列表格</li><li>三列表格</li><li>五列表格</li><li>二维码</li><li>图片 URL</li><li>图文混排</li><li>空白行</li></ul><hr><h2>目前还没搞清楚的部分</h2><p>虽然已经能正常打印复杂内容了，但还有几个地方没测试：</p><h3>root 最大节点数</h3><p>目前还没测试过上限，理论上应该存在服务端限制，但谁能写那么多东西呢，大不了多打几次嘛</p><h3>是否存在更多组件</h3><p>目前只发现：</p><pre><code class="lang-text">content
+icon
+text</code></pre><p>三个组件，不确定是否存在</p><pre><code class="lang-text">barcode
+line
+table</code></pre><p>之类隐藏组件。</p><hr><h3>icon.type 是否还有其它合法值</h3><p>目前已知</p><pre><code class="lang-text">1 = QRCode
+3 = Image</code></pre><p>但理论上应该还有其它枚举值，只是暂时没找到。</p><p>type：2的话能被服务器接受，但是打出来是空白</p><h2>总结</h2><p>折腾了半天发现这玩意儿也没什么好玩的，所以搓了一个小程序让他可以打印聊天记录，找不到我人的时候就可以飞鸽传书了。但每次打印的时候都有一个巨大的语音播报，所以干脆拆机给喇叭拔了。至于他还能做什么呢，我也就不知道了，等其他有缘人来折腾吧。<img src="../../../../usr/uploads/2026/08/807847754.png" alt="请输入图片描述" title="请输入图片描述"></p>
+]]></content>
+<link rel="replies" type="text/html" href="../../../../archives/P4.html" thr:count="9" />
+<link rel="replies" type="application/atom+xml" href="archives/P4.html" thr:count="9"/>
+</entry>
+</feed>

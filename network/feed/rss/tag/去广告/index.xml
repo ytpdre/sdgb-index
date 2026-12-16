@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - 去广告</title>
+<link>../../../../tag/去广告/index.html</link>
+<description></description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/39.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/39.html">
+<title>宝塔开心版去广告</title>
+<link>../../../../archives/39.html</link>
+<dc:date>2025-08-29T14:17:00+08:00</dc:date>
+<description>水一篇blog吧宝塔开心版的广告放在了/www/server/panel/BTPanel/static/js/bt.js里面，打开js文件，把里面const config下的links改成下面的样子。  links: {
+    top: [
+    ],
+    left: [
+    ],
+    footer: [
+    ]
+  }然后保存再重启面板，下面的广告就没有了如果发现还是有广告，可以试试清楚浏览器缓存再试。当然你也可以选择更快速的方法，直接安装没有广告的开心版宝塔https://bt.sb/bbs/thread-25728-1-1.html</description>
+</item>
+</rdf:RDF>

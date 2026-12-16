@@ -1,0 +1,3527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://purl.org/rss/1.0/"
+xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="index.html">
+<title>深夜不开门的深夜食堂 - Lemonno</title>
+<link>../../../../author/1/index.html</link>
+<description>Lemonno</description>
+<items>
+<rdf:Seq>
+<rdf:li resource="../../../../archives/maimai-DX-API.html"/>
+<rdf:li resource="../../../../archives/RealCUGAN.html"/>
+<rdf:li resource="../../../../archives/P4.html"/>
+<rdf:li resource="../../../../archives/Apple.html"/>
+<rdf:li resource="../../../../archives/54.html"/>
+<rdf:li resource="../../../../archives/48.html"/>
+<rdf:li resource="../../../../archives/45.html"/>
+<rdf:li resource="../../../../archives/41.html"/>
+<rdf:li resource="../../../../archives/39.html"/>
+<rdf:li resource="../../../../archives/37.html"/>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="../../../../archives/maimai-DX-API.html">
+<title>maimai DX 服务器 API 全解析</title>
+<link>../../../../archives/maimai-DX-API.html</link>
+<dc:date>2026-09-19T16:16:00+08:00</dc:date>
+<description>依据游戏客户端 Assembly-CSharp.dll 反编译代码整理（Net.Packet.Mai2 / Net.VO.Mai2 命名空间）。 所有请求/响应结构均直接提取自游戏 VO 类定义，JSON 示例由脚本按字段类型自动生成。 对应数据版本：PRiSM PLUS。1. 协议基础1.1 传输方式全部接口为 HTTP POST，请求/响应体均为二进制：请求体  = AES-256-CBC( 4字节大端长度前缀 + JSON(请求VO) )      # AesKey/AesIV 见 1.3
+响应体  = AES-256-CBC( JSON(响应VO) )客户端类：NetHttpClient（加密 CipherAES.Encrypt）、NetQuery&lt;TReq, TResp&gt;（VO 载体）。1.2 URL 规则（端点名混淆）Api      = 端点名 + &quot;MaimaiChn&quot;                       # NetQuery 构造函数追加国服后缀
+URL      = {TitleServerBaseUri} + MD5( Api + &quot;8bF76dE9&quot; )   # MD5 小写十六进制, 盐值硬编码例：GetUserMapApi → 实际请求路径 = MD5(&quot;GetUserMapApiMaimaiChn8bF76dE9&quot;)。TitleServerBaseUri 由机器配置（OperationManager.GetBaseUri()）给出。源码位置：Net.Packet.Packet.Obfuscator() / NetQuery..ctor。1.3 AES 参数不知道1.4 通用机制分页：列表类下载接口的响应带 nextIndex；nextIndex != 0 时须以该值再次请求直至为 0。差量上传与 isNew 位图：UpsertUserAllApi 的每个列表只包含与上次服务器快照的差集； 配套的 isNewXxxList 字符串与数组按位对齐，&quot;1&quot; = 新增条目、&quot;0&quot; = 已有条目被修改 （源码 VOExtensions.BuildListData，以 key 字段判重，如 userMapList 按 mapId）。登录流程：Ping → UserLoginApi（取得 loginId）→ 各 GetUser*Api 拉取数据 → 游玩 → 每曲 UploadUserPlaylogApi → 数据保存时 UploadUserPortraitApi/UploadUserPhotoApi（如有）→ UpsertUserAllApi → UserLogoutApi。空请求体：部分接口的请求 VO 为空类（如 PingRequestVO、GameNgMusicIdRequestVO、 GameWeeklyRequestVO 等），示例中的 {} 即真实请求体。1.5 请求头、会话与重试项目值HTTP 方法POSTContent-Typeapplication/json（另附加charset: UTF-8头，虽然载荷是加密二进制）User-AgentMD5(Api+盐值)#userId（userId=0的机器级接口为MD5(Api+盐值)#ClientId，见NetPacketUtil.GetUserAgent）CookieUserLoginApi建立会话后由服务器下发，客户端在后续请求中原样携带（OperationManager.GetCookie）重试：包失败时自动重试；同一包重试次数达到 NetConfig.RetryCountToErrorWithSamePacket 后转入错误流程并计入机器备份信息。鉴权：请求 JSON 内携带 userId（UserAllRequestVO 等同时带 playlogId = 登录时服务器下发的 loginId），没有独立签名头。1.6 图片上传（UserPortrait / UserPhoto）照片/头像不走独立二进制通道，仍是同一套 AES 加密 JSON：UploadUserPortraitApi：UploadUserPortraitRequestVO { userPortrait }，UserPortrait.divData 为 JPG 的 Base64 字符串，大图按 divNumber（当前分片号）/divLength（总分片数）分片上传， 另带 placeId/clientId/uploadDate/fileName（文件名为 {userId}.jpg）。UploadUserPhotoApi：同理携带 UserPhoto（JPEG Base64 + trackNo）。1.7 UpsertUserAll 差量对照表UpsertUserAllApi 中各列表的差量判定键与 isNew 位图对应关系（源码 VOExtensions.ExportUserAll）：UserAll 字段isNew 位图字段去重键说明userData——恒为单元素数组userExtend——恒为单元素数组userOption——恒为单元素数组userGhost——条件上传（NeedSave 时）userRatingList——恒为单元素数组userChargeList——全量导出userCharacterListisNewCharacterListcharacterId差量userMapListisNewMapListmapId差量（舞里程）userLoginBonusListisNewLoginBonusListbonusId差量userItemListisNewItemListitemId+itemKind差量（解锁列表）userMusicDetailListisNewMusicDetailListmusicId+level差量（成绩）userCourseListisNewCourseListcourseId差量userFriendSeasonRankingListisNewFriendSeasonRankingListseasonId差量userFavoriteListisNewFavoriteList整对象比较差量userGamePlaylogList——恒为本局 1 条聚合记录userMissionDataList——全量导出userWeeklyData——单对象userActivityList——恒为单元素数组（活动聚合）userIntimateListisNewUserIntimateListpartnerId差量userGetPointList——全量导出userTradeItemList——全量导出userKaleidxScopeListisNewKaleidxScopeListgateId差量（万花筒，含 isKeyFound）userFavoritemusicListisNewFavoritemusicList—恒置&quot;0&quot;user2pPlaylog——2P 对战时才有服务器合并原则：位图 &quot;1&quot; = INSERT（服务器无此 key）、&quot;0&quot; = UPDATE（已有此 key）；无位图的字段整体覆盖。2. API 详解会话与基础Ping — Ping（延迟探测）项目内容实际请求路径3bae8c1162b3148abcfc38a89c03e3e7（= MD5("PingMaimaiChn8bF76dE9")）Packet 类PacketPing请求 VOPingRequestVO响应 VOPingResponseVO触发时机联网检测（Main/PingChecker）调用位置Main/PingChecker.cs网络连通性探测接口，也是全部接口中开销最小的一个。请求与响应均为（近乎）空对象，客户端 PingChecker 通过测量发出请求到收到响应的耗时得到往返延迟（毫秒），用于判定机器与服务器的在线状态；GameSetting.pingDisable 为 true 时可整体禁用该检测。请求字段（PingRequestVO）字段类型说明响应字段（PingResponseVO）字段类型说明resultstring—JSON 示例请求（PingRequestVO）：{}响应（PingResponseVO）：{
+  &quot;result&quot;: &quot;&quot;
+}服务器实现要点直接返回 {} 或 {&quot;result&quot;: &quot;&quot;} 即可，内容不参与逻辑用于在线判定，延迟过高时客户端会提示网络异常UserLoginApi — 用户登录项目内容实际请求路径04dd218d2070685e728719b974f9b8c0（= MD5("UserLoginApiMaimaiChn8bF76dE9")）Packet 类PacketUserLogin请求 VOUserLoginRequestVO响应 VOUserLoginResponseVO触发时机进场/继续画面（Process.Entry/TryEntry、ContinueProcess）调用位置Process.Entry/TryEntry.cs、Process/ContinueProcess.cs玩家刷卡后建立会话的核心接口。请求携带 Aime 卡号（accessCode）、机厅与机器标识（placeId/clientId/regionId）、是否继续游玩（isContinue）等信息；响应中的 loginId 是整个会话的锚点——之后每一首曲子的 UploadUserPlaylogApi 与保存时的 UpsertUserAllApi 都要回传它作为 playlogId。响应同时返回登录统计（累计/连续登录天数），登录奖励（UserLoginBonus）的发放也以本次登录为触发点。请求字段（UserLoginRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）accessCodestringAime 卡号regionIdint地域 IDplaceIdint机厅/店铺 IDclientIdstring机器客户端标识dateTimelong—loginDateTimelong登录时间（Unix 秒）isContinuebool是否为继续游玩（数据已存在）genericFlagint通用标志tokenstring会话令牌响应字段（UserLoginResponseVO）字段类型说明returnCodeint结果码lastLoginDatestring上次登录日期loginCountint累计登录次数consecutiveLoginCountint连续登录次数loginIdulong本局会话 ID（后续所有上传的 playlogId 用它）loginDateTimelong登录时间（Unix 秒）tokenstring会话令牌JSON 示例请求（UserLoginRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;dateTime&quot;: 0,
+  &quot;loginDateTime&quot;: 0,
+  &quot;isContinue&quot;: false,
+  &quot;genericFlag&quot;: 0,
+  &quot;token&quot;: &quot;&quot;
+}响应（UserLoginResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;lastLoginDate&quot;: &quot;&quot;,
+  &quot;loginCount&quot;: 0,
+  &quot;consecutiveLoginCount&quot;: 0,
+  &quot;loginId&quot;: 1,
+  &quot;loginDateTime&quot;: 0,
+  &quot;token&quot;: &quot;&quot;
+}服务器实现要点校验 accessCode 后创建会话，生成唯一的 loginId 返回isContinue 标记可区分新用户/老用户，决定是否走出块引导token 字段原样回填即可（客户端会保存并在预览等请求中回传）响应会话 Cookie 需要下发，客户端后续请求会携带GetUserPreviewApi — 刷卡预览项目内容实际请求路径c8879fabbc5690846938b6b4290914bc（= MD5("GetUserPreviewApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserPreview请求 VOUserPreviewRequestVO响应 VOUserPreviewResponseVO触发时机刷卡确认画面（Process.Entry/ConfirmPlay）调用位置Process.Entry/ConfirmPlay.cs、DebugGameMainObject.cs刷卡瞬间的"预览"接口，发生在 UserLoginApi 之前。以卡号派生的 userId 换取玩家的最小展示信息：昵称、Rating、图标/名牌/相框/搭档、最近游玩日期、封禁状态（banState）等，用于刷卡确认画面显示"欢迎回来"。同时以 isLogin 告知客户端该玩家是否已在别处登录，isInherit 标记是否存在可继承的数据。请求字段（UserPreviewRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）segaIdAuthKeystring—tokenstring会话令牌clientIdstring机器客户端标识响应字段（UserPreviewResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userNamestring玩家昵称isLoginbool是否已在登录状态lastGameIdstring—lastDataVersionstring—lastRomVersionstring—lastLoginDatestring—lastPlayDatestring—playerRatingintDX RatingnameplateIdint名牌 IDiconIdint头像 IDtrophyIdint称号 ID（旧字段）partnerIdint搭档 IDframeIdint相框 IDdispRateint显示用 RatingtotalAwakeint觉醒角色数isNetMemberint是否网络会员dailyBonusDatestring每日奖励领取日期headPhoneVolumeint—isInheritbool是否存在可继承数据banStateint封禁状态errorIdint错误码JSON 示例请求（UserPreviewRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;segaIdAuthKey&quot;: &quot;&quot;,
+  &quot;token&quot;: &quot;&quot;,
+  &quot;clientId&quot;: &quot;&quot;
+}响应（UserPreviewResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userName&quot;: &quot;玩家昵称&quot;,
+  &quot;isLogin&quot;: false,
+  &quot;lastGameId&quot;: &quot;&quot;,
+  &quot;lastDataVersion&quot;: &quot;&quot;,
+  &quot;lastRomVersion&quot;: &quot;&quot;,
+  &quot;lastLoginDate&quot;: &quot;&quot;,
+  &quot;lastPlayDate&quot;: &quot;&quot;,
+  &quot;playerRating&quot;: 0,
+  &quot;nameplateId&quot;: 0,
+  &quot;iconId&quot;: 0,
+  &quot;trophyId&quot;: 0,
+  &quot;partnerId&quot;: 0,
+  &quot;frameId&quot;: 0,
+  &quot;dispRate&quot;: 0,
+  &quot;totalAwake&quot;: 0,
+  &quot;isNetMember&quot;: 0,
+  &quot;dailyBonusDate&quot;: &quot;&quot;,
+  &quot;headPhoneVolume&quot;: 0,
+  &quot;isInherit&quot;: false,
+  &quot;banState&quot;: 0,
+  &quot;errorId&quot;: 0
+}服务器实现要点未登录数据时返回 errorId 相应错误码，客户端走出块/错误流程banState 非 0 时客户端禁止进入游玩不需要 Cookie，属于登录前接口UserLogoutApi — 用户登出项目内容实际请求路径aaa0817a628ae9cc3df35b120ecb33a4（= MD5("UserLogoutApiMaimaiChn8bF76dE9")）Packet 类PacketUserLogout请求 VOUserLogoutRequest2VO/UserLogoutRequestVO响应 VOUserLogoutResponseVO触发时机数据保存末尾（StateULUserLogout）；强制登出走 NetPacketUtil.ForcedUserLogout调用位置UserDataULState/StateULUserLogout.cs、Net/NetPacketUtil.cs（强制登出）结束会话。在数据保存状态机（StateULUserLogout）的最后调用，也用于服务器触发强制登出（NetPacketUtil.ForcedUserLogout）。请求带卡号、机厅信息与登出类型（LogoutType）。本接口在源码中存在两个请求 VO（UserLogoutRequestVO / UserLogoutRequest2VO），现行保存流程使用 Request2VO，两者字段高度重合。请求字段（UserLogoutRequest2VO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）accessCodestring—regionIdint地域 IDplaceIdint机厅/店铺 IDclientIdstring机器客户端标识loginDateTimelong登录时间（Unix 秒）typeint—delayLogDelayLog嵌套数据对象响应字段（UserLogoutResponseVO）字段类型说明returnCodeint结果码（1 = 成功）请求变体字段（UserLogoutRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）accessCodestringAime 卡号regionIdint地域 IDplaceIdint机厅/店铺 IDclientIdstring机器客户端标识loginDateTimelong登录时间（Unix 秒）typeint登出类型（LogoutType）JSON 示例请求（UserLogoutRequest2VO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;loginDateTime&quot;: 0,
+  &quot;type&quot;: 0,
+  &quot;delayLog&quot;: {
+    &quot;dlRequests&quot;: 0,
+    &quot;dlSize&quot;: 0,
+    &quot;dlRetry&quot;: 0,
+    &quot;loginMsec&quot;: 0,
+    &quot;saveMsec&quot;: 0,
+    &quot;reductionMusic&quot;: 0,
+    &quot;reductionItem&quot;: 0
+  }
+}响应（UserLogoutResponseVO）：{
+  &quot;returnCode&quot;: 1
+}服务器实现要点清理会话与 CookieLogoutType 枚举见附录 B.2returnCode 返回 1 即可全局配置下载（机器级）GetGameSettingApi — 全局游戏设定项目内容实际请求路径83a5d5a20b062c5c2ad817460b8f7f76（= MD5("GetGameSettingApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameSetting请求 VOGameSettingRequestVO响应 VOGameSettingResponseVO触发时机开机/联网时（Manager.Operation/DataDownloaderMai2 统一拉取）调用位置Manager.Operation/DataDownloaderMai2.cs机器级全局设定接口，开机联网时由 DataDownloaderMai2 拉取。响应中的 GameSetting 共 25 个字段，直接控制客户端行为：维护模式（isMaintenance）、计划重启窗口（rebootStartTime/EndTime）、各功能服务器地址（movieServerUri/deliverServerUri 等）、包超时与重试参数（packetTimeout/packetRetryCount）、照片与改名开关（uploadPhotoDisable/nameEntryDisable）等。请求字段（GameSettingRequestVO）字段类型说明placeIdint机厅/店铺 IDclientIdstring机器客户端标识响应字段（GameSettingResponseVO）字段类型说明isAouAccessionboolAOU 协作标记gameSettingGameSetting嵌套数据对象JSON 示例请求（GameSettingRequestVO）：{
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;
+}响应（GameSettingResponseVO）：{
+  &quot;isAouAccession&quot;: false,
+  &quot;gameSetting&quot;: {
+    &quot;isMaintenance&quot;: false,
+    &quot;requestInterval&quot;: 0,
+    &quot;rebootStartTime&quot;: &quot;&quot;,
+    &quot;rebootEndTime&quot;: &quot;&quot;,
+    &quot;movieUploadLimit&quot;: 0,
+    &quot;movieStatus&quot;: 0,
+    &quot;movieServerUri&quot;: &quot;&quot;,
+    &quot;deliverServerUri&quot;: &quot;&quot;,
+    &quot;oldServerUri&quot;: &quot;&quot;,
+    &quot;usbDlServerUri&quot;: &quot;&quot;,
+    &quot;rebootInterval&quot;: 0,
+    &quot;pingDisable&quot;: false,
+    &quot;packetTimeout&quot;: 0,
+    &quot;packetTimeoutLong&quot;: 0,
+    &quot;packetRetryCount&quot;: 0,
+    &quot;userDataDlErrTimeout&quot;: 0,
+    &quot;userDataDlErrRetryCount&quot;: 0,
+    &quot;userDataDlErrSamePacketRetryCount&quot;: 0,
+    &quot;userDataUpSkipTimeout&quot;: 0,
+    &quot;userDataUpSkipRetryCount&quot;: 0,
+    &quot;iconPhotoDisable&quot;: false,
+    &quot;uploadPhotoDisable&quot;: false,
+    &quot;nameEntryDisable&quot;: false,
+    &quot;packetRecreateCount&quot;: 0,
+    &quot;collectDelayInfoDisable&quot;: false
+  }
+}服务器实现要点这是最优先实现的接口之一，字段值不合理会导致客户端行为异常超时/重试字段建议给宽松值（私有服务器网络延迟波动大）isMaintenance=true 时客户端直接进入维护状态，可用于停服维护备注响应外层的 isAouAccession 为 AOU 协作标记，false 即可GetGameEventApi — 运营活动列表项目内容实际请求路径7d5f84520d9ce62ab1378ba9295ae6c0（= MD5("GetGameEventApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameEvent请求 VOGameEventRequestVO响应 VOGameEventResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs拉取当前生效的运营活动列表。请求以 type 区分活动大类、isAllEvent 决定是否包含未开始的；响应为 {type, startDate, endDate} 列表。活动驱动游戏内的加点、加成与解禁日程（与 Music.xml 的 eventName 活动体系联动）。请求字段（GameEventRequestVO）字段类型说明typeint—isAllEventbool—响应字段（GameEventResponseVO）字段类型说明typeint—gameEventListGameEvent[]GameEvent对象数组JSON 示例请求（GameEventRequestVO）：{
+  &quot;type&quot;: 0,
+  &quot;isAllEvent&quot;: false
+}响应（GameEventResponseVO）：{
+  &quot;type&quot;: 0,
+  &quot;gameEventList&quot;: [
+    {
+      &quot;type&quot;: 0,
+      &quot;id&quot;: 0,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点返回空列表即表示无活动日期格式为字符串（yyyyMMdd 或带时间，客户端按字符串解析）GetGameChargeApi — 收费项配置项目内容实际请求路径0b76ce1027c131c38dffa0e9df6685e7（= MD5("GetGameChargeApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameCharge请求 VOGameChargeRequestVO响应 VOGameChargeResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs收费项定义接口：通行证/门票等可购买项目的 orderId、chargeId、price 与销售起止日期。玩家使用收费项后产生的持有状态由 GetUserChargeApi 下载、UserChargelog 上传。请求字段（GameChargeRequestVO）字段类型说明isAllbool是否拉取全部响应字段（GameChargeResponseVO）字段类型说明lengthlong数据总条数gameChargeListGameCharge[]GameCharge对象数组JSON 示例请求（GameChargeRequestVO）：{
+  &quot;isAll&quot;: false
+}响应（GameChargeResponseVO）：{
+  &quot;length&quot;: 30,
+  &quot;gameChargeList&quot;: [
+    {
+      &quot;orderId&quot;: 0,
+      &quot;chargeId&quot;: 0,
+      &quot;price&quot;: 0,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点isAll=true 时返回全部定义chargeId 与 UserCharge.chargeId、UserChargelog.chargeId 对应GetGameRankingApi — 排行数据项目内容实际请求路径350eb7653764514aba71e9f05195a114（= MD5("GetGameRankingApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameRanking请求 VOGameRankingRequestVO响应 VOGameRankingResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs排行榜数据接口，请求参数 type 区分榜单种类（人气曲投票、周排行等），响应为 {id, point, userName} 列表，展示在选曲/大厅的排行界面。请求字段（GameRankingRequestVO）字段类型说明typelong—响应字段（GameRankingResponseVO）字段类型说明typelong—gameRankingListGameRanking[]GameRanking对象数组JSON 示例请求（GameRankingRequestVO）：{
+  &quot;type&quot;: 0
+}响应（GameRankingResponseVO）：{
+  &quot;type&quot;: 0,
+  &quot;gameRankingList&quot;: [
+    {
+      &quot;id&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;userName&quot;: &quot;玩家昵称&quot;
+    }
+  ]
+}服务器实现要点可返回空列表隐藏该功能入口GetGameNgMusicIdApi — 禁用曲目列表项目内容实际请求路径56f900a8accd3b0cff452f897673e08b（= MD5("GetGameNgMusicIdApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameNgMusicId请求 VOGameNgMusicIdRequestVO响应 VOGameNgMusicIdResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs禁用曲目（GameNG）列表接口。请求体为空对象，响应为 musicIdList。列表中的曲目在选曲时被排除（与本地 OperationManager.IsGameNgMusicId 配合）。请求字段（GameNgMusicIdRequestVO）字段类型说明响应字段（GameNgMusicIdResponseVO）字段类型说明lengthlong数据总条数musicIdListint[]int对象数组JSON 示例请求（GameNgMusicIdRequestVO）：{}响应（GameNgMusicIdResponseVO）：{
+  &quot;length&quot;: 30,
+  &quot;musicIdList&quot;: [
+    0
+  ]
+}服务器实现要点空列表即可；注意响应外层有 length 字段表示条数GetGameMusicScoreApi — 谱面成绩数据项目内容实际请求路径daec756d648d1ef873fdd756af23ce3a（= MD5("GetGameMusicScoreApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameMusicScore请求 VOGameMusicScoreRequestVO响应 VOGameMusicScoreResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs按 (musicId, level, type) 三元组查询单个谱面的成绩数据，响应为单个 MusicScore（scoreData 为字符串载荷，内容按 type 解释）。用于成绩排行/谱面成绩参考的按需查询。请求字段（GameMusicScoreRequestVO）字段类型说明musicIdint—levelint—typeint—响应字段（GameMusicScoreResponseVO）字段类型说明gameMusicScoreMusicScore嵌套数据对象JSON 示例请求（GameMusicScoreRequestVO）：{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;type&quot;: 0
+}响应（GameMusicScoreResponseVO）：{
+  &quot;gameMusicScore&quot;: {
+    &quot;musicId&quot;: 11820,
+    &quot;level&quot;: 3,
+    &quot;type&quot;: 0,
+    &quot;scoreData&quot;: &quot;&quot;
+  }
+}服务器实现要点无数据时返回空 scoreData 即可GetGameTournamentInfoApi — 锦标赛信息项目内容实际请求路径0f417a8cb8aedeb91863772524afe742（= MD5("GetGameTournamentInfoApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameTournamentInfo请求 VOGameTournamentInfoRequestVO响应 VOGameTournamentInfoResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs锦标赛（官方比赛活动）信息接口，返回活动定义列表（含比赛曲目等），供比赛模式使用。请求字段（GameTournamentInfoRequestVO）字段类型说明响应字段（GameTournamentInfoResponseVO）字段类型说明lengthlong数据总条数gameTournamentInfoListGameTournamentInfo[]GameTournamentInfo对象数组JSON 示例请求（GameTournamentInfoRequestVO）：{}响应（GameTournamentInfoResponseVO）：{
+  &quot;length&quot;: 30,
+  &quot;gameTournamentInfoList&quot;: [
+    {
+      &quot;tournamentId&quot;: 0,
+      &quot;tournamentName&quot;: &quot;&quot;,
+      &quot;rankingKind&quot;: 0,
+      &quot;scoreType&quot;: 0,
+      &quot;noticeStartDate&quot;: &quot;&quot;,
+      &quot;noticeEndDate&quot;: &quot;&quot;,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;,
+      &quot;entryStartDate&quot;: &quot;&quot;,
+      &quot;entryEndDate&quot;: &quot;&quot;,
+      &quot;gameTournamentMusicList&quot;: [
+        {}
+      ]
+    }
+  ]
+}服务器实现要点无比赛时返回空列表GetGameWeeklyDataApi — 每周数据项目内容实际请求路径567cb78b9456b5702270f1830af45705（= MD5("GetGameWeeklyDataApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameWeeklyData请求 VOGameWeeklyRequestVO响应 VOGameWeeklyResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs每周运营数据接口，返回单个 GameWeeklyData 对象（周任务/周排行等每周刷新内容）。请求字段（GameWeeklyRequestVO）字段类型说明响应字段（GameWeeklyResponseVO）字段类型说明gameWeeklyDataGameWeeklyData嵌套数据对象JSON 示例请求（GameWeeklyRequestVO）：{}响应（GameWeeklyResponseVO）：{
+  &quot;gameWeeklyData&quot;: {
+    &quot;missionCategory&quot;: 0,
+    &quot;updateDate&quot;: &quot;&quot;,
+    &quot;beforeDate&quot;: &quot;&quot;
+  }
+}服务器实现要点可返回默认结构GetGameKaleidxScopeApi — 万花筒全局配置项目内容实际请求路径90e3c71c5c9dad8bcb897cd80878aa2f（= MD5("GetGameKaleidxScopeApiMaimaiChn8bF76dE9")）Packet 类PacketGetGameKaleidxScope请求 VOGameKaleidxScopeRequestVO响应 VOGameKaleidxScopeResponseVO触发时机开机/联网时（DataDownloaderMai2）调用位置Manager.Operation/DataDownloaderMai2.cs万花筒（カレイドスコープ）模式的全局配置：门/钥匙的日程与章节定义。个人进度则由 GetUserKaleidxScopeApi / UpsertUserAll 的 userKaleidxScopeList 承载。请求字段（GameKaleidxScopeRequestVO）字段类型说明响应字段（GameKaleidxScopeResponseVO）字段类型说明gameKaleidxScopeListGameKaleidxScope[]GameKaleidxScope对象数组JSON 示例请求（GameKaleidxScopeRequestVO）：{}响应（GameKaleidxScopeResponseVO）：{
+  &quot;gameKaleidxScopeList&quot;: [
+    {
+      &quot;gateId&quot;: 0,
+      &quot;phaseId&quot;: 0
+    }
+  ]
+}服务器实现要点私有服务器若不开放万花筒玩法可返回空列表玩家数据下载GetUserDataApi — 用户主数据项目内容实际请求路径fd656c2487aa5ed41c6a0012f0000288（= MD5("GetUserDataApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserData请求 VOUserDetailRequestVO响应 VOUserDetailResponseVO触发时机刷卡登录后由下载状态机一次性拉取（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs用户主数据接口，返回 UserDetail（82 字段）——昵称、当前外观（头像/名牌/称号/相框/搭档）、当前选择的舞里程地图（selectMapId）、Rating 与段位、累计统计（游玩数、各难度 DXScore/达成率合计）、同行角色编成（charaSlot）、舞里程结转（mapStock）等。响应额外带 banState。是所有下载数据中最核心的一份。请求字段（UserDetailRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserDetailResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userDataUserDetail嵌套数据对象banStateint—JSON 示例请求（UserDetailRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserDetailResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userData&quot;: {
+    &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+    &quot;userName&quot;: &quot;玩家昵称&quot;,
+    &quot;isNetMember&quot;: 0,
+    &quot;point&quot;: 0,
+    &quot;totalPoint&quot;: 0,
+    &quot;iconId&quot;: 0,
+    &quot;plateId&quot;: 0,
+    &quot;titleId&quot;: 0,
+    &quot;partnerId&quot;: 0,
+    &quot;frameId&quot;: 0,
+    &quot;selectMapId&quot;: 0,
+    &quot;totalAwake&quot;: 0,
+    &quot;gradeRating&quot;: 0,
+    &quot;musicRating&quot;: 0,
+    &quot;playerRating&quot;: 0,
+    &quot;highestRating&quot;: 0,
+    &quot;gradeRank&quot;: 0,
+    &quot;classRank&quot;: 0,
+    &quot;courseRank&quot;: 0,
+    &quot;charaSlot&quot;: [
+      0
+    ],
+    &quot;charaLockSlot&quot;: [
+      0
+    ],
+    &quot;contentBit&quot;: 0,
+    &quot;playCount&quot;: 0,
+    &quot;currentPlayCount&quot;: 0,
+    &quot;renameCredit&quot;: 0,
+    &quot;mapStock&quot;: 0,
+    &quot;eventWatchedDate&quot;: &quot;&quot;,
+    &quot;lastGameId&quot;: &quot;&quot;,
+    &quot;lastRomVersion&quot;: &quot;&quot;,
+    &quot;lastDataVersion&quot;: &quot;&quot;,
+    &quot;lastLoginDate&quot;: &quot;&quot;,
+    &quot;lastPlayDate&quot;: &quot;&quot;,
+    &quot;lastPlayCredit&quot;: 0,
+    &quot;lastPlayMode&quot;: 0,
+    &quot;lastPlaceId&quot;: 0,
+    &quot;lastPlaceName&quot;: &quot;&quot;,
+    &quot;lastAllNetId&quot;: 0,
+    &quot;lastRegionId&quot;: 0,
+    &quot;lastRegionName&quot;: &quot;&quot;,
+    &quot;lastClientId&quot;: &quot;&quot;,
+    &quot;lastCountryCode&quot;: &quot;&quot;,
+    &quot;lastSelectEMoney&quot;: 0,
+    &quot;lastSelectTicket&quot;: 0,
+    &quot;lastSelectCourse&quot;: 0,
+    &quot;lastCountCourse&quot;: 0,
+    &quot;firstGameId&quot;: &quot;&quot;,
+    &quot;firstRomVersion&quot;: &quot;&quot;,
+    &quot;firstDataVersion&quot;: &quot;&quot;,
+    &quot;firstPlayDate&quot;: &quot;&quot;,
+    &quot;compatibleCmVersion&quot;: &quot;&quot;,
+    &quot;dailyBonusDate&quot;: &quot;&quot;,
+    &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+    &quot;lastPairLoginDate&quot;: &quot;&quot;,
+    &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+    &quot;playVsCount&quot;: 0,
+    &quot;playSyncCount&quot;: 0,
+    &quot;winCount&quot;: 0,
+    &quot;helpCount&quot;: 0,
+    &quot;comboCount&quot;: 0,
+    &quot;totalDeluxscore&quot;: 0,
+    &quot;totalBasicDeluxscore&quot;: 0,
+    &quot;totalAdvancedDeluxscore&quot;: 0,
+    &quot;totalExpertDeluxscore&quot;: 0,
+    &quot;totalMasterDeluxscore&quot;: 0,
+    &quot;totalReMasterDeluxscore&quot;: 0,
+    &quot;totalSync&quot;: 0,
+    &quot;totalBasicSync&quot;: 0,
+    &quot;totalAdvancedSync&quot;: 0,
+    &quot;totalExpertSync&quot;: 0,
+    &quot;totalMasterSync&quot;: 0,
+    &quot;totalReMasterSync&quot;: 0,
+    &quot;totalAchievement&quot;: 0,
+    &quot;totalBasicAchievement&quot;: 0,
+    &quot;totalAdvancedAchievement&quot;: 0,
+    &quot;totalExpertAchievement&quot;: 0,
+    &quot;totalMasterAchievement&quot;: 0,
+    &quot;totalReMasterAchievement&quot;: 0,
+    &quot;playerOldRating&quot;: 0,
+    &quot;playerNewRating&quot;: 0,
+    &quot;banState&quot;: 0,
+    &quot;friendRegistSkip&quot;: 0,
+    &quot;dateTime&quot;: 0
+  },
+  &quot;banState&quot;: 0
+}服务器实现要点新用户首次登录时返回按默认值填充的 UserDetailcharaSlot 为空时客户端会让玩家编成角色banState 返回 0GetUserExtendApi — 用户扩展数据项目内容实际请求路径e5b07e91061eeac6aa10cb102d02bfc9（= MD5("GetUserExtendApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserExtend请求 VOUserExtendRequestVO响应 VOUserExtendResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs用户扩展数据：选曲光标位置（selectMusicId/categoryIndex/musicIndex）、排序偏好、拍照条款同意标记（isPhotoAgree）、结算画面设置等 16 个字段。属于"玩家上次离开时的状态"记忆。请求字段（UserExtendRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserExtendResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userExtendUserExtend嵌套数据对象JSON 示例请求（UserExtendRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserExtendResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userExtend&quot;: {
+    &quot;selectMusicId&quot;: 0,
+    &quot;selectDifficultyId&quot;: 0,
+    &quot;categoryIndex&quot;: 0,
+    &quot;musicIndex&quot;: 0,
+    &quot;extraFlag&quot;: 0,
+    &quot;selectScoreType&quot;: 0,
+    &quot;extendContentBit&quot;: 0,
+    &quot;isPhotoAgree&quot;: false,
+    &quot;isGotoCodeRead&quot;: false,
+    &quot;selectResultDetails&quot;: false,
+    &quot;selectResultScoreViewType&quot;: 0,
+    &quot;sortCategorySetting&quot;: &quot;/*SortTabID*/ 0&quot;,
+    &quot;sortMusicSetting&quot;: &quot;/*SortMusicID*/ 0&quot;,
+    &quot;playStatusSetting&quot;: &quot;/*PlaystatusTabID*/ 0&quot;,
+    &quot;selectedCardList&quot;: [
+      0
+    ],
+    &quot;encountMapNpcList&quot;: [
+      {
+        &quot;npcId&quot;: 0,
+        &quot;musicId&quot;: 11820
+      }
+    ]
+  }
+}服务器实现要点新用户返回默认结构即可GetUserOptionApi — 用户设置项目内容实际请求路径cf60d62e7801741026a9c2913b5d82d7（= MD5("GetUserOptionApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserOption请求 VOUserOptionRequestVO响应 VOUserOptionResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs用户设置接口，返回 UserOption（48 字段）：音符/滑条/触摸速度、各类设计（tap/hold/slide/star）、判定显示与调整、音量组、镜像模式、排序设置等，即设置菜单里的全部可调项。请求字段（UserOptionRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserOptionResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userOptionUserOption嵌套数据对象JSON 示例请求（UserOptionRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserOptionResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userOption&quot;: {
+    &quot;optionKind&quot;: &quot;/*OptionKindID*/ 0&quot;,
+    &quot;noteSpeed&quot;: &quot;/*OptionNotespeedID*/ 0&quot;,
+    &quot;slideSpeed&quot;: &quot;/*OptionSlidespeedID*/ 0&quot;,
+    &quot;touchSpeed&quot;: &quot;/*OptionTouchspeedID*/ 0&quot;,
+    &quot;tapDesign&quot;: &quot;/*OptionGametapID*/ 0&quot;,
+    &quot;holdDesign&quot;: &quot;/*OptionGameholdID*/ 0&quot;,
+    &quot;slideDesign&quot;: &quot;/*OptionGameslideID*/ 0&quot;,
+    &quot;starType&quot;: &quot;/*OptionStartypeID*/ 0&quot;,
+    &quot;outlineDesign&quot;: &quot;/*OptionGameoutlineID*/ 0&quot;,
+    &quot;noteSize&quot;: &quot;/*OptionNotesizeID*/ 0&quot;,
+    &quot;slideSize&quot;: &quot;/*OptionSlidesizeID*/ 0&quot;,
+    &quot;touchSize&quot;: &quot;/*OptionTouchsizeID*/ 0&quot;,
+    &quot;starRotate&quot;: &quot;/*OptionStarrotateID*/ 0&quot;,
+    &quot;dispCenter&quot;: &quot;/*OptionCenterdisplayID*/ 0&quot;,
+    &quot;outFrameType&quot;: &quot;/*OptionOutframedisplayID*/ 0&quot;,
+    &quot;dispChain&quot;: &quot;/*OptionDispchainID*/ 0&quot;,
+    &quot;dispRate&quot;: &quot;/*OptionDisprateID*/ 0&quot;,
+    &quot;dispBar&quot;: &quot;/*OptionDispbarlineID*/ 0&quot;,
+    &quot;touchEffect&quot;: &quot;/*OptionToucheffectID*/ 0&quot;,
+    &quot;submonitorAnimation&quot;: &quot;/*OptionSubmonitorID*/ 0&quot;,
+    &quot;submonitorAchive&quot;: &quot;/*OptionSubmonAchiveID*/ 0&quot;,
+    &quot;submonitorAppeal&quot;: &quot;/*OptionAppealID*/ 0&quot;,
+    &quot;matching&quot;: &quot;/*OptionMatchingID*/ 0&quot;,
+    &quot;trackSkip&quot;: &quot;/*OptionTrackskipID*/ 0&quot;,
+    &quot;brightness&quot;: &quot;/*OptionMoviebrightnessID*/ 0&quot;,
+    &quot;mirrorMode&quot;: &quot;/*OptionMirrorID*/ 0&quot;,
+    &quot;dispJudge&quot;: &quot;/*OptionDispjudgeID*/ 0&quot;,
+    &quot;dispJudgePos&quot;: &quot;/*OptionDispjudgeposID*/ 0&quot;,
+    &quot;dispJudgeTouchPos&quot;: &quot;/*OptionDispjudgetouchposID*/ 0&quot;,
+    &quot;adjustTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+    &quot;judgeTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+    &quot;ansVolume&quot;: &quot;/*OptionVolumeAnswerSoundID*/ 0&quot;,
+    &quot;tapHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;criticalSe&quot;: &quot;/*OptionCriticalID*/ 0&quot;,
+    &quot;tapSe&quot;: &quot;/*OptionTapSuccessSeID*/ 0&quot;,
+    &quot;breakSe&quot;: &quot;/*OptionBreakseID*/ 0&quot;,
+    &quot;breakVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;exSe&quot;: &quot;/*OptionExseID*/ 0&quot;,
+    &quot;exVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;slideSe&quot;: &quot;/*OptionSlideseID*/ 0&quot;,
+    &quot;slideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;breakSlideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;touchVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;touchHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;damageSeVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+    &quot;headPhoneVolume&quot;: &quot;/*OptionHeadphonevolumeID*/ 0&quot;,
+    &quot;sortTab&quot;: &quot;/*SortTabID*/ 0&quot;,
+    &quot;sortMusic&quot;: &quot;/*SortMusicID*/ 0&quot;
+  }
+}服务器实现要点字段均为枚举值 ID，新用户可全返 0（默认档）GetUserCharacterApi — 持有角色项目内容实际请求路径5a34d0599287aee1fd7c158eb74ec4bd（= MD5("GetUserCharacterApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserCharacter请求 VOUserCharacterRequestVO响应 VOUserCharacterResponseVO触发时机登录下载状态机（StateUserDownload，分页）调用位置UserDataDLState.Exist/StateUserDownload.cs持有角色列表：characterId、等级（level 高位为转生次数）、觉醒阶段（awakening 0-4 星）、使用次数。角色是舞里程系统的核心——同行角色的队长/同色状态直接决定里程增速。请求字段（UserCharacterRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserCharacterResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userCharacterListUserCharacter[]UserCharacter对象数组JSON 示例请求（UserCharacterRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserCharacterResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userCharacterList&quot;: [
+    {
+      &quot;characterId&quot;: 101,
+      &quot;level&quot;: 3,
+      &quot;awakening&quot;: 0,
+      &quot;useCount&quot;: 0
+    }
+  ]
+}服务器实现要点新用户返回空列表或初始角色（でらっくま family）GetUserItemApi — 持有物品（解锁列表）项目内容实际请求路径4ddc03719f4cb07ad3bd5bef2c25d68b（= MD5("GetUserItemApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserItem请求 VOUserItemRequestVO响应 VOUserItemResponseVO触发时机登录下载状态机（StateUserDownload，分页）调用位置UserDataDLState.Exist/StateUserDownload.cs持有物品接口——整个解锁体系的数据来源。UserItem 四元组 {itemKind, itemId, stock, isValid}，itemKind 遵循 ItemKind 枚举：5=整曲解锁（写入 Base 列表）、6=紫谱解锁、7=白谱解锁、8=Strong 谱解锁、12=门票、15=万花筒钥匙……所有 lockType=1/3/4 曲子的解锁状态、谱面级解锁状态都在这里。支持 nextIndex 分页，且响应带 itemKind（客户端按类型逐类拉取）。请求字段（UserItemRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserItemResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完itemKindint物品类型（ItemKind，见附录 B.1）userItemListUserItem[]UserItem对象数组JSON 示例请求（UserItemRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserItemResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;itemKind&quot;: 5,
+  &quot;userItemList&quot;: [
+    {
+      &quot;itemKind&quot;: 5,
+      &quot;itemId&quot;: 5011820,
+      &quot;stock&quot;: 0,
+      &quot;isValid&quot;: false
+    }
+  ]
+}服务器实现要点按 itemKind 分页返回；客户端会循环拉取所有类型kind=5 的条目即"已解锁乐曲清单"，与 lockType=1 曲子求差即得"未解锁"集合GetUserMapApi — 舞里程地图进度项目内容实际请求路径6928c643503647fc37fbbd64b8d46418（= MD5("GetUserMapApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserMap请求 VOUserMapRequestVO响应 VOUserMapResponseVO触发时机登录下载状态机（StateUserDownload，分页）调用位置UserDataDLState.Exist/StateUserDownload.cs舞里程地图进度接口，返回 UserMap 列表 {mapId, distance, isLock, isClear, isComplete, unlockFlag}，支持分页。客户端据此重建每张地图的推进状态与宝藏领取进度。请求字段（UserMapRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserMapResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userMapListUserMap[]UserMap对象数组JSON 示例请求（UserMapRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserMapResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userMapList&quot;: [
+    {
+      &quot;mapId&quot;: 1,
+      &quot;distance&quot;: 12345,
+      &quot;isLock&quot;: false,
+      &quot;isClear&quot;: false,
+      &quot;isComplete&quot;: false,
+      &quot;unlockFlag&quot;: 0
+    }
+  ]
+}服务器实现要点distance 为该图累计里程；isComplete 表示已走到终点unlockFlag 置 0 即可（开场动画标记）新用户返回空列表GetUserLoginBonusApi — 登录奖励进度项目内容实际请求路径4daff5775171c6fb7e4e46bf92872cf3（= MD5("GetUserLoginBonusApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserLoginBonus请求 VOUserLoginBonusRequestVO响应 VOUserLoginBonusResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs登录奖励进度：每个奖励活动的 bonusId、当前天数（point）、进行中/已拿满标记。请求字段（UserLoginBonusRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserLoginBonusResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userLoginBonusListUserLoginBonus[]UserLoginBonus对象数组JSON 示例请求（UserLoginBonusRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserLoginBonusResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userLoginBonusList&quot;: [
+    {
+      &quot;bonusId&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;isCurrent&quot;: false,
+      &quot;isComplete&quot;: false
+    }
+  ]
+}服务器实现要点登录奖励的"发放"发生在 UserLoginApi 时由服务器计入GetUserKaleidxScopeApi — 万花筒个人进度项目内容实际请求路径71e6a618242f7380783ec9f158e3cd93（= MD5("GetUserKaleidxScopeApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserKaleidxScope请求 VOUserKaleidxScopeRequestVO响应 VOUserKaleidxScopeResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs万花筒模式个人进度：每扇门一条 UserKaleidxScope 记录 {gateId, isGateFound, isKeyFound, isClear, 成绩统计…}。钥匙不是独立列表——获得某门钥匙即对应记录的 isKeyFound=true。请求字段（UserKaleidxScopeRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserKaleidxScopeResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userKaleidxScopeListUserKaleidxScope[]UserKaleidxScope对象数组JSON 示例请求（UserKaleidxScopeRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserKaleidxScopeResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userKaleidxScopeList&quot;: [
+    {
+      &quot;gateId&quot;: 0,
+      &quot;isGateFound&quot;: false,
+      &quot;isKeyFound&quot;: false,
+      &quot;isClear&quot;: false,
+      &quot;totalRestLife&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;bestAchievement&quot;: 0,
+      &quot;bestDeluxscore&quot;: 0,
+      &quot;bestAchievementDate&quot;: &quot;&quot;,
+      &quot;bestDeluxscoreDate&quot;: &quot;&quot;,
+      &quot;playCount&quot;: 0,
+      &quot;clearDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;isInfoWatched&quot;: false
+    }
+  ]
+}服务器实现要点服务器发钥匙 = 按门 upsert 一条 isKeyFound=true 的记录与 UpsertUserAll 的 userKaleidxScopeList（按 gateId 去重）同构GetUserMissionDataApi — 任务进度项目内容实际请求路径472f327d8681bad1aa3da83e5154376b（= MD5("GetUserMissionDataApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserMissionData请求 VOUserMissionRequestVO响应 VOUserMissionResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs任务进度接口，响应由 userWeeklyData（周数据）与 userMissionDataList（任务定义与达成标记）组成。请求字段（UserMissionRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserMissionResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userWeeklyDataUserWeeklyData嵌套数据对象userMissionDataListUserMissionData[]UserMissionData对象数组JSON 示例请求（UserMissionRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserMissionResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userWeeklyData&quot;: {
+    &quot;lastLoginWeek&quot;: &quot;&quot;,
+    &quot;beforeLoginWeek&quot;: &quot;&quot;,
+    &quot;friendBonusFlag&quot;: false
+  },
+  &quot;userMissionDataList&quot;: [
+    {
+      &quot;type&quot;: 0,
+      &quot;difficulty&quot;: 0,
+      &quot;targetGenreId&quot;: 0,
+      &quot;targetGenreTableId&quot;: 0,
+      &quot;conditionGenreId&quot;: 0,
+      &quot;conditionGenreTableId&quot;: 0,
+      &quot;clearFlag&quot;: false
+    }
+  ]
+}服务器实现要点无任务活动时返回空列表GetUserMusicApi — 乐曲成绩明细项目内容实际请求路径0b31f4a74d0b4eb07ef53e036625ed89（= MD5("GetUserMusicApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserMusic请求 VOUserMusicRequestVO响应 VOUserMusicResponseVO触发时机登录下载状态机（StateUserDownload，分页）调用位置UserDataDLState.Exist/StateUserDownload.cs乐曲成绩明细接口，返回 UserMusic 列表（内嵌 UserMusicDetail：曲目×难度的最佳达成率、FC/AP 状态、DXScore、rank 等），支持分页。是玩家成绩库的全量下载。请求字段（UserMusicRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserMusicResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userMusicListUserMusic[]UserMusic对象数组JSON 示例请求（UserMusicRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserMusicResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userMusicList&quot;: [
+    {
+      &quot;userMusicDetailList&quot;: [
+        {}
+      ]
+    }
+  ]
+}服务器实现要点成绩量大的玩家需正确处理分页achievement 为万分比整数GetUserRatingApi — 评级数据项目内容实际请求路径44fb2a7ba20b9c000483b9284b7a89d6（= MD5("GetUserRatingApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRating请求 VOUserRatingRequestVO响应 VOUserRatingResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.csRating 构成接口：当前 rating 值 + 四个 UserRate 列表（旧曲 Best 35 / 新曲 Best 15 及各自的候选位）+ 段位对象 udemae。请求字段（UserRatingRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserRatingResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userRatingUserRating嵌套数据对象JSON 示例请求（UserRatingRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserRatingResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userRating&quot;: {
+    &quot;rating&quot;: 0,
+    &quot;ratingList&quot;: [
+      {
+        &quot;musicId&quot;: 11820,
+        &quot;level&quot;: 3,
+        &quot;romVersion&quot;: 0,
+        &quot;achievement&quot;: 0
+      }
+    ],
+    &quot;newRatingList&quot;: [
+      {
+        &quot;musicId&quot;: 11820,
+        &quot;level&quot;: 3,
+        &quot;romVersion&quot;: 0,
+        &quot;achievement&quot;: 0
+      }
+    ],
+    &quot;nextRatingList&quot;: [
+      {
+        &quot;musicId&quot;: 11820,
+        &quot;level&quot;: 3,
+        &quot;romVersion&quot;: 0,
+        &quot;achievement&quot;: 0
+      }
+    ],
+    &quot;nextNewRatingList&quot;: [
+      {
+        &quot;musicId&quot;: 11820,
+        &quot;level&quot;: 3,
+        &quot;romVersion&quot;: 0,
+        &quot;achievement&quot;: 0
+      }
+    ],
+    &quot;udemae&quot;: {
+      &quot;rate&quot;: 0,
+      &quot;maxRate&quot;: 0,
+      &quot;classValue&quot;: 0,
+      &quot;maxClassValue&quot;: 0,
+      &quot;totalWinNum&quot;: 0,
+      &quot;totalLoseNum&quot;: 0,
+      &quot;maxWinNum&quot;: 0,
+      &quot;maxLoseNum&quot;: 0,
+      &quot;winNum&quot;: 0,
+      &quot;loseNum&quot;: 0,
+      &quot;npcTotalWinNum&quot;: 0,
+      &quot;npcTotalLoseNum&quot;: 0,
+      &quot;npcMaxWinNum&quot;: 0,
+      &quot;npcMaxLoseNum&quot;: 0,
+      &quot;npcWinNum&quot;: 0,
+      &quot;npcLoseNum&quot;: 0
+    }
+  }
+}服务器实现要点新用户各列表为空、rating=0GetUserActivityApi — 活动日志项目内容实际请求路径0934f56db1632b9e233b8e8942944318（= MD5("GetUserActivityApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserActivity请求 VOUserActivityRequestVO响应 VOUserActivityResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs活动日志接口，返回 UserActivity = {playList, musicList} 两个 UserAct 列表。UserAct.kind 遵循 ActivityCode（100=传导乐曲解锁、120=挑战曲通关等），是"玩家达成史"的流水。请求字段（UserActivityRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserActivityResponseVO）字段类型说明userActivityUserActivity嵌套数据对象JSON 示例请求（UserActivityRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserActivityResponseVO）：{
+  &quot;userActivity&quot;: {
+    &quot;playList&quot;: [
+      {
+        &quot;kind&quot;: 0,
+        &quot;id&quot;: 0,
+        &quot;sortNumber&quot;: 0,
+        &quot;param1&quot;: 0,
+        &quot;param2&quot;: 0,
+        &quot;param3&quot;: 0,
+        &quot;param4&quot;: 0
+      }
+    ],
+    &quot;musicList&quot;: [
+      {
+        &quot;kind&quot;: 0,
+        &quot;id&quot;: 0,
+        &quot;sortNumber&quot;: 0,
+        &quot;param1&quot;: 0,
+        &quot;param2&quot;: 0,
+        &quot;param3&quot;: 0,
+        &quot;param4&quot;: 0
+      }
+    ]
+  }
+}服务器实现要点游戏内"达成/通知"画面据此渲染；返回空列表可隐藏GetUserFavoriteApi — 收藏乐曲项目内容实际请求路径19faf77e2fe1f7fe9356a5ad31c74959（= MD5("GetUserFavoriteApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFavorite请求 VOUserFavoriteRequestVO响应 VOUserFavoriteResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs收藏乐曲：一个 {itemKind, itemIdList} 对象（按类别分组收藏的曲目 ID 列表）。请求字段（UserFavoriteRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）itemKindint物品类型（ItemKind，见附录 B.1）响应字段（UserFavoriteResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userFavoriteUserFavorite嵌套数据对象JSON 示例请求（UserFavoriteRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;itemKind&quot;: 5
+}响应（UserFavoriteResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userFavorite&quot;: {
+    &quot;itemKind&quot;: 5,
+    &quot;itemIdList&quot;: [
+      0
+    ]
+  }
+}服务器实现要点返回空对象即可GetUserFavoriteItemApi — 收藏物品项目内容实际请求路径0fd23ee034286ca52c0f7a0ac54b0e4b（= MD5("GetUserFavoriteItemApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFavoriteItem请求 VOUserFavoriteItemRequestVO响应 VOUserFavoriteItemResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs收藏物品接口（按键 kind 分类拉取，支持分页与 isAllFavoriteItem 全量标记）。请求字段（UserFavoriteItemRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）kindint—nextIndexulong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完isAllFavoriteItembool—响应字段（UserFavoriteItemResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）kindint—nextIndexulong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userFavoriteItemListUserFavoriteItem[]UserFavoriteItem对象数组JSON 示例请求（UserFavoriteItemRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;kind&quot;: 0,
+  &quot;nextIndex&quot;: 0,
+  &quot;isAllFavoriteItem&quot;: false
+}响应（UserFavoriteItemResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;kind&quot;: 0,
+  &quot;nextIndex&quot;: 0,
+  &quot;userFavoriteItemList&quot;: [
+    {
+      &quot;orderId&quot;: 0,
+      &quot;id&quot;: 0
+    }
+  ]
+}服务器实现要点空列表即可GetUserGhostApi — 幽灵数据项目内容实际请求路径ee520e1b09d634094632cdfa6e1d8566（= MD5("GetUserGhostApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserGhost请求 VOUserGhostRequestVO响应 VOUserGhostResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs幽灵数据接口：返回其他玩家（对手）的单曲成绩与档案缩略（UserGhost），选曲时叠加显示"幽灵"成绩线。请求字段（UserGhostRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserGhostResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userGhostListUserGhost[]UserGhost对象数组JSON 示例请求（UserGhostRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserGhostResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userGhostList&quot;: [
+    {
+      &quot;name&quot;: &quot;&quot;,
+      &quot;iconId&quot;: 0,
+      &quot;plateId&quot;: 0,
+      &quot;titleId&quot;: 0,
+      &quot;rate&quot;: 0,
+      &quot;udemaeRate&quot;: 0,
+      &quot;courseRank&quot;: 0,
+      &quot;classRank&quot;: 0,
+      &quot;classValue&quot;: 0,
+      &quot;playDatetime&quot;: &quot;&quot;,
+      &quot;shopId&quot;: 0,
+      &quot;regionCode&quot;: 0,
+      &quot;typeId&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+      &quot;musicId&quot;: 11820,
+      &quot;difficulty&quot;: 0,
+      &quot;version&quot;: 0,
+      &quot;resultBitList&quot;: [
+        0
+      ],
+      &quot;resultNum&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ]
+}服务器实现要点无幽灵功能可返回空列表GetUserCourseApi — 课程模式进度项目内容实际请求路径679e91e6d5bd0f18a2c5ff7c4bb3481f（= MD5("GetUserCourseApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserCourse请求 VOUserCourseRequestVO响应 VOUserCourseResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs课程模式（段位认定等）进度：courseId、通关标记、剩余命数合计、最佳达成率/DXScore 及日期、挑战次数。支持分页。请求字段（UserCourseRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserCourseResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userCourseListUserCourse[]UserCourse对象数组JSON 示例请求（UserCourseRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserCourseResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userCourseList&quot;: [
+    {
+      &quot;courseId&quot;: 0,
+      &quot;isLastClear&quot;: false,
+      &quot;totalRestlife&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;clearDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;bestAchievement&quot;: 0,
+      &quot;bestAchievementDate&quot;: &quot;&quot;,
+      &quot;bestDeluxscore&quot;: 0,
+      &quot;bestDeluxscoreDate&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点新玩家返回空列表GetUserChargeApi — 持有收费道具项目内容实际请求路径adb88244c9f21c6e3aeead25870c1aee（= MD5("GetUserChargeApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserCharge请求 VOUserChargeRequestVO响应 VOUserChargeResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs持有收费道具：chargeId（对应 GetGameChargeApi 定义）、剩余次数（stock）、购买/失效日期。通行证（有効期限内无限游玩加成）与门票都表现为 UserCharge。请求字段（UserChargeRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserChargeResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）lengthlong数据总条数userChargeListUserCharge[]UserCharge对象数组JSON 示例请求（UserChargeRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserChargeResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;length&quot;: 30,
+  &quot;userChargeList&quot;: [
+    {
+      &quot;chargeId&quot;: 0,
+      &quot;stock&quot;: 0,
+      &quot;purchaseDate&quot;: &quot;&quot;,
+      &quot;validDate&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点有效期校验由服务器在结算时执行GetUserShopStockApi — 商店库存项目内容实际请求路径3a22d40097e7c5318addaba430515b65（= MD5("GetUserShopStockApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserShopStock请求 VOUserShopStockRequestVO响应 VOUserShopStockResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs商店库存：玩家在各商店商品上的已兑换次数（shopItemId + tradeCount），用于限购。请求字段（UserShopStockRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserShopStockResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userShopStockListUserShopStock[]UserShopStock对象数组JSON 示例请求（UserShopStockRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserShopStockResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userShopStockList&quot;: [
+    {
+      &quot;shopItemId&quot;: 0,
+      &quot;tradeCount&quot;: 0
+    }
+  ]
+}服务器实现要点返回空列表即无兑换记录GetUserFriendSeasonRankingApi — 友情赛季排名项目内容实际请求路径014554f7d214262e83e07c8b8343dee9（= MD5("GetUserFriendSeasonRankingApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFriendSeasonRanking请求 VOUserFriendSeasonRankingRequestVO响应 VOUserFriendSeasonRankingResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs友情对战赛季排名数据（seasonId 定位赛季），支持分页。请求字段（UserFriendSeasonRankingRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserFriendSeasonRankingResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexlong分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userFriendSeasonRankingListUserFriendSeasonRanking[]UserFriendSeasonRanking对象数组JSON 示例请求（UserFriendSeasonRankingRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserFriendSeasonRankingResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userFriendSeasonRankingList&quot;: [
+    {
+      &quot;seasonId&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;rank&quot;: 0,
+      &quot;rewardGet&quot;: false,
+      &quot;userName&quot;: &quot;玩家昵称&quot;,
+      &quot;recordDate&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点无赛季活动时返回空列表GetUserRegionApi — 游玩地域项目内容实际请求路径0bf94ee7a6c0934cd0cba377a5176377（= MD5("GetUserRegionApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRegion请求 VOUserRegionRequestVO响应 VOUserRegionResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs玩家游玩过的地域记录（regionId + 游玩次数 + 首次日期），配合地域.collect 玩法。请求字段（UserRegionRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserRegionResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）lengthulong数据总条数userRegionListUserRegion[]UserRegion对象数组JSON 示例请求（UserRegionRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserRegionResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;length&quot;: 30,
+  &quot;userRegionList&quot;: [
+    {
+      &quot;regionId&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;created&quot;: &quot;&quot;
+    }
+  ]
+}服务器实现要点可由 playlog 的 regionId 汇总生成GetUserPortraitApi — 拉取肖像项目内容实际请求路径17b91c10b562af4e48eb4cabd3a26226（= MD5("GetUserPortraitApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserPortrait请求 VOGetUserPortraitRequestVO响应 VOGetUserPortraitResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs拉取玩家面部肖像。请求仅 {userId}，响应 length 为分片信息（数据体量小，实际照片内容按需上传/下载）。请求字段（GetUserPortraitRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（GetUserPortraitResponseVO）字段类型说明lengthint数据总条数JSON 示例请求（GetUserPortraitRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（GetUserPortraitResponseVO）：{
+  &quot;length&quot;: 30
+}服务器实现要点未设置肖像时返回空GetUserNewItemApi — 游玩结算新物品项目内容实际请求路径b0f03b2ae76e3ab7709ca2e4a5de0e17（= MD5("GetUserNewItemApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserNewItem请求 VOUserNewItemRequestVO响应 VOUserNewItemResponseVO触发时机登录下载独立状态（StateUserNewItemDownload，携带本局 playlog）调用位置UserDataDLState.Exist/StateUserNewItemDownload.cs由服务器按游玩记录结算解锁的接口：请求携带 version 与本局全部 userPlaylogList，服务器分析后返回一个待解锁物品 {itemKind, itemId}。它是"游玩行为→解锁"的服务器侧结算通道（如条件达成的新曲解锁）。请求字段（UserNewItemRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）versionint数据版本userPlaylogListUserPlaylog[]本局全部游玩记录（服务器据此结算解锁）响应字段（UserNewItemResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）itemKindint解锁物品类型itemIdint解锁物品 IDJSON 示例请求（UserNewItemRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;version&quot;: 0,
+  &quot;userPlaylogList&quot;: [
+    {
+      &quot;userId&quot;: 100000000000000001,
+      &quot;orderId&quot;: 0,
+      &quot;playlogId&quot;: 1,
+      &quot;version&quot;: 0,
+      &quot;placeId&quot;: 0,
+      &quot;placeName&quot;: &quot;&quot;,
+      &quot;loginDate&quot;: 0,
+      &quot;playDate&quot;: &quot;&quot;,
+      &quot;userPlayDate&quot;: &quot;&quot;,
+      &quot;type&quot;: 0,
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;trackNo&quot;: 0,
+      &quot;vsMode&quot;: 0,
+      &quot;vsUserName&quot;: &quot;&quot;,
+      &quot;vsStatus&quot;: 0,
+      &quot;vsUserRating&quot;: 0,
+      &quot;vsUserAchievement&quot;: 0,
+      &quot;vsUserGradeRank&quot;: 0,
+      &quot;vsRank&quot;: 0,
+      &quot;playerNum&quot;: 0,
+      &quot;playedUserId1&quot;: 0,
+      &quot;playedUserName1&quot;: &quot;&quot;,
+      &quot;playedMusicLevel1&quot;: 0,
+      &quot;playedUserId2&quot;: 0,
+      &quot;playedUserName2&quot;: &quot;&quot;,
+      &quot;playedMusicLevel2&quot;: 0,
+      &quot;playedUserId3&quot;: 0,
+      &quot;playedUserName3&quot;: &quot;&quot;,
+      &quot;playedMusicLevel3&quot;: 0,
+      &quot;characterId1&quot;: 0,
+      &quot;characterLevel1&quot;: 0,
+      &quot;characterAwakening1&quot;: 0,
+      &quot;characterId2&quot;: 0,
+      &quot;characterLevel2&quot;: 0,
+      &quot;characterAwakening2&quot;: 0,
+      &quot;characterId3&quot;: 0,
+      &quot;characterLevel3&quot;: 0,
+      &quot;characterAwakening3&quot;: 0,
+      &quot;characterId4&quot;: 0,
+      &quot;characterLevel4&quot;: 0,
+      &quot;characterAwakening4&quot;: 0,
+      &quot;characterId5&quot;: 0,
+      &quot;characterLevel5&quot;: 0,
+      &quot;characterAwakening5&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;deluxscore&quot;: 0,
+      &quot;scoreRank&quot;: 0,
+      &quot;maxCombo&quot;: 0,
+      &quot;totalCombo&quot;: 0,
+      &quot;maxSync&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;tapCriticalPerfect&quot;: 0,
+      &quot;tapPerfect&quot;: 0,
+      &quot;tapGreat&quot;: 0,
+      &quot;tapGood&quot;: 0,
+      &quot;tapMiss&quot;: 0,
+      &quot;holdCriticalPerfect&quot;: 0,
+      &quot;holdPerfect&quot;: 0,
+      &quot;holdGreat&quot;: 0,
+      &quot;holdGood&quot;: 0,
+      &quot;holdMiss&quot;: 0,
+      &quot;slideCriticalPerfect&quot;: 0,
+      &quot;slidePerfect&quot;: 0,
+      &quot;slideGreat&quot;: 0,
+      &quot;slideGood&quot;: 0,
+      &quot;slideMiss&quot;: 0,
+      &quot;touchCriticalPerfect&quot;: 0,
+      &quot;touchPerfect&quot;: 0,
+      &quot;touchGreat&quot;: 0,
+      &quot;touchGood&quot;: 0,
+      &quot;touchMiss&quot;: 0,
+      &quot;breakCriticalPerfect&quot;: 0,
+      &quot;breakPerfect&quot;: 0,
+      &quot;breakGreat&quot;: 0,
+      &quot;breakGood&quot;: 0,
+      &quot;breakMiss&quot;: 0,
+      &quot;isTap&quot;: false,
+      &quot;isHold&quot;: false,
+      &quot;isSlide&quot;: false,
+      &quot;isTouch&quot;: false,
+      &quot;isBreak&quot;: false,
+      &quot;isCriticalDisp&quot;: false,
+      &quot;isFastLateDisp&quot;: false,
+      &quot;fastCount&quot;: 0,
+      &quot;lateCount&quot;: 0,
+      &quot;isAchieveNewRecord&quot;: false,
+      &quot;isDeluxscoreNewRecord&quot;: false,
+      &quot;comboStatus&quot;: 0,
+      &quot;syncStatus&quot;: 0,
+      &quot;isClear&quot;: false,
+      &quot;beforeRating&quot;: 0,
+      &quot;afterRating&quot;: 0,
+      &quot;beforeGrade&quot;: 0,
+      &quot;afterGrade&quot;: 0,
+      &quot;afterGradeRank&quot;: 0,
+      &quot;beforeDeluxRating&quot;: 0,
+      &quot;afterDeluxRating&quot;: 0,
+      &quot;isPlayTutorial&quot;: false,
+      &quot;isEventMode&quot;: false,
+      &quot;isFreedomMode&quot;: false,
+      &quot;playMode&quot;: 0,
+      &quot;isNewFree&quot;: false,
+      &quot;trialPlayAchievement&quot;: 0,
+      &quot;extNum1&quot;: 0,
+      &quot;extNum2&quot;: 0,
+      &quot;extNum4&quot;: 0,
+      &quot;extBool1&quot;: false,
+      &quot;extBool2&quot;: false,
+      &quot;extBool3&quot;: false
+    }
+  ]
+}响应（UserNewItemResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;itemKind&quot;: 5,
+  &quot;itemId&quot;: 5011820
+}服务器实现要点最简单的实现：返回 kind=0/空；如需实现"打 X 首歌解锁 Y"类规则在此结算GetUserNewItemListApi — 新物品列表项目内容实际请求路径90071a7d3dfea84e3a62fdf2e24eadf3（= MD5("GetUserNewItemListApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserNewItemList请求 VOUserNewItemListRequestVO响应 VOUserNewItemListResponseVO触发时机登录下载独立状态（StateUserNewItemListDownload）调用位置UserDataDLState.Exist/StateUserNewItemListDownload.csGetUserNewItemApi 的列表版：请求额外携带完整 UserDetail，返回 UserItem 列表（带新获得标记的物品）。请求字段（UserNewItemListRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）versionint—userDataUserDetail[]UserDetail对象数组userPlaylogListUserPlaylog[]UserPlaylog对象数组响应字段（UserNewItemListResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userItemListUserItem[]UserItem对象数组JSON 示例请求（UserNewItemListRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;version&quot;: 0,
+  &quot;userData&quot;: [
+    {
+      &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+      &quot;userName&quot;: &quot;玩家昵称&quot;,
+      &quot;isNetMember&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;totalPoint&quot;: 0,
+      &quot;iconId&quot;: 0,
+      &quot;plateId&quot;: 0,
+      &quot;titleId&quot;: 0,
+      &quot;partnerId&quot;: 0,
+      &quot;frameId&quot;: 0,
+      &quot;selectMapId&quot;: 0,
+      &quot;totalAwake&quot;: 0,
+      &quot;gradeRating&quot;: 0,
+      &quot;musicRating&quot;: 0,
+      &quot;playerRating&quot;: 0,
+      &quot;highestRating&quot;: 0,
+      &quot;gradeRank&quot;: 0,
+      &quot;classRank&quot;: 0,
+      &quot;courseRank&quot;: 0,
+      &quot;charaSlot&quot;: [
+        0
+      ],
+      &quot;charaLockSlot&quot;: [
+        0
+      ],
+      &quot;contentBit&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;currentPlayCount&quot;: 0,
+      &quot;renameCredit&quot;: 0,
+      &quot;mapStock&quot;: 0,
+      &quot;eventWatchedDate&quot;: &quot;&quot;,
+      &quot;lastGameId&quot;: &quot;&quot;,
+      &quot;lastRomVersion&quot;: &quot;&quot;,
+      &quot;lastDataVersion&quot;: &quot;&quot;,
+      &quot;lastLoginDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;lastPlayCredit&quot;: 0,
+      &quot;lastPlayMode&quot;: 0,
+      &quot;lastPlaceId&quot;: 0,
+      &quot;lastPlaceName&quot;: &quot;&quot;,
+      &quot;lastAllNetId&quot;: 0,
+      &quot;lastRegionId&quot;: 0,
+      &quot;lastRegionName&quot;: &quot;&quot;,
+      &quot;lastClientId&quot;: &quot;&quot;,
+      &quot;lastCountryCode&quot;: &quot;&quot;,
+      &quot;lastSelectEMoney&quot;: 0,
+      &quot;lastSelectTicket&quot;: 0,
+      &quot;lastSelectCourse&quot;: 0,
+      &quot;lastCountCourse&quot;: 0,
+      &quot;firstGameId&quot;: &quot;&quot;,
+      &quot;firstRomVersion&quot;: &quot;&quot;,
+      &quot;firstDataVersion&quot;: &quot;&quot;,
+      &quot;firstPlayDate&quot;: &quot;&quot;,
+      &quot;compatibleCmVersion&quot;: &quot;&quot;,
+      &quot;dailyBonusDate&quot;: &quot;&quot;,
+      &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+      &quot;lastPairLoginDate&quot;: &quot;&quot;,
+      &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+      &quot;playVsCount&quot;: 0,
+      &quot;playSyncCount&quot;: 0,
+      &quot;winCount&quot;: 0,
+      &quot;helpCount&quot;: 0,
+      &quot;comboCount&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;totalBasicDeluxscore&quot;: 0,
+      &quot;totalAdvancedDeluxscore&quot;: 0,
+      &quot;totalExpertDeluxscore&quot;: 0,
+      &quot;totalMasterDeluxscore&quot;: 0,
+      &quot;totalReMasterDeluxscore&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;totalBasicSync&quot;: 0,
+      &quot;totalAdvancedSync&quot;: 0,
+      &quot;totalExpertSync&quot;: 0,
+      &quot;totalMasterSync&quot;: 0,
+      &quot;totalReMasterSync&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalBasicAchievement&quot;: 0,
+      &quot;totalAdvancedAchievement&quot;: 0,
+      &quot;totalExpertAchievement&quot;: 0,
+      &quot;totalMasterAchievement&quot;: 0,
+      &quot;totalReMasterAchievement&quot;: 0,
+      &quot;playerOldRating&quot;: 0,
+      &quot;playerNewRating&quot;: 0,
+      &quot;banState&quot;: 0,
+      &quot;friendRegistSkip&quot;: 0,
+      &quot;dateTime&quot;: 0
+    }
+  ],
+  &quot;userPlaylogList&quot;: [
+    {
+      &quot;userId&quot;: 100000000000000001,
+      &quot;orderId&quot;: 0,
+      &quot;playlogId&quot;: 1,
+      &quot;version&quot;: 0,
+      &quot;placeId&quot;: 0,
+      &quot;placeName&quot;: &quot;&quot;,
+      &quot;loginDate&quot;: 0,
+      &quot;playDate&quot;: &quot;&quot;,
+      &quot;userPlayDate&quot;: &quot;&quot;,
+      &quot;type&quot;: 0,
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;trackNo&quot;: 0,
+      &quot;vsMode&quot;: 0,
+      &quot;vsUserName&quot;: &quot;&quot;,
+      &quot;vsStatus&quot;: 0,
+      &quot;vsUserRating&quot;: 0,
+      &quot;vsUserAchievement&quot;: 0,
+      &quot;vsUserGradeRank&quot;: 0,
+      &quot;vsRank&quot;: 0,
+      &quot;playerNum&quot;: 0,
+      &quot;playedUserId1&quot;: 0,
+      &quot;playedUserName1&quot;: &quot;&quot;,
+      &quot;playedMusicLevel1&quot;: 0,
+      &quot;playedUserId2&quot;: 0,
+      &quot;playedUserName2&quot;: &quot;&quot;,
+      &quot;playedMusicLevel2&quot;: 0,
+      &quot;playedUserId3&quot;: 0,
+      &quot;playedUserName3&quot;: &quot;&quot;,
+      &quot;playedMusicLevel3&quot;: 0,
+      &quot;characterId1&quot;: 0,
+      &quot;characterLevel1&quot;: 0,
+      &quot;characterAwakening1&quot;: 0,
+      &quot;characterId2&quot;: 0,
+      &quot;characterLevel2&quot;: 0,
+      &quot;characterAwakening2&quot;: 0,
+      &quot;characterId3&quot;: 0,
+      &quot;characterLevel3&quot;: 0,
+      &quot;characterAwakening3&quot;: 0,
+      &quot;characterId4&quot;: 0,
+      &quot;characterLevel4&quot;: 0,
+      &quot;characterAwakening4&quot;: 0,
+      &quot;characterId5&quot;: 0,
+      &quot;characterLevel5&quot;: 0,
+      &quot;characterAwakening5&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;deluxscore&quot;: 0,
+      &quot;scoreRank&quot;: 0,
+      &quot;maxCombo&quot;: 0,
+      &quot;totalCombo&quot;: 0,
+      &quot;maxSync&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;tapCriticalPerfect&quot;: 0,
+      &quot;tapPerfect&quot;: 0,
+      &quot;tapGreat&quot;: 0,
+      &quot;tapGood&quot;: 0,
+      &quot;tapMiss&quot;: 0,
+      &quot;holdCriticalPerfect&quot;: 0,
+      &quot;holdPerfect&quot;: 0,
+      &quot;holdGreat&quot;: 0,
+      &quot;holdGood&quot;: 0,
+      &quot;holdMiss&quot;: 0,
+      &quot;slideCriticalPerfect&quot;: 0,
+      &quot;slidePerfect&quot;: 0,
+      &quot;slideGreat&quot;: 0,
+      &quot;slideGood&quot;: 0,
+      &quot;slideMiss&quot;: 0,
+      &quot;touchCriticalPerfect&quot;: 0,
+      &quot;touchPerfect&quot;: 0,
+      &quot;touchGreat&quot;: 0,
+      &quot;touchGood&quot;: 0,
+      &quot;touchMiss&quot;: 0,
+      &quot;breakCriticalPerfect&quot;: 0,
+      &quot;breakPerfect&quot;: 0,
+      &quot;breakGreat&quot;: 0,
+      &quot;breakGood&quot;: 0,
+      &quot;breakMiss&quot;: 0,
+      &quot;isTap&quot;: false,
+      &quot;isHold&quot;: false,
+      &quot;isSlide&quot;: false,
+      &quot;isTouch&quot;: false,
+      &quot;isBreak&quot;: false,
+      &quot;isCriticalDisp&quot;: false,
+      &quot;isFastLateDisp&quot;: false,
+      &quot;fastCount&quot;: 0,
+      &quot;lateCount&quot;: 0,
+      &quot;isAchieveNewRecord&quot;: false,
+      &quot;isDeluxscoreNewRecord&quot;: false,
+      &quot;comboStatus&quot;: 0,
+      &quot;syncStatus&quot;: 0,
+      &quot;isClear&quot;: false,
+      &quot;beforeRating&quot;: 0,
+      &quot;afterRating&quot;: 0,
+      &quot;beforeGrade&quot;: 0,
+      &quot;afterGrade&quot;: 0,
+      &quot;afterGradeRank&quot;: 0,
+      &quot;beforeDeluxRating&quot;: 0,
+      &quot;afterDeluxRating&quot;: 0,
+      &quot;isPlayTutorial&quot;: false,
+      &quot;isEventMode&quot;: false,
+      &quot;isFreedomMode&quot;: false,
+      &quot;playMode&quot;: 0,
+      &quot;isNewFree&quot;: false,
+      &quot;trialPlayAchievement&quot;: 0,
+      &quot;extNum1&quot;: 0,
+      &quot;extNum2&quot;: 0,
+      &quot;extNum4&quot;: 0,
+      &quot;extBool1&quot;: false,
+      &quot;extBool2&quot;: false,
+      &quot;extBool3&quot;: false
+    }
+  ]
+}响应（UserNewItemListResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userItemList&quot;: [
+    {
+      &quot;itemKind&quot;: 5,
+      &quot;itemId&quot;: 5011820,
+      &quot;stock&quot;: 0,
+      &quot;isValid&quot;: false
+    }
+  ]
+}服务器实现要点返回空列表即可GetUserCardApi — 卡片数据项目内容实际请求路径d01207cf89566d36c729055066ddc26c（= MD5("GetUserCardApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserCard请求 VOUserCardRequestVO响应 VOUserCardResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs玩家绑定的 Aime 卡信息（UserCard 列表）。请求字段（UserCardRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserCardResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userCardListUserCard[]UserCard对象数组JSON 示例请求（UserCardRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0
+}响应（UserCardResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;nextIndex&quot;: 0,
+  &quot;userCardList&quot;: [
+    {
+      &quot;cardId&quot;: 0,
+      &quot;cardTypeId&quot;: 0,
+      &quot;charaId&quot;: 0,
+      &quot;mapId&quot;: 1,
+      &quot;startDate&quot;: &quot;&quot;,
+      &quot;endDate&quot;: &quot;&quot;
+    }
+  ]
+}GetUserIntimateApi — 搭档亲密度项目内容实际请求路径c9ee09165f4fae205df8afb3014f5a4b（= MD5("GetUserIntimateApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserPartnerCloseness请求 VOUserIntimateRequestVO响应 VOUserIntimateResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.csPartnerCloseness/亲密度数据（UserIntimate 列表）。Packet 类名为 PacketGetUserPartnerCloseness。请求字段（UserIntimateRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserIntimateResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）lengthint数据总条数userIntimateListUserIntimate[]UserIntimate对象数组JSON 示例请求（UserIntimateRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserIntimateResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;length&quot;: 30,
+  &quot;userIntimateList&quot;: [
+    {
+      &quot;partnerId&quot;: 0,
+      &quot;intimateLevel&quot;: 0,
+      &quot;intimateCountRewarded&quot;: 0
+    }
+  ]
+}GetUserScoreRankingApi — 谱面成绩排行项目内容实际请求路径b85d9100437414044af5450039d7751b（= MD5("GetUserScoreRankingApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserScoreRanking请求 VOUserScoreRankingRequestVO响应 VOUserScoreRankingResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs成绩排行（score ranking）活动的榜单数据。请求字段（UserScoreRankingRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）competitionIdint—响应字段（UserScoreRankingResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userScoreRankingUserScoreRanking嵌套数据对象JSON 示例请求（UserScoreRankingRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;competitionId&quot;: 0
+}响应（UserScoreRankingResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userScoreRanking&quot;: {
+    &quot;tournamentId&quot;: 0,
+    &quot;totalScore&quot;: 0,
+    &quot;ranking&quot;: 0,
+    &quot;rankingDate&quot;: &quot;&quot;
+  }
+}GetUserRivalDataApi — 对手档案项目内容实际请求路径6d0fbdb911c7598b9d31906474b3fa3e（= MD5("GetUserRivalDataApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRivalData请求 VOUserRivalRequestVO响应 VOUserRivalResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs对手（rival）档案接口：请求带 rivalId，返回对手的 UserRivalData。请求字段（UserRivalRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）rivalIdulong—响应字段（UserRivalResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userRivalDataUserRivalData嵌套数据对象JSON 示例请求（UserRivalRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;rivalId&quot;: 0
+}响应（UserRivalResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userRivalData&quot;: {
+    &quot;rivalId&quot;: 0,
+    &quot;rivalName&quot;: &quot;&quot;
+  }
+}服务器实现要点无 rival 系统返回默认结构GetUserRivalMusicApi — 对手乐曲成绩项目内容实际请求路径347f15009fe18d96ba645b47d2f40a04（= MD5("GetUserRivalMusicApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRivalMusic请求 VOUserRivalMusicRequestVO响应 VOUserRivalMusicResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs对手乐曲成绩：请求带 rivalId，返回该对手的成绩列表，支持分页。请求字段（UserRivalMusicRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）rivalIdulong—nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完响应字段（UserRivalMusicResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）rivalIdulong—nextIndexint分页游标：响应中非 0 时须以该值继续请求，0 表示已取完userRivalMusicListUserRivalMusic[]UserRivalMusic对象数组JSON 示例请求（UserRivalMusicRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;rivalId&quot;: 0,
+  &quot;nextIndex&quot;: 0
+}响应（UserRivalMusicResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;rivalId&quot;: 0,
+  &quot;nextIndex&quot;: 0,
+  &quot;userRivalMusicList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;userRivalMusicDetailList&quot;: [
+        {}
+      ]
+    }
+  ]
+}服务器实现要点空列表即可GetUserRecommendRateMusicApi — 评级推荐曲项目内容实际请求路径2c23bf23cc28cb260751d035038a407e（= MD5("GetUserRecommendRateMusicApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRecommendRateMusic请求 VOUserRecommendRateMusicRequestVO响应 VOUserRecommendRateMusicResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs按 Rating 推荐曲目：返回推荐曲目对象列表（升 Rating 建议选曲）。请求字段（UserRecommendRateMusicRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserRecommendRateMusicResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userRecommendRateMusicIdListUserRecommendRateMusic[]UserRecommendRateMusic对象数组JSON 示例请求（UserRecommendRateMusicRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserRecommendRateMusicResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userRecommendRateMusicIdList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;averageAchievement&quot;: 0
+    }
+  ]
+}服务器实现要点可由成绩与 ratingList 计算或返回空GetUserRecommendSelectMusicApi — 选曲推荐项目内容实际请求路径62840c42cd6a2b7d6a81f4f2083efe4f（= MD5("GetUserRecommendSelectMusicApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserRecommendSelectionMusic请求 VOUserRecommendSelectionMusicRequestVO响应 VOUserRecommendSelectionMusicResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs选曲场景的推荐曲目，响应为纯 ID 列表（userRecommendSelectionMusicIdList）。注意端点名是 RecommendSelectMusic（Packet 类名写作 Selection）。请求字段（UserRecommendSelectionMusicRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserRecommendSelectionMusicResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userRecommendSelectionMusicIdListint[]int对象数组JSON 示例请求（UserRecommendSelectionMusicRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserRecommendSelectionMusicResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userRecommendSelectionMusicIdList&quot;: [
+    0
+  ]
+}服务器实现要点返回空列表即无推荐GetUserFriendBonusApi — 好友加成项目内容实际请求路径c476e4c12928e26ac4a06b10cef8177f（= MD5("GetUserFriendBonusApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFriendBonus请求 VOUserFriendBonusRequestVO响应 VOUserFriendBonusResponseVO触发时机登录下载状态机（StateUserDownload）调用位置UserDataDLState.Exist/StateUserDownload.cs好友加成：与好友同玩时获得的额外里程（getMiles）与结果码。请求字段（UserFriendBonusRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（UserFriendBonusResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）returnCodeint结果码（1 = 成功）getMilesulong—JSON 示例请求（UserFriendBonusRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（UserFriendBonusResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;returnCode&quot;: 1,
+  &quot;getMiles&quot;: 0
+}服务器实现要点无好友体系返回 getMiles=0GetUserFriendCheckApi — 好友校验项目内容实际请求路径5f8721b81bd9a62d946c51b0fef2e3c3（= MD5("GetUserFriendCheckApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFriendCheck请求 VOUserFriendCheckRequestVO响应 VOUserFriendCheckResponseVO触发时机登录下载流程（UserDataDLProcess）调用位置Process/UserDataDLProcess.cs好友校验：请求带双方 userId，返回 returnCode 表示是否可建立好友关系（存在性/已是好友等）。请求字段（UserFriendCheckRequestVO）字段类型说明userId1ulong—userId2ulong—响应字段（UserFriendCheckResponseVO）字段类型说明returnCodeint结果码（1 = 成功）JSON 示例请求（UserFriendCheckRequestVO）：{
+  &quot;userId1&quot;: 0,
+  &quot;userId2&quot;: 0
+}响应（UserFriendCheckResponseVO）：{
+  &quot;returnCode&quot;: 1
+}服务器实现要点简单实现恒返回 1GetTransferFriendApi — 好友数据列表项目内容实际请求路径6e0a39819250294129051df516be187f（= MD5("GetTransferFriendApiMaimaiChn8bF76dE9")）Packet 类PacketGetTransferFriend请求 VOTransferFriendRequestVO响应 VOTransferFriendResponseVO触发时机未使用（死代码）调用位置（无调用点，保留接口）好友数据列表（transferFriendList：同玩玩家、友情点、收藏标记）。当前版本客户端没有任何调用点（0 处），属于保留接口。请求字段（TransferFriendRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）响应字段（TransferFriendResponseVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）transferFriendListTransferFriend[]TransferFriend对象数组JSON 示例请求（TransferFriendRequestVO）：{
+  &quot;userId&quot;: 100000000000000001
+}响应（TransferFriendResponseVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;transferFriendList&quot;: [
+    {
+      &quot;playUserId&quot;: 0,
+      &quot;playUserName&quot;: &quot;&quot;,
+      &quot;playDate&quot;: &quot;&quot;,
+      &quot;friendPoint&quot;: 0,
+      &quot;isFavorite&quot;: false
+    }
+  ]
+}服务器实现要点返回空列表即可玩家数据上传UploadUserPlaylogApi — 上传游玩记录项目内容实际请求路径524535c1f32eb47b2a818ffa5087c625（= MD5("UploadUserPlaylogApiMaimaiChn8bF76dE9")）Packet 类PacketUploadUserPlaylog请求 VOUserPlaylogRequestVO响应 VOUpsertResponseVO触发时机每曲结算后（PlaylogULProcess/StateUpload 逐曲上传）调用位置PlaylogULState/StateUpload.cs、UserDataULState/StateULUserAime.cs（旧路径）单曲游玩记录上传。每首曲目结算后立即调用（PlaylogULProcess/StateUpload），请求体 UserPlaylog 为 110 字段的全量记录：判定明细（TAP/HOLD/SLIDE/TOUCH/BREAK × 五档）、FAST/LATE、达成率、DXScore、前后 Rating、同行角色、对战信息等。旧版本该数据并入 UpsertUserAll，现已拆分独立逐曲上传。请求字段（UserPlaylogRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userPlaylogUserPlaylog嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（UserPlaylogRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userPlaylog&quot;: {
+    &quot;userId&quot;: 100000000000000001,
+    &quot;orderId&quot;: 0,
+    &quot;playlogId&quot;: 1,
+    &quot;version&quot;: 0,
+    &quot;placeId&quot;: 0,
+    &quot;placeName&quot;: &quot;&quot;,
+    &quot;loginDate&quot;: 0,
+    &quot;playDate&quot;: &quot;&quot;,
+    &quot;userPlayDate&quot;: &quot;&quot;,
+    &quot;type&quot;: 0,
+    &quot;musicId&quot;: 11820,
+    &quot;level&quot;: 3,
+    &quot;trackNo&quot;: 0,
+    &quot;vsMode&quot;: 0,
+    &quot;vsUserName&quot;: &quot;&quot;,
+    &quot;vsStatus&quot;: 0,
+    &quot;vsUserRating&quot;: 0,
+    &quot;vsUserAchievement&quot;: 0,
+    &quot;vsUserGradeRank&quot;: 0,
+    &quot;vsRank&quot;: 0,
+    &quot;playerNum&quot;: 0,
+    &quot;playedUserId1&quot;: 0,
+    &quot;playedUserName1&quot;: &quot;&quot;,
+    &quot;playedMusicLevel1&quot;: 0,
+    &quot;playedUserId2&quot;: 0,
+    &quot;playedUserName2&quot;: &quot;&quot;,
+    &quot;playedMusicLevel2&quot;: 0,
+    &quot;playedUserId3&quot;: 0,
+    &quot;playedUserName3&quot;: &quot;&quot;,
+    &quot;playedMusicLevel3&quot;: 0,
+    &quot;characterId1&quot;: 0,
+    &quot;characterLevel1&quot;: 0,
+    &quot;characterAwakening1&quot;: 0,
+    &quot;characterId2&quot;: 0,
+    &quot;characterLevel2&quot;: 0,
+    &quot;characterAwakening2&quot;: 0,
+    &quot;characterId3&quot;: 0,
+    &quot;characterLevel3&quot;: 0,
+    &quot;characterAwakening3&quot;: 0,
+    &quot;characterId4&quot;: 0,
+    &quot;characterLevel4&quot;: 0,
+    &quot;characterAwakening4&quot;: 0,
+    &quot;characterId5&quot;: 0,
+    &quot;characterLevel5&quot;: 0,
+    &quot;characterAwakening5&quot;: 0,
+    &quot;achievement&quot;: 0,
+    &quot;deluxscore&quot;: 0,
+    &quot;scoreRank&quot;: 0,
+    &quot;maxCombo&quot;: 0,
+    &quot;totalCombo&quot;: 0,
+    &quot;maxSync&quot;: 0,
+    &quot;totalSync&quot;: 0,
+    &quot;tapCriticalPerfect&quot;: 0,
+    &quot;tapPerfect&quot;: 0,
+    &quot;tapGreat&quot;: 0,
+    &quot;tapGood&quot;: 0,
+    &quot;tapMiss&quot;: 0,
+    &quot;holdCriticalPerfect&quot;: 0,
+    &quot;holdPerfect&quot;: 0,
+    &quot;holdGreat&quot;: 0,
+    &quot;holdGood&quot;: 0,
+    &quot;holdMiss&quot;: 0,
+    &quot;slideCriticalPerfect&quot;: 0,
+    &quot;slidePerfect&quot;: 0,
+    &quot;slideGreat&quot;: 0,
+    &quot;slideGood&quot;: 0,
+    &quot;slideMiss&quot;: 0,
+    &quot;touchCriticalPerfect&quot;: 0,
+    &quot;touchPerfect&quot;: 0,
+    &quot;touchGreat&quot;: 0,
+    &quot;touchGood&quot;: 0,
+    &quot;touchMiss&quot;: 0,
+    &quot;breakCriticalPerfect&quot;: 0,
+    &quot;breakPerfect&quot;: 0,
+    &quot;breakGreat&quot;: 0,
+    &quot;breakGood&quot;: 0,
+    &quot;breakMiss&quot;: 0,
+    &quot;isTap&quot;: false,
+    &quot;isHold&quot;: false,
+    &quot;isSlide&quot;: false,
+    &quot;isTouch&quot;: false,
+    &quot;isBreak&quot;: false,
+    &quot;isCriticalDisp&quot;: false,
+    &quot;isFastLateDisp&quot;: false,
+    &quot;fastCount&quot;: 0,
+    &quot;lateCount&quot;: 0,
+    &quot;isAchieveNewRecord&quot;: false,
+    &quot;isDeluxscoreNewRecord&quot;: false,
+    &quot;comboStatus&quot;: 0,
+    &quot;syncStatus&quot;: 0,
+    &quot;isClear&quot;: false,
+    &quot;beforeRating&quot;: 0,
+    &quot;afterRating&quot;: 0,
+    &quot;beforeGrade&quot;: 0,
+    &quot;afterGrade&quot;: 0,
+    &quot;afterGradeRank&quot;: 0,
+    &quot;beforeDeluxRating&quot;: 0,
+    &quot;afterDeluxRating&quot;: 0,
+    &quot;isPlayTutorial&quot;: false,
+    &quot;isEventMode&quot;: false,
+    &quot;isFreedomMode&quot;: false,
+    &quot;playMode&quot;: 0,
+    &quot;isNewFree&quot;: false,
+    &quot;trialPlayAchievement&quot;: 0,
+    &quot;extNum1&quot;: 0,
+    &quot;extNum2&quot;: 0,
+    &quot;extNum4&quot;: 0,
+    &quot;extBool1&quot;: false,
+    &quot;extBool2&quot;: false,
+    &quot;extBool3&quot;: false
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点每首曲子一条，按 playlogId+orderId 排序入库是排行榜、统计、"游玩条件解锁"类规则的数据源注意与 UpsertUserAll.userPlaylogList 内容一致（一次保存会重复携带）UpsertUserAllApi — 全量差量上传（核心）项目内容实际请求路径af903596d1ee84933292e7b6d0488c54（= MD5("UpsertUserAllApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertUserAll请求 VOUserAllRequestVO响应 VOUpsertResponseVO触发时机数据保存画面（StateULUserAime/StateULUserGuest）调用位置UserDataULState/StateULUserAime.cs、StateULUserGuest.cs整个协议的核心落库接口。数据保存画面调用一次，把本局产生的全部状态变化以差量方式提交：约 20 个列表（解锁 userItemList、舞里程 userMapList、角色、成绩、活动、万花筒……）+ 各自的 isNew 位图（"1"=新增，"0"=更新）。服务器按 1.7 节的对照表合并即可完整复刻官方存档语义。解锁体系（乐曲/紫白谱/钥匙）的最终持久化都发生在这里。请求字段（UserAllRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）playlogIdulong本局会话 ID（UserLoginApi 返回的 loginId）isEventModebool是否活动模式isFreePlaybool是否免费玩loginDateTimelong登录时间（Unix 秒）userPlaylogListUserPlaylog[]本局全部单曲游玩记录（与逐曲上传内容一致）upsertUserAllUserAllUserAll 聚合数据（差量列表 + isNew 位图，见 1.7）响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（UserAllRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;playlogId&quot;: 1,
+  &quot;isEventMode&quot;: false,
+  &quot;isFreePlay&quot;: false,
+  &quot;loginDateTime&quot;: 0,
+  &quot;userPlaylogList&quot;: [
+    {
+      &quot;userId&quot;: 100000000000000001,
+      &quot;orderId&quot;: 0,
+      &quot;playlogId&quot;: 1,
+      &quot;version&quot;: 0,
+      &quot;placeId&quot;: 0,
+      &quot;placeName&quot;: &quot;&quot;,
+      &quot;loginDate&quot;: 0,
+      &quot;playDate&quot;: &quot;&quot;,
+      &quot;userPlayDate&quot;: &quot;&quot;,
+      &quot;type&quot;: 0,
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;trackNo&quot;: 0,
+      &quot;vsMode&quot;: 0,
+      &quot;vsUserName&quot;: &quot;&quot;,
+      &quot;vsStatus&quot;: 0,
+      &quot;vsUserRating&quot;: 0,
+      &quot;vsUserAchievement&quot;: 0,
+      &quot;vsUserGradeRank&quot;: 0,
+      &quot;vsRank&quot;: 0,
+      &quot;playerNum&quot;: 0,
+      &quot;playedUserId1&quot;: 0,
+      &quot;playedUserName1&quot;: &quot;&quot;,
+      &quot;playedMusicLevel1&quot;: 0,
+      &quot;playedUserId2&quot;: 0,
+      &quot;playedUserName2&quot;: &quot;&quot;,
+      &quot;playedMusicLevel2&quot;: 0,
+      &quot;playedUserId3&quot;: 0,
+      &quot;playedUserName3&quot;: &quot;&quot;,
+      &quot;playedMusicLevel3&quot;: 0,
+      &quot;characterId1&quot;: 0,
+      &quot;characterLevel1&quot;: 0,
+      &quot;characterAwakening1&quot;: 0,
+      &quot;characterId2&quot;: 0,
+      &quot;characterLevel2&quot;: 0,
+      &quot;characterAwakening2&quot;: 0,
+      &quot;characterId3&quot;: 0,
+      &quot;characterLevel3&quot;: 0,
+      &quot;characterAwakening3&quot;: 0,
+      &quot;characterId4&quot;: 0,
+      &quot;characterLevel4&quot;: 0,
+      &quot;characterAwakening4&quot;: 0,
+      &quot;characterId5&quot;: 0,
+      &quot;characterLevel5&quot;: 0,
+      &quot;characterAwakening5&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;deluxscore&quot;: 0,
+      &quot;scoreRank&quot;: 0,
+      &quot;maxCombo&quot;: 0,
+      &quot;totalCombo&quot;: 0,
+      &quot;maxSync&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;tapCriticalPerfect&quot;: 0,
+      &quot;tapPerfect&quot;: 0,
+      &quot;tapGreat&quot;: 0,
+      &quot;tapGood&quot;: 0,
+      &quot;tapMiss&quot;: 0,
+      &quot;holdCriticalPerfect&quot;: 0,
+      &quot;holdPerfect&quot;: 0,
+      &quot;holdGreat&quot;: 0,
+      &quot;holdGood&quot;: 0,
+      &quot;holdMiss&quot;: 0,
+      &quot;slideCriticalPerfect&quot;: 0,
+      &quot;slidePerfect&quot;: 0,
+      &quot;slideGreat&quot;: 0,
+      &quot;slideGood&quot;: 0,
+      &quot;slideMiss&quot;: 0,
+      &quot;touchCriticalPerfect&quot;: 0,
+      &quot;touchPerfect&quot;: 0,
+      &quot;touchGreat&quot;: 0,
+      &quot;touchGood&quot;: 0,
+      &quot;touchMiss&quot;: 0,
+      &quot;breakCriticalPerfect&quot;: 0,
+      &quot;breakPerfect&quot;: 0,
+      &quot;breakGreat&quot;: 0,
+      &quot;breakGood&quot;: 0,
+      &quot;breakMiss&quot;: 0,
+      &quot;isTap&quot;: false,
+      &quot;isHold&quot;: false,
+      &quot;isSlide&quot;: false,
+      &quot;isTouch&quot;: false,
+      &quot;isBreak&quot;: false,
+      &quot;isCriticalDisp&quot;: false,
+      &quot;isFastLateDisp&quot;: false,
+      &quot;fastCount&quot;: 0,
+      &quot;lateCount&quot;: 0,
+      &quot;isAchieveNewRecord&quot;: false,
+      &quot;isDeluxscoreNewRecord&quot;: false,
+      &quot;comboStatus&quot;: 0,
+      &quot;syncStatus&quot;: 0,
+      &quot;isClear&quot;: false,
+      &quot;beforeRating&quot;: 0,
+      &quot;afterRating&quot;: 0,
+      &quot;beforeGrade&quot;: 0,
+      &quot;afterGrade&quot;: 0,
+      &quot;afterGradeRank&quot;: 0,
+      &quot;beforeDeluxRating&quot;: 0,
+      &quot;afterDeluxRating&quot;: 0,
+      &quot;isPlayTutorial&quot;: false,
+      &quot;isEventMode&quot;: false,
+      &quot;isFreedomMode&quot;: false,
+      &quot;playMode&quot;: 0,
+      &quot;isNewFree&quot;: false,
+      &quot;trialPlayAchievement&quot;: 0,
+      &quot;extNum1&quot;: 0,
+      &quot;extNum2&quot;: 0,
+      &quot;extNum4&quot;: 0,
+      &quot;extBool1&quot;: false,
+      &quot;extBool2&quot;: false,
+      &quot;extBool3&quot;: false
+    }
+  ],
+  &quot;upsertUserAll&quot;: {
+    &quot;userData&quot;: [
+      {
+        &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+        &quot;userName&quot;: &quot;玩家昵称&quot;,
+        &quot;isNetMember&quot;: 0,
+        &quot;point&quot;: 0,
+        &quot;totalPoint&quot;: 0,
+        &quot;iconId&quot;: 0,
+        &quot;plateId&quot;: 0,
+        &quot;titleId&quot;: 0,
+        &quot;partnerId&quot;: 0,
+        &quot;frameId&quot;: 0,
+        &quot;selectMapId&quot;: 0,
+        &quot;totalAwake&quot;: 0,
+        &quot;gradeRating&quot;: 0,
+        &quot;musicRating&quot;: 0,
+        &quot;playerRating&quot;: 0,
+        &quot;highestRating&quot;: 0,
+        &quot;gradeRank&quot;: 0,
+        &quot;classRank&quot;: 0,
+        &quot;courseRank&quot;: 0,
+        &quot;charaSlot&quot;: [],
+        &quot;charaLockSlot&quot;: [],
+        &quot;contentBit&quot;: 0,
+        &quot;playCount&quot;: 0,
+        &quot;currentPlayCount&quot;: 0,
+        &quot;renameCredit&quot;: 0,
+        &quot;mapStock&quot;: 0,
+        &quot;eventWatchedDate&quot;: &quot;&quot;,
+        &quot;lastGameId&quot;: &quot;&quot;,
+        &quot;lastRomVersion&quot;: &quot;&quot;,
+        &quot;lastDataVersion&quot;: &quot;&quot;,
+        &quot;lastLoginDate&quot;: &quot;&quot;,
+        &quot;lastPlayDate&quot;: &quot;&quot;,
+        &quot;lastPlayCredit&quot;: 0,
+        &quot;lastPlayMode&quot;: 0,
+        &quot;lastPlaceId&quot;: 0,
+        &quot;lastPlaceName&quot;: &quot;&quot;,
+        &quot;lastAllNetId&quot;: 0,
+        &quot;lastRegionId&quot;: 0,
+        &quot;lastRegionName&quot;: &quot;&quot;,
+        &quot;lastClientId&quot;: &quot;&quot;,
+        &quot;lastCountryCode&quot;: &quot;&quot;,
+        &quot;lastSelectEMoney&quot;: 0,
+        &quot;lastSelectTicket&quot;: 0,
+        &quot;lastSelectCourse&quot;: 0,
+        &quot;lastCountCourse&quot;: 0,
+        &quot;firstGameId&quot;: &quot;&quot;,
+        &quot;firstRomVersion&quot;: &quot;&quot;,
+        &quot;firstDataVersion&quot;: &quot;&quot;,
+        &quot;firstPlayDate&quot;: &quot;&quot;,
+        &quot;compatibleCmVersion&quot;: &quot;&quot;,
+        &quot;dailyBonusDate&quot;: &quot;&quot;,
+        &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+        &quot;lastPairLoginDate&quot;: &quot;&quot;,
+        &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+        &quot;playVsCount&quot;: 0,
+        &quot;playSyncCount&quot;: 0,
+        &quot;winCount&quot;: 0,
+        &quot;helpCount&quot;: 0,
+        &quot;comboCount&quot;: 0,
+        &quot;totalDeluxscore&quot;: 0,
+        &quot;totalBasicDeluxscore&quot;: 0,
+        &quot;totalAdvancedDeluxscore&quot;: 0,
+        &quot;totalExpertDeluxscore&quot;: 0,
+        &quot;totalMasterDeluxscore&quot;: 0,
+        &quot;totalReMasterDeluxscore&quot;: 0,
+        &quot;totalSync&quot;: 0,
+        &quot;totalBasicSync&quot;: 0,
+        &quot;totalAdvancedSync&quot;: 0,
+        &quot;totalExpertSync&quot;: 0,
+        &quot;totalMasterSync&quot;: 0,
+        &quot;totalReMasterSync&quot;: 0,
+        &quot;totalAchievement&quot;: 0,
+        &quot;totalBasicAchievement&quot;: 0,
+        &quot;totalAdvancedAchievement&quot;: 0,
+        &quot;totalExpertAchievement&quot;: 0,
+        &quot;totalMasterAchievement&quot;: 0,
+        &quot;totalReMasterAchievement&quot;: 0,
+        &quot;playerOldRating&quot;: 0,
+        &quot;playerNewRating&quot;: 0,
+        &quot;banState&quot;: 0,
+        &quot;friendRegistSkip&quot;: 0,
+        &quot;dateTime&quot;: 0
+      }
+    ],
+    &quot;userExtend&quot;: [
+      {
+        &quot;selectMusicId&quot;: 0,
+        &quot;selectDifficultyId&quot;: 0,
+        &quot;categoryIndex&quot;: 0,
+        &quot;musicIndex&quot;: 0,
+        &quot;extraFlag&quot;: 0,
+        &quot;selectScoreType&quot;: 0,
+        &quot;extendContentBit&quot;: 0,
+        &quot;isPhotoAgree&quot;: false,
+        &quot;isGotoCodeRead&quot;: false,
+        &quot;selectResultDetails&quot;: false,
+        &quot;selectResultScoreViewType&quot;: 0,
+        &quot;sortCategorySetting&quot;: &quot;/*SortTabID*/ 0&quot;,
+        &quot;sortMusicSetting&quot;: &quot;/*SortMusicID*/ 0&quot;,
+        &quot;playStatusSetting&quot;: &quot;/*PlaystatusTabID*/ 0&quot;,
+        &quot;selectedCardList&quot;: [],
+        &quot;encountMapNpcList&quot;: []
+      }
+    ],
+    &quot;userOption&quot;: [
+      {
+        &quot;optionKind&quot;: &quot;/*OptionKindID*/ 0&quot;,
+        &quot;noteSpeed&quot;: &quot;/*OptionNotespeedID*/ 0&quot;,
+        &quot;slideSpeed&quot;: &quot;/*OptionSlidespeedID*/ 0&quot;,
+        &quot;touchSpeed&quot;: &quot;/*OptionTouchspeedID*/ 0&quot;,
+        &quot;tapDesign&quot;: &quot;/*OptionGametapID*/ 0&quot;,
+        &quot;holdDesign&quot;: &quot;/*OptionGameholdID*/ 0&quot;,
+        &quot;slideDesign&quot;: &quot;/*OptionGameslideID*/ 0&quot;,
+        &quot;starType&quot;: &quot;/*OptionStartypeID*/ 0&quot;,
+        &quot;outlineDesign&quot;: &quot;/*OptionGameoutlineID*/ 0&quot;,
+        &quot;noteSize&quot;: &quot;/*OptionNotesizeID*/ 0&quot;,
+        &quot;slideSize&quot;: &quot;/*OptionSlidesizeID*/ 0&quot;,
+        &quot;touchSize&quot;: &quot;/*OptionTouchsizeID*/ 0&quot;,
+        &quot;starRotate&quot;: &quot;/*OptionStarrotateID*/ 0&quot;,
+        &quot;dispCenter&quot;: &quot;/*OptionCenterdisplayID*/ 0&quot;,
+        &quot;outFrameType&quot;: &quot;/*OptionOutframedisplayID*/ 0&quot;,
+        &quot;dispChain&quot;: &quot;/*OptionDispchainID*/ 0&quot;,
+        &quot;dispRate&quot;: &quot;/*OptionDisprateID*/ 0&quot;,
+        &quot;dispBar&quot;: &quot;/*OptionDispbarlineID*/ 0&quot;,
+        &quot;touchEffect&quot;: &quot;/*OptionToucheffectID*/ 0&quot;,
+        &quot;submonitorAnimation&quot;: &quot;/*OptionSubmonitorID*/ 0&quot;,
+        &quot;submonitorAchive&quot;: &quot;/*OptionSubmonAchiveID*/ 0&quot;,
+        &quot;submonitorAppeal&quot;: &quot;/*OptionAppealID*/ 0&quot;,
+        &quot;matching&quot;: &quot;/*OptionMatchingID*/ 0&quot;,
+        &quot;trackSkip&quot;: &quot;/*OptionTrackskipID*/ 0&quot;,
+        &quot;brightness&quot;: &quot;/*OptionMoviebrightnessID*/ 0&quot;,
+        &quot;mirrorMode&quot;: &quot;/*OptionMirrorID*/ 0&quot;,
+        &quot;dispJudge&quot;: &quot;/*OptionDispjudgeID*/ 0&quot;,
+        &quot;dispJudgePos&quot;: &quot;/*OptionDispjudgeposID*/ 0&quot;,
+        &quot;dispJudgeTouchPos&quot;: &quot;/*OptionDispjudgetouchposID*/ 0&quot;,
+        &quot;adjustTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+        &quot;judgeTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+        &quot;ansVolume&quot;: &quot;/*OptionVolumeAnswerSoundID*/ 0&quot;,
+        &quot;tapHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;criticalSe&quot;: &quot;/*OptionCriticalID*/ 0&quot;,
+        &quot;tapSe&quot;: &quot;/*OptionTapSuccessSeID*/ 0&quot;,
+        &quot;breakSe&quot;: &quot;/*OptionBreakseID*/ 0&quot;,
+        &quot;breakVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;exSe&quot;: &quot;/*OptionExseID*/ 0&quot;,
+        &quot;exVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;slideSe&quot;: &quot;/*OptionSlideseID*/ 0&quot;,
+        &quot;slideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;breakSlideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;touchVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;touchHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;damageSeVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+        &quot;headPhoneVolume&quot;: &quot;/*OptionHeadphonevolumeID*/ 0&quot;,
+        &quot;sortTab&quot;: &quot;/*SortTabID*/ 0&quot;,
+        &quot;sortMusic&quot;: &quot;/*SortMusicID*/ 0&quot;
+      }
+    ],
+    &quot;userCharacterList&quot;: [
+      {
+        &quot;characterId&quot;: 101,
+        &quot;level&quot;: 3,
+        &quot;awakening&quot;: 0,
+        &quot;useCount&quot;: 0
+      }
+    ],
+    &quot;userGhost&quot;: [
+      {
+        &quot;name&quot;: &quot;&quot;,
+        &quot;iconId&quot;: 0,
+        &quot;plateId&quot;: 0,
+        &quot;titleId&quot;: 0,
+        &quot;rate&quot;: 0,
+        &quot;udemaeRate&quot;: 0,
+        &quot;courseRank&quot;: 0,
+        &quot;classRank&quot;: 0,
+        &quot;classValue&quot;: 0,
+        &quot;playDatetime&quot;: &quot;&quot;,
+        &quot;shopId&quot;: 0,
+        &quot;regionCode&quot;: 0,
+        &quot;typeId&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+        &quot;musicId&quot;: 11820,
+        &quot;difficulty&quot;: 0,
+        &quot;version&quot;: 0,
+        &quot;resultBitList&quot;: [],
+        &quot;resultNum&quot;: 0,
+        &quot;achievement&quot;: 0
+      }
+    ],
+    &quot;userMapList&quot;: [
+      {
+        &quot;mapId&quot;: 1,
+        &quot;distance&quot;: 12345,
+        &quot;isLock&quot;: false,
+        &quot;isClear&quot;: false,
+        &quot;isComplete&quot;: false,
+        &quot;unlockFlag&quot;: 0
+      }
+    ],
+    &quot;userLoginBonusList&quot;: [
+      {
+        &quot;bonusId&quot;: 0,
+        &quot;point&quot;: 0,
+        &quot;isCurrent&quot;: false,
+        &quot;isComplete&quot;: false
+      }
+    ],
+    &quot;userRatingList&quot;: [
+      {
+        &quot;rating&quot;: 0,
+        &quot;ratingList&quot;: [],
+        &quot;newRatingList&quot;: [],
+        &quot;nextRatingList&quot;: [],
+        &quot;nextNewRatingList&quot;: [],
+        &quot;udemae&quot;: {}
+      }
+    ],
+    &quot;userItemList&quot;: [
+      {
+        &quot;itemKind&quot;: 5,
+        &quot;itemId&quot;: 5011820,
+        &quot;stock&quot;: 0,
+        &quot;isValid&quot;: false
+      }
+    ],
+    &quot;userMusicDetailList&quot;: [
+      {
+        &quot;musicId&quot;: 11820,
+        &quot;level&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+        &quot;playCount&quot;: 0,
+        &quot;achievement&quot;: 0,
+        &quot;comboStatus&quot;: &quot;/*PlayComboflagID*/ 0&quot;,
+        &quot;syncStatus&quot;: &quot;/*PlaySyncflagID*/ 0&quot;,
+        &quot;deluxscoreMax&quot;: 0,
+        &quot;scoreRank&quot;: &quot;/*MusicClearrankID*/ 0&quot;,
+        &quot;extNum1&quot;: 0
+      }
+    ],
+    &quot;userCourseList&quot;: [
+      {
+        &quot;courseId&quot;: 0,
+        &quot;isLastClear&quot;: false,
+        &quot;totalRestlife&quot;: 0,
+        &quot;totalAchievement&quot;: 0,
+        &quot;totalDeluxscore&quot;: 0,
+        &quot;playCount&quot;: 0,
+        &quot;clearDate&quot;: &quot;&quot;,
+        &quot;lastPlayDate&quot;: &quot;&quot;,
+        &quot;bestAchievement&quot;: 0,
+        &quot;bestAchievementDate&quot;: &quot;&quot;,
+        &quot;bestDeluxscore&quot;: 0,
+        &quot;bestDeluxscoreDate&quot;: &quot;&quot;
+      }
+    ],
+    &quot;userFriendSeasonRankingList&quot;: [
+      {
+        &quot;seasonId&quot;: 0,
+        &quot;point&quot;: 0,
+        &quot;rank&quot;: 0,
+        &quot;rewardGet&quot;: false,
+        &quot;userName&quot;: &quot;玩家昵称&quot;,
+        &quot;recordDate&quot;: &quot;&quot;
+      }
+    ],
+    &quot;userChargeList&quot;: [
+      {
+        &quot;chargeId&quot;: 0,
+        &quot;stock&quot;: 0,
+        &quot;purchaseDate&quot;: &quot;&quot;,
+        &quot;validDate&quot;: &quot;&quot;
+      }
+    ],
+    &quot;userFavoriteList&quot;: [
+      {
+        &quot;itemKind&quot;: 5,
+        &quot;itemIdList&quot;: []
+      }
+    ],
+    &quot;userActivityList&quot;: [
+      {
+        &quot;playList&quot;: [],
+        &quot;musicList&quot;: []
+      }
+    ],
+    &quot;userMissionDataList&quot;: [
+      {
+        &quot;type&quot;: 0,
+        &quot;difficulty&quot;: 0,
+        &quot;targetGenreId&quot;: 0,
+        &quot;targetGenreTableId&quot;: 0,
+        &quot;conditionGenreId&quot;: 0,
+        &quot;conditionGenreTableId&quot;: 0,
+        &quot;clearFlag&quot;: false
+      }
+    ],
+    &quot;userWeeklyData&quot;: {
+      &quot;lastLoginWeek&quot;: &quot;&quot;,
+      &quot;beforeLoginWeek&quot;: &quot;&quot;,
+      &quot;friendBonusFlag&quot;: false
+    },
+    &quot;userGamePlaylogList&quot;: [
+      {
+        &quot;playlogId&quot;: 1,
+        &quot;version&quot;: &quot;&quot;,
+        &quot;playDate&quot;: &quot;&quot;,
+        &quot;playMode&quot;: 0,
+        &quot;useTicketId&quot;: 0,
+        &quot;playCredit&quot;: 0,
+        &quot;playTrack&quot;: 0,
+        &quot;clientId&quot;: &quot;&quot;,
+        &quot;isPlayTutorial&quot;: false,
+        &quot;isEventMode&quot;: false,
+        &quot;isNewFree&quot;: false,
+        &quot;playCount&quot;: 0,
+        &quot;playSpecial&quot;: 0,
+        &quot;playOtherUserId&quot;: 0
+      }
+    ],
+    &quot;user2pPlaylog&quot;: {
+      &quot;userId1&quot;: 0,
+      &quot;userId2&quot;: 0,
+      &quot;userName1&quot;: &quot;&quot;,
+      &quot;userName2&quot;: &quot;&quot;,
+      &quot;regionId&quot;: 0,
+      &quot;placeId&quot;: 0
+    },
+    &quot;userIntimateList&quot;: [
+      {
+        &quot;partnerId&quot;: 0,
+        &quot;intimateLevel&quot;: 0,
+        &quot;intimateCountRewarded&quot;: 0
+      }
+    ],
+    &quot;userShopItemStockList&quot;: [
+      {
+        &quot;shopItemId&quot;: 0,
+        &quot;tradeCount&quot;: 0
+      }
+    ],
+    &quot;userGetPointList&quot;: [
+      {
+        &quot;getKind&quot;: 0,
+        &quot;point&quot;: 0
+      }
+    ],
+    &quot;userTradeItemList&quot;: [
+      {
+        &quot;shopItemId&quot;: 0,
+        &quot;point&quot;: 0,
+        &quot;tradeCount&quot;: 0
+      }
+    ],
+    &quot;userFavoritemusicList&quot;: [
+      {
+        &quot;orderId&quot;: 0,
+        &quot;id&quot;: 0
+      }
+    ],
+    &quot;userKaleidxScopeList&quot;: [
+      {
+        &quot;gateId&quot;: 0,
+        &quot;isGateFound&quot;: false,
+        &quot;isKeyFound&quot;: false,
+        &quot;isClear&quot;: false,
+        &quot;totalRestLife&quot;: 0,
+        &quot;totalAchievement&quot;: 0,
+        &quot;totalDeluxscore&quot;: 0,
+        &quot;bestAchievement&quot;: 0,
+        &quot;bestDeluxscore&quot;: 0,
+        &quot;bestAchievementDate&quot;: &quot;&quot;,
+        &quot;bestDeluxscoreDate&quot;: &quot;&quot;,
+        &quot;playCount&quot;: 0,
+        &quot;clearDate&quot;: &quot;&quot;,
+        &quot;lastPlayDate&quot;: &quot;&quot;,
+        &quot;isInfoWatched&quot;: false
+      }
+    ],
+    &quot;isNewCharacterList&quot;: &quot;10&quot;,
+    &quot;isNewMapList&quot;: &quot;10&quot;,
+    &quot;isNewLoginBonusList&quot;: &quot;10&quot;,
+    &quot;isNewItemList&quot;: &quot;10&quot;,
+    &quot;isNewMusicDetailList&quot;: &quot;10&quot;,
+    &quot;isNewCourseList&quot;: &quot;10&quot;,
+    &quot;isNewFavoriteList&quot;: &quot;10&quot;,
+    &quot;isNewFriendSeasonRankingList&quot;: &quot;10&quot;,
+    &quot;isNewUserIntimateList&quot;: &quot;10&quot;,
+    &quot;isNewFavoritemusicList&quot;: &quot;10&quot;,
+    &quot;isNewKaleidxScopeList&quot;: &quot;10&quot;
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点严格按 isNew 位图 INSERT/UPDATE，位图字符串与数组按位对齐userItemList 的 kind=5 条目落库后，下次 GetUserItemApi 要能原样返回userMapList 合并时注意 distance 取较大值（断线重传保护）返回 returnCode=1；失败会导致客户端走保存错误流程UploadUserPortraitApi — 上传面部肖像项目内容实际请求路径999544dfe5ce115b0078ba6545833222（= MD5("UploadUserPortraitApiMaimaiChn8bF76dE9")）Packet 类PacketUploadUserPortrait请求 VOUploadUserPortraitRequestVO响应 VOUpsertResponseVO触发时机数据保存画面（StateULUserAime，拍了头像才发）调用位置UserDataULState/StateULUserAime.cs面部肖像上传：拍头像功能开启时（TakeFaceIcon），把 {userId}.jpg 以 Base64 分片（divNumber/divLength）放入 UserPortrait 上传，仍走 AES 加密 JSON 通道。请求字段（UploadUserPortraitRequestVO）字段类型说明userPortraitUserPortrait嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（UploadUserPortraitRequestVO）：{
+  &quot;userPortrait&quot;: {
+    &quot;userId&quot;: 100000000000000001,
+    &quot;divNumber&quot;: 0,
+    &quot;divLength&quot;: 0,
+    &quot;divData&quot;: &quot;&quot;,
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;uploadDate&quot;: &quot;&quot;,
+    &quot;fileName&quot;: &quot;&quot;
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点按 divNumber 拼接分片后 Base64 解码存文件功能未开启时该请求不会发出UploadUserPhotoApi — 上传游玩照片项目内容实际请求路径c7f138e34c0ef206cb64f7fd0073f15a（= MD5("UploadUserPhotoApiMaimaiChn8bF76dE9")）Packet 类PacketUploadUserPhoto请求 VOUserPhotoRequestVO响应 VOUpsertResponseVO触发时机数据保存画面（StateULUserAime，拍了照片才发）调用位置UserDataULState/StateULUserAime.cs游玩照片上传：结算时拍摄的照片（JPEG Base64 分片）+ 关联的 playlogId/trackNo。请求字段（UserPhotoRequestVO）字段类型说明userPhotoUserPhoto嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（UserPhotoRequestVO）：{
+  &quot;userPhoto&quot;: {
+    &quot;orderId&quot;: 0,
+    &quot;userId&quot;: 100000000000000001,
+    &quot;divNumber&quot;: 0,
+    &quot;divLength&quot;: 0,
+    &quot;divData&quot;: &quot;&quot;,
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;uploadDate&quot;: &quot;&quot;,
+    &quot;playlogId&quot;: 1,
+    &quot;trackNo&quot;: 0
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点与 Portrait 同样的分片拼接方式GameSetting.uploadPhotoDisable=true 时不会发出UpsertUserChargelogApi — 上传扣费记录项目内容实际请求路径4411a4c8f7f5c0e95a3ac17f1746aad3（= MD5("UpsertUserChargelogApiMaimaiChn8bF76dE9")）Packet 类PacketUploadUserChargelog请求 VOUserChargelogRequestVO响应 VOUpsertResponseVO触发时机扣票/扣费时（Manager/TicketManager）调用位置Manager/TicketManager.cs扣费记录上传：玩家使用收费项（门票/通行证）时由 TicketManager 调用，请求携带 UserChargelog（扣费流水：chargeId/price/时间/机器）与扣费后的 UserCharge 余量。请求字段（UserChargelogRequestVO）字段类型说明userIdulong玩家 ID（64 位，由 Aime 卡号派生）userChargelogUserChargelog嵌套数据对象userChargeUserCharge嵌套数据对象loginDateTimelong登录时间（Unix 秒）响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（UserChargelogRequestVO）：{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userChargelog&quot;: {
+    &quot;chargeId&quot;: 0,
+    &quot;price&quot;: 0,
+    &quot;purchaseDate&quot;: &quot;&quot;,
+    &quot;playCount&quot;: 0,
+    &quot;playerRating&quot;: 0,
+    &quot;placeId&quot;: 0,
+    &quot;regionId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;
+  },
+  &quot;userCharge&quot;: {
+    &quot;chargeId&quot;: 0,
+    &quot;stock&quot;: 0,
+    &quot;purchaseDate&quot;: &quot;&quot;,
+    &quot;validDate&quot;: &quot;&quot;
+  },
+  &quot;loginDateTime&quot;: 0
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点同时更新 UserCharge.stock 与插入流水记录UserFriendRegistApi — 注册好友项目内容实际请求路径03c57f0a9ab0a73525acbeae5d1c6475（= MD5("UserFriendRegistApiMaimaiChn8bF76dE9")）Packet 类PacketGetUserFriendRegist请求 VOUserFriendRegistRequestVO响应 VOUserFriendRegistResponseVO触发时机加好友画面（AddFriendProcess）调用位置Process/AddFriendProcess.cs好友注册：请求带双方 userId（userId1=发起者，userId2=目标），返回两个 returnCode（各自侧的结果）。请求字段（UserFriendRegistRequestVO）字段类型说明userId1ulong—userId2ulong—响应字段（UserFriendRegistResponseVO）字段类型说明returnCode1int—returnCode2int—JSON 示例请求（UserFriendRegistRequestVO）：{
+  &quot;userId1&quot;: 0,
+  &quot;userId2&quot;: 0
+}响应（UserFriendRegistResponseVO）：{
+  &quot;returnCode1&quot;: 0,
+  &quot;returnCode2&quot;: 0
+}服务器实现要点校验目标存在性后写好友关系表机器遥测上传（与玩家数据无关）UpsertClientPlayTimeApi — 运行时长上报项目内容实际请求路径4108f72e2e705d95ca13b110da00a192（= MD5("UpsertClientPlayTimeApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertClientPlayTime请求 VOClientPlayTimeRequestVO响应 VOUpsertResponseVO触发时机开机/登出（Manager.Operation/DataUploader 统一上报）调用位置Manager.Operation/DataUploader.cs机器运行时长上报（ClientPlayTime 对象），用于运营统计，与玩家数据完全无关。请求字段（ClientPlayTimeRequestVO）字段类型说明clientPlayTimeClientPlayTime嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（ClientPlayTimeRequestVO）：{
+  &quot;clientPlayTime&quot;: {
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;updateDate&quot;: &quot;&quot;,
+    &quot;playTimeTrack3&quot;: 0,
+    &quot;playTimeTrack4&quot;: 0,
+    &quot;playTime2P&quot;: 0,
+    &quot;playTrack3Num&quot;: 0,
+    &quot;playTrack4Num&quot;: 0,
+    &quot;play2PNum&quot;: 0,
+    &quot;regionId&quot;: 0
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点收到即返回 returnCode=1，可忽略内容UpsertClientBookkeepingApi — 记账上报项目内容实际请求路径4eb04fbfca108080912b7fe9b5b7d81b（= MD5("UpsertClientBookkeepingApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertClientBookkeeping请求 VOClientBookkeepingRequestVO响应 VOUpsertResponseVO触发时机开机/登出（DataUploader）调用位置Manager.Operation/DataUploader.cs记账上报（ClientBookkeeping：投入金额/计数等经营统计）。请求字段（ClientBookkeepingRequestVO）字段类型说明clientBookkeepingClientBookkeeping嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（ClientBookkeepingRequestVO）：{
+  &quot;clientBookkeeping&quot;: {
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;updateDate&quot;: &quot;&quot;,
+    &quot;creditSetting0&quot;: 0,
+    &quot;creditSetting1&quot;: 0,
+    &quot;creditSetting2&quot;: 0,
+    &quot;credits1P&quot;: 0,
+    &quot;credits2P&quot;: 0,
+    &quot;creditsFreedom&quot;: 0,
+    &quot;creditsTicket&quot;: 0,
+    &quot;creditCoin&quot;: 0,
+    &quot;creditService&quot;: 0,
+    &quot;creditEmoney&quot;: 0,
+    &quot;timeTotal&quot;: 0,
+    &quot;timeTotalPlay&quot;: 0,
+    &quot;timeLongest1P&quot;: 0,
+    &quot;timeShortest1P&quot;: 0,
+    &quot;timeLongest2P&quot;: 0,
+    &quot;timeShortest2P&quot;: 0,
+    &quot;timeLongestFreedom&quot;: 0,
+    &quot;timeShortestFreedom&quot;: 0,
+    &quot;newFreeUserNum&quot;: 0,
+    &quot;tutorialPlay&quot;: 0,
+    &quot;play1PNum&quot;: 0,
+    &quot;play2PNum&quot;: 0,
+    &quot;playFreedomNum&quot;: 0,
+    &quot;aimeLoginNum&quot;: 0,
+    &quot;guestLoginNum&quot;: 0,
+    &quot;regionId&quot;: 0,
+    &quot;playCount&quot;: 0,
+    &quot;coinToCredit&quot;: 0,
+    &quot;errorNum&quot;: [
+      0
+    ],
+    &quot;error2Num&quot;: [
+      0
+    ],
+    &quot;pingResult&quot;: [
+      &quot;/*BackupNetworkInformationRecord.PingResult*/ 0&quot;
+    ]
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点同上，空落库UpsertClientSettingApi — 客户端设置上报项目内容实际请求路径d8993e38905c2f70055526e9374525ab（= MD5("UpsertClientSettingApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertClientSetting请求 VOClientSettingRequestVO响应 VOUpsertResponseVO触发时机开机（DataUploader）调用位置Manager.Operation/DataUploader.cs客户端设置快照上报（ClientSetting）。请求字段（ClientSettingRequestVO）字段类型说明clientSettingClientSetting嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（ClientSettingRequestVO）：{
+  &quot;clientSetting&quot;: {
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;placeName&quot;: &quot;&quot;,
+    &quot;regionId&quot;: 0,
+    &quot;regionName&quot;: &quot;&quot;,
+    &quot;bordId&quot;: &quot;&quot;,
+    &quot;romVersion&quot;: 0,
+    &quot;isDevelop&quot;: false,
+    &quot;isAou&quot;: false
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点同上UpsertClientTestmodeApi — TestMode 上报项目内容实际请求路径06077887693dbf9409a313f85ac79e31（= MD5("UpsertClientTestmodeApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertClientTestmode请求 VOClientTestmodeRequestVO响应 VOUpsertResponseVO触发时机开机（DataUploader）调用位置Manager.Operation/DataUploader.cs测试菜单（TestMode）配置快照上报。请求字段（ClientTestmodeRequestVO）字段类型说明clientTestmodeClientTestmode嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（ClientTestmodeRequestVO）：{
+  &quot;clientTestmode&quot;: {
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;trackSingle&quot;: 0,
+    &quot;trackMulti&quot;: 0,
+    &quot;trackEvent&quot;: 0,
+    &quot;totalMachine&quot;: 0,
+    &quot;satelliteId&quot;: 0,
+    &quot;cameraPosition&quot;: 0
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点同上UpsertClientUploadApi — 错误/日志上报项目内容实际请求路径52bd19660530dc4f9efc31617edf3517（= MD5("UpsertClientUploadApiMaimaiChn8bF76dE9")）Packet 类PacketUpsertClientUpload请求 VOClientUploadRequestVO响应 VOUpsertResponseVO触发时机异常时（DataUploader）调用位置Manager.Operation/DataUploader.cs客户端错误/诊断信息上报（ClientUpload），对应机器本地 UploadData 目录的收集内容。请求字段（ClientUploadRequestVO）字段类型说明clientUploadClientUpload嵌套数据对象响应字段（UpsertResponseVO）字段类型说明returnCodeint结果码（1 = 成功）apiNamestring回显的 API 名JSON 示例请求（ClientUploadRequestVO）：{
+  &quot;clientUpload&quot;: {
+    &quot;orderId&quot;: 0,
+    &quot;divNumber&quot;: 0,
+    &quot;divLength&quot;: 0,
+    &quot;divData&quot;: &quot;&quot;,
+    &quot;placeId&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;uploadDate&quot;: &quot;&quot;,
+    &quot;fileName&quot;: &quot;&quot;
+  }
+}响应（UpsertResponseVO）：{
+  &quot;returnCode&quot;: 1,
+  &quot;apiName&quot;: &quot;&quot;
+}服务器实现要点同上附录 A：数据类（VO）参考以下为全部非请求/响应包装的数据类（包装类已在各 API 小节给出示例）。ClientBookkeeping字段C# 类型placeIdintclientIdstringupdateDatestringcreditSetting0intcreditSetting1intcreditSetting2intcredits1Pintcredits2PintcreditsFreedomintcreditsTicketintcreditCoinintcreditServiceintcreditEmoneyinttimeTotalinttimeTotalPlayinttimeLongest1PinttimeShortest1PinttimeLongest2PinttimeShortest2PinttimeLongestFreedominttimeShortestFreedomintnewFreeUserNuminttutorialPlayintplay1PNumintplay2PNumintplayFreedomNumintaimeLoginNumintguestLoginNumintregionIdintplayCountintcoinToCreditinterrorNumint[]error2Numint[]pingResultBackupNetworkInformationRecord.PingResult[]{
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;updateDate&quot;: &quot;&quot;,
+  &quot;creditSetting0&quot;: 0,
+  &quot;creditSetting1&quot;: 0,
+  &quot;creditSetting2&quot;: 0,
+  &quot;credits1P&quot;: 0,
+  &quot;credits2P&quot;: 0,
+  &quot;creditsFreedom&quot;: 0,
+  &quot;creditsTicket&quot;: 0,
+  &quot;creditCoin&quot;: 0,
+  &quot;creditService&quot;: 0,
+  &quot;creditEmoney&quot;: 0,
+  &quot;timeTotal&quot;: 0,
+  &quot;timeTotalPlay&quot;: 0,
+  &quot;timeLongest1P&quot;: 0,
+  &quot;timeShortest1P&quot;: 0,
+  &quot;timeLongest2P&quot;: 0,
+  &quot;timeShortest2P&quot;: 0,
+  &quot;timeLongestFreedom&quot;: 0,
+  &quot;timeShortestFreedom&quot;: 0,
+  &quot;newFreeUserNum&quot;: 0,
+  &quot;tutorialPlay&quot;: 0,
+  &quot;play1PNum&quot;: 0,
+  &quot;play2PNum&quot;: 0,
+  &quot;playFreedomNum&quot;: 0,
+  &quot;aimeLoginNum&quot;: 0,
+  &quot;guestLoginNum&quot;: 0,
+  &quot;regionId&quot;: 0,
+  &quot;playCount&quot;: 0,
+  &quot;coinToCredit&quot;: 0,
+  &quot;errorNum&quot;: [
+    0
+  ],
+  &quot;error2Num&quot;: [
+    0
+  ],
+  &quot;pingResult&quot;: [
+    &quot;/*BackupNetworkInformationRecord.PingResult*/ 0&quot;
+  ]
+}ClientPlayTime字段C# 类型placeIdintclientIdstringupdateDatestringplayTimeTrack3intplayTimeTrack4intplayTime2PintplayTrack3NumintplayTrack4Numintplay2PNumintregionIdint{
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;updateDate&quot;: &quot;&quot;,
+  &quot;playTimeTrack3&quot;: 0,
+  &quot;playTimeTrack4&quot;: 0,
+  &quot;playTime2P&quot;: 0,
+  &quot;playTrack3Num&quot;: 0,
+  &quot;playTrack4Num&quot;: 0,
+  &quot;play2PNum&quot;: 0,
+  &quot;regionId&quot;: 0
+}ClientSetting字段C# 类型placeIdintclientIdstringplaceNamestringregionIdintregionNamestringbordIdstringromVersionintisDevelopboolisAoubool{
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;placeName&quot;: &quot;&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;regionName&quot;: &quot;&quot;,
+  &quot;bordId&quot;: &quot;&quot;,
+  &quot;romVersion&quot;: 0,
+  &quot;isDevelop&quot;: false,
+  &quot;isAou&quot;: false
+}ClientTestmode字段C# 类型placeIdintclientIdstringtrackSingleinttrackMultiinttrackEventinttotalMachineintsatelliteIdintcameraPositionint{
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;trackSingle&quot;: 0,
+  &quot;trackMulti&quot;: 0,
+  &quot;trackEvent&quot;: 0,
+  &quot;totalMachine&quot;: 0,
+  &quot;satelliteId&quot;: 0,
+  &quot;cameraPosition&quot;: 0
+}ClientUpload字段C# 类型orderIdintdivNumberintdivLengthintdivDatastringplaceIdintclientIdstringuploadDatestringfileNamestring{
+  &quot;orderId&quot;: 0,
+  &quot;divNumber&quot;: 0,
+  &quot;divLength&quot;: 0,
+  &quot;divData&quot;: &quot;&quot;,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;uploadDate&quot;: &quot;&quot;,
+  &quot;fileName&quot;: &quot;&quot;
+}DelayLog字段C# 类型dlRequestsintdlSizeintdlRetryintloginMsecintsaveMsecintreductionMusicintreductionItemint{
+  &quot;dlRequests&quot;: 0,
+  &quot;dlSize&quot;: 0,
+  &quot;dlRetry&quot;: 0,
+  &quot;loginMsec&quot;: 0,
+  &quot;saveMsec&quot;: 0,
+  &quot;reductionMusic&quot;: 0,
+  &quot;reductionItem&quot;: 0
+}GameCharge字段C# 类型orderIdintchargeIdintpriceintstartDatestringendDatestring{
+  &quot;orderId&quot;: 0,
+  &quot;chargeId&quot;: 0,
+  &quot;price&quot;: 0,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;
+}GameEvent字段C# 类型typeintidintstartDatestringendDatestring{
+  &quot;type&quot;: 0,
+  &quot;id&quot;: 0,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;
+}GameKaleidxScope字段C# 类型gateIdintphaseIdint{
+  &quot;gateId&quot;: 0,
+  &quot;phaseId&quot;: 0
+}GameRanking字段C# 类型idlongpointlonguserNamestring{
+  &quot;id&quot;: 0,
+  &quot;point&quot;: 0,
+  &quot;userName&quot;: &quot;玩家昵称&quot;
+}GameSetting字段C# 类型isMaintenanceboolrequestIntervalintrebootStartTimestringrebootEndTimestringmovieUploadLimitintmovieStatusintmovieServerUristringdeliverServerUristringoldServerUristringusbDlServerUristringrebootIntervalintpingDisableboolpacketTimeoutintpacketTimeoutLongintpacketRetryCountintuserDataDlErrTimeoutintuserDataDlErrRetryCountintuserDataDlErrSamePacketRetryCountintuserDataUpSkipTimeoutintuserDataUpSkipRetryCountinticonPhotoDisablebooluploadPhotoDisableboolnameEntryDisableboolpacketRecreateCountintcollectDelayInfoDisablebool{
+  &quot;isMaintenance&quot;: false,
+  &quot;requestInterval&quot;: 0,
+  &quot;rebootStartTime&quot;: &quot;&quot;,
+  &quot;rebootEndTime&quot;: &quot;&quot;,
+  &quot;movieUploadLimit&quot;: 0,
+  &quot;movieStatus&quot;: 0,
+  &quot;movieServerUri&quot;: &quot;&quot;,
+  &quot;deliverServerUri&quot;: &quot;&quot;,
+  &quot;oldServerUri&quot;: &quot;&quot;,
+  &quot;usbDlServerUri&quot;: &quot;&quot;,
+  &quot;rebootInterval&quot;: 0,
+  &quot;pingDisable&quot;: false,
+  &quot;packetTimeout&quot;: 0,
+  &quot;packetTimeoutLong&quot;: 0,
+  &quot;packetRetryCount&quot;: 0,
+  &quot;userDataDlErrTimeout&quot;: 0,
+  &quot;userDataDlErrRetryCount&quot;: 0,
+  &quot;userDataDlErrSamePacketRetryCount&quot;: 0,
+  &quot;userDataUpSkipTimeout&quot;: 0,
+  &quot;userDataUpSkipRetryCount&quot;: 0,
+  &quot;iconPhotoDisable&quot;: false,
+  &quot;uploadPhotoDisable&quot;: false,
+  &quot;nameEntryDisable&quot;: false,
+  &quot;packetRecreateCount&quot;: 0,
+  &quot;collectDelayInfoDisable&quot;: false
+}GameTournamentInfo字段C# 类型tournamentIdinttournamentNamestringrankingKindintscoreTypeintnoticeStartDatestringnoticeEndDatestringstartDatestringendDatestringentryStartDatestringentryEndDatestringgameTournamentMusicListGameTournamentMusic[]{
+  &quot;tournamentId&quot;: 0,
+  &quot;tournamentName&quot;: &quot;&quot;,
+  &quot;rankingKind&quot;: 0,
+  &quot;scoreType&quot;: 0,
+  &quot;noticeStartDate&quot;: &quot;&quot;,
+  &quot;noticeEndDate&quot;: &quot;&quot;,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;,
+  &quot;entryStartDate&quot;: &quot;&quot;,
+  &quot;entryEndDate&quot;: &quot;&quot;,
+  &quot;gameTournamentMusicList&quot;: [
+    {
+      &quot;tournamentId&quot;: 0,
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;isFirstLock&quot;: false
+    }
+  ]
+}GameTournamentMusic字段C# 类型tournamentIdintmusicIdintlevelintisFirstLockbool{
+  &quot;tournamentId&quot;: 0,
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;isFirstLock&quot;: false
+}GameWeeklyData字段C# 类型missionCategoryintupdateDatestringbeforeDatestring{
+  &quot;missionCategory&quot;: 0,
+  &quot;updateDate&quot;: &quot;&quot;,
+  &quot;beforeDate&quot;: &quot;&quot;
+}MapEncountNpc字段C# 类型npcIdintmusicIdint{
+  &quot;npcId&quot;: 0,
+  &quot;musicId&quot;: 11820
+}MusicScore字段C# 类型musicIdintlevelinttypeintscoreDatastring{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;type&quot;: 0,
+  &quot;scoreData&quot;: &quot;&quot;
+}RequestAPI字段C# 类型countintsizeintmsecintretryint{
+  &quot;count&quot;: 0,
+  &quot;size&quot;: 0,
+  &quot;msec&quot;: 0,
+  &quot;retry&quot;: 0
+}TransferFriend字段C# 类型playUserIdulongplayUserNamestringplayDatestringfriendPointintisFavoritebool{
+  &quot;playUserId&quot;: 0,
+  &quot;playUserName&quot;: &quot;&quot;,
+  &quot;playDate&quot;: &quot;&quot;,
+  &quot;friendPoint&quot;: 0,
+  &quot;isFavorite&quot;: false
+}TransferRequestVO字段C# 类型userIdulonguserDataUserDetail[]userMusicDetailListUserMusicDetail[]isNewMusicDetailListstring{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userData&quot;: [
+    {
+      &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+      &quot;userName&quot;: &quot;玩家昵称&quot;,
+      &quot;isNetMember&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;totalPoint&quot;: 0,
+      &quot;iconId&quot;: 0,
+      &quot;plateId&quot;: 0,
+      &quot;titleId&quot;: 0,
+      &quot;partnerId&quot;: 0,
+      &quot;frameId&quot;: 0,
+      &quot;selectMapId&quot;: 0,
+      &quot;totalAwake&quot;: 0,
+      &quot;gradeRating&quot;: 0,
+      &quot;musicRating&quot;: 0,
+      &quot;playerRating&quot;: 0,
+      &quot;highestRating&quot;: 0,
+      &quot;gradeRank&quot;: 0,
+      &quot;classRank&quot;: 0,
+      &quot;courseRank&quot;: 0,
+      &quot;charaSlot&quot;: [],
+      &quot;charaLockSlot&quot;: [],
+      &quot;contentBit&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;currentPlayCount&quot;: 0,
+      &quot;renameCredit&quot;: 0,
+      &quot;mapStock&quot;: 0,
+      &quot;eventWatchedDate&quot;: &quot;&quot;,
+      &quot;lastGameId&quot;: &quot;&quot;,
+      &quot;lastRomVersion&quot;: &quot;&quot;,
+      &quot;lastDataVersion&quot;: &quot;&quot;,
+      &quot;lastLoginDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;lastPlayCredit&quot;: 0,
+      &quot;lastPlayMode&quot;: 0,
+      &quot;lastPlaceId&quot;: 0,
+      &quot;lastPlaceName&quot;: &quot;&quot;,
+      &quot;lastAllNetId&quot;: 0,
+      &quot;lastRegionId&quot;: 0,
+      &quot;lastRegionName&quot;: &quot;&quot;,
+      &quot;lastClientId&quot;: &quot;&quot;,
+      &quot;lastCountryCode&quot;: &quot;&quot;,
+      &quot;lastSelectEMoney&quot;: 0,
+      &quot;lastSelectTicket&quot;: 0,
+      &quot;lastSelectCourse&quot;: 0,
+      &quot;lastCountCourse&quot;: 0,
+      &quot;firstGameId&quot;: &quot;&quot;,
+      &quot;firstRomVersion&quot;: &quot;&quot;,
+      &quot;firstDataVersion&quot;: &quot;&quot;,
+      &quot;firstPlayDate&quot;: &quot;&quot;,
+      &quot;compatibleCmVersion&quot;: &quot;&quot;,
+      &quot;dailyBonusDate&quot;: &quot;&quot;,
+      &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+      &quot;lastPairLoginDate&quot;: &quot;&quot;,
+      &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+      &quot;playVsCount&quot;: 0,
+      &quot;playSyncCount&quot;: 0,
+      &quot;winCount&quot;: 0,
+      &quot;helpCount&quot;: 0,
+      &quot;comboCount&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;totalBasicDeluxscore&quot;: 0,
+      &quot;totalAdvancedDeluxscore&quot;: 0,
+      &quot;totalExpertDeluxscore&quot;: 0,
+      &quot;totalMasterDeluxscore&quot;: 0,
+      &quot;totalReMasterDeluxscore&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;totalBasicSync&quot;: 0,
+      &quot;totalAdvancedSync&quot;: 0,
+      &quot;totalExpertSync&quot;: 0,
+      &quot;totalMasterSync&quot;: 0,
+      &quot;totalReMasterSync&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalBasicAchievement&quot;: 0,
+      &quot;totalAdvancedAchievement&quot;: 0,
+      &quot;totalExpertAchievement&quot;: 0,
+      &quot;totalMasterAchievement&quot;: 0,
+      &quot;totalReMasterAchievement&quot;: 0,
+      &quot;playerOldRating&quot;: 0,
+      &quot;playerNewRating&quot;: 0,
+      &quot;banState&quot;: 0,
+      &quot;friendRegistSkip&quot;: 0,
+      &quot;dateTime&quot;: 0
+    }
+  ],
+  &quot;userMusicDetailList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+      &quot;playCount&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;comboStatus&quot;: &quot;/*PlayComboflagID*/ 0&quot;,
+      &quot;syncStatus&quot;: &quot;/*PlaySyncflagID*/ 0&quot;,
+      &quot;deluxscoreMax&quot;: 0,
+      &quot;scoreRank&quot;: &quot;/*MusicClearrankID*/ 0&quot;,
+      &quot;extNum1&quot;: 0
+    }
+  ],
+  &quot;isNewMusicDetailList&quot;: &quot;10&quot;
+}User2pPlaylog字段C# 类型userId1ulonguserId2ulonguserName1stringuserName2stringregionIdintplaceIdint{
+  &quot;userId1&quot;: 0,
+  &quot;userId2&quot;: 0,
+  &quot;userName1&quot;: &quot;&quot;,
+  &quot;userName2&quot;: &quot;&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;placeId&quot;: 0
+}User2pPlaylogDetail字段C# 类型musicIdintlevelintachievementintdeluxscoreintuserPlayDatestring{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;achievement&quot;: 0,
+  &quot;deluxscore&quot;: 0,
+  &quot;userPlayDate&quot;: &quot;&quot;
+}UserAct字段C# 类型kindintidintsortNumberlongparam1intparam2intparam3intparam4int{
+  &quot;kind&quot;: 0,
+  &quot;id&quot;: 0,
+  &quot;sortNumber&quot;: 0,
+  &quot;param1&quot;: 0,
+  &quot;param2&quot;: 0,
+  &quot;param3&quot;: 0,
+  &quot;param4&quot;: 0
+}UserActivity字段C# 类型playListUserAct[]musicListUserAct[]{
+  &quot;playList&quot;: [
+    {
+      &quot;kind&quot;: 0,
+      &quot;id&quot;: 0,
+      &quot;sortNumber&quot;: 0,
+      &quot;param1&quot;: 0,
+      &quot;param2&quot;: 0,
+      &quot;param3&quot;: 0,
+      &quot;param4&quot;: 0
+    }
+  ],
+  &quot;musicList&quot;: [
+    {
+      &quot;kind&quot;: 0,
+      &quot;id&quot;: 0,
+      &quot;sortNumber&quot;: 0,
+      &quot;param1&quot;: 0,
+      &quot;param2&quot;: 0,
+      &quot;param3&quot;: 0,
+      &quot;param4&quot;: 0
+    }
+  ]
+}UserAll字段C# 类型userDataUserDetail[]userExtendUserExtend[]userOptionUserOption[]userCharacterListUserCharacter[]userGhostUserGhost[]userMapListUserMap[]userLoginBonusListUserLoginBonus[]userRatingListUserRating[]userItemListUserItem[]userMusicDetailListUserMusicDetail[]userCourseListUserCourse[]userFriendSeasonRankingListUserFriendSeasonRanking[]userChargeListUserCharge[]userFavoriteListUserFavorite[]userActivityListUserActivity[]userMissionDataListUserMissionData[]userWeeklyDataUserWeeklyDatauserGamePlaylogListUserGamePlaylog[]user2pPlaylogUser2pPlayloguserIntimateListUserIntimate[]userShopItemStockListUserShopStock[]userGetPointListUserGetPoint[]userTradeItemListUserTradeItem[]userFavoritemusicListUserFavoriteItem[]userKaleidxScopeListUserKaleidxScope[]isNewCharacterListstringisNewMapListstringisNewLoginBonusListstringisNewItemListstringisNewMusicDetailListstringisNewCourseListstringisNewFavoriteListstringisNewFriendSeasonRankingListstringisNewUserIntimateListstringisNewFavoritemusicListstringisNewKaleidxScopeListstring{
+  &quot;userData&quot;: [
+    {
+      &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+      &quot;userName&quot;: &quot;玩家昵称&quot;,
+      &quot;isNetMember&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;totalPoint&quot;: 0,
+      &quot;iconId&quot;: 0,
+      &quot;plateId&quot;: 0,
+      &quot;titleId&quot;: 0,
+      &quot;partnerId&quot;: 0,
+      &quot;frameId&quot;: 0,
+      &quot;selectMapId&quot;: 0,
+      &quot;totalAwake&quot;: 0,
+      &quot;gradeRating&quot;: 0,
+      &quot;musicRating&quot;: 0,
+      &quot;playerRating&quot;: 0,
+      &quot;highestRating&quot;: 0,
+      &quot;gradeRank&quot;: 0,
+      &quot;classRank&quot;: 0,
+      &quot;courseRank&quot;: 0,
+      &quot;charaSlot&quot;: [],
+      &quot;charaLockSlot&quot;: [],
+      &quot;contentBit&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;currentPlayCount&quot;: 0,
+      &quot;renameCredit&quot;: 0,
+      &quot;mapStock&quot;: 0,
+      &quot;eventWatchedDate&quot;: &quot;&quot;,
+      &quot;lastGameId&quot;: &quot;&quot;,
+      &quot;lastRomVersion&quot;: &quot;&quot;,
+      &quot;lastDataVersion&quot;: &quot;&quot;,
+      &quot;lastLoginDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;lastPlayCredit&quot;: 0,
+      &quot;lastPlayMode&quot;: 0,
+      &quot;lastPlaceId&quot;: 0,
+      &quot;lastPlaceName&quot;: &quot;&quot;,
+      &quot;lastAllNetId&quot;: 0,
+      &quot;lastRegionId&quot;: 0,
+      &quot;lastRegionName&quot;: &quot;&quot;,
+      &quot;lastClientId&quot;: &quot;&quot;,
+      &quot;lastCountryCode&quot;: &quot;&quot;,
+      &quot;lastSelectEMoney&quot;: 0,
+      &quot;lastSelectTicket&quot;: 0,
+      &quot;lastSelectCourse&quot;: 0,
+      &quot;lastCountCourse&quot;: 0,
+      &quot;firstGameId&quot;: &quot;&quot;,
+      &quot;firstRomVersion&quot;: &quot;&quot;,
+      &quot;firstDataVersion&quot;: &quot;&quot;,
+      &quot;firstPlayDate&quot;: &quot;&quot;,
+      &quot;compatibleCmVersion&quot;: &quot;&quot;,
+      &quot;dailyBonusDate&quot;: &quot;&quot;,
+      &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+      &quot;lastPairLoginDate&quot;: &quot;&quot;,
+      &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+      &quot;playVsCount&quot;: 0,
+      &quot;playSyncCount&quot;: 0,
+      &quot;winCount&quot;: 0,
+      &quot;helpCount&quot;: 0,
+      &quot;comboCount&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;totalBasicDeluxscore&quot;: 0,
+      &quot;totalAdvancedDeluxscore&quot;: 0,
+      &quot;totalExpertDeluxscore&quot;: 0,
+      &quot;totalMasterDeluxscore&quot;: 0,
+      &quot;totalReMasterDeluxscore&quot;: 0,
+      &quot;totalSync&quot;: 0,
+      &quot;totalBasicSync&quot;: 0,
+      &quot;totalAdvancedSync&quot;: 0,
+      &quot;totalExpertSync&quot;: 0,
+      &quot;totalMasterSync&quot;: 0,
+      &quot;totalReMasterSync&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalBasicAchievement&quot;: 0,
+      &quot;totalAdvancedAchievement&quot;: 0,
+      &quot;totalExpertAchievement&quot;: 0,
+      &quot;totalMasterAchievement&quot;: 0,
+      &quot;totalReMasterAchievement&quot;: 0,
+      &quot;playerOldRating&quot;: 0,
+      &quot;playerNewRating&quot;: 0,
+      &quot;banState&quot;: 0,
+      &quot;friendRegistSkip&quot;: 0,
+      &quot;dateTime&quot;: 0
+    }
+  ],
+  &quot;userExtend&quot;: [
+    {
+      &quot;selectMusicId&quot;: 0,
+      &quot;selectDifficultyId&quot;: 0,
+      &quot;categoryIndex&quot;: 0,
+      &quot;musicIndex&quot;: 0,
+      &quot;extraFlag&quot;: 0,
+      &quot;selectScoreType&quot;: 0,
+      &quot;extendContentBit&quot;: 0,
+      &quot;isPhotoAgree&quot;: false,
+      &quot;isGotoCodeRead&quot;: false,
+      &quot;selectResultDetails&quot;: false,
+      &quot;selectResultScoreViewType&quot;: 0,
+      &quot;sortCategorySetting&quot;: &quot;/*SortTabID*/ 0&quot;,
+      &quot;sortMusicSetting&quot;: &quot;/*SortMusicID*/ 0&quot;,
+      &quot;playStatusSetting&quot;: &quot;/*PlaystatusTabID*/ 0&quot;,
+      &quot;selectedCardList&quot;: [],
+      &quot;encountMapNpcList&quot;: []
+    }
+  ],
+  &quot;userOption&quot;: [
+    {
+      &quot;optionKind&quot;: &quot;/*OptionKindID*/ 0&quot;,
+      &quot;noteSpeed&quot;: &quot;/*OptionNotespeedID*/ 0&quot;,
+      &quot;slideSpeed&quot;: &quot;/*OptionSlidespeedID*/ 0&quot;,
+      &quot;touchSpeed&quot;: &quot;/*OptionTouchspeedID*/ 0&quot;,
+      &quot;tapDesign&quot;: &quot;/*OptionGametapID*/ 0&quot;,
+      &quot;holdDesign&quot;: &quot;/*OptionGameholdID*/ 0&quot;,
+      &quot;slideDesign&quot;: &quot;/*OptionGameslideID*/ 0&quot;,
+      &quot;starType&quot;: &quot;/*OptionStartypeID*/ 0&quot;,
+      &quot;outlineDesign&quot;: &quot;/*OptionGameoutlineID*/ 0&quot;,
+      &quot;noteSize&quot;: &quot;/*OptionNotesizeID*/ 0&quot;,
+      &quot;slideSize&quot;: &quot;/*OptionSlidesizeID*/ 0&quot;,
+      &quot;touchSize&quot;: &quot;/*OptionTouchsizeID*/ 0&quot;,
+      &quot;starRotate&quot;: &quot;/*OptionStarrotateID*/ 0&quot;,
+      &quot;dispCenter&quot;: &quot;/*OptionCenterdisplayID*/ 0&quot;,
+      &quot;outFrameType&quot;: &quot;/*OptionOutframedisplayID*/ 0&quot;,
+      &quot;dispChain&quot;: &quot;/*OptionDispchainID*/ 0&quot;,
+      &quot;dispRate&quot;: &quot;/*OptionDisprateID*/ 0&quot;,
+      &quot;dispBar&quot;: &quot;/*OptionDispbarlineID*/ 0&quot;,
+      &quot;touchEffect&quot;: &quot;/*OptionToucheffectID*/ 0&quot;,
+      &quot;submonitorAnimation&quot;: &quot;/*OptionSubmonitorID*/ 0&quot;,
+      &quot;submonitorAchive&quot;: &quot;/*OptionSubmonAchiveID*/ 0&quot;,
+      &quot;submonitorAppeal&quot;: &quot;/*OptionAppealID*/ 0&quot;,
+      &quot;matching&quot;: &quot;/*OptionMatchingID*/ 0&quot;,
+      &quot;trackSkip&quot;: &quot;/*OptionTrackskipID*/ 0&quot;,
+      &quot;brightness&quot;: &quot;/*OptionMoviebrightnessID*/ 0&quot;,
+      &quot;mirrorMode&quot;: &quot;/*OptionMirrorID*/ 0&quot;,
+      &quot;dispJudge&quot;: &quot;/*OptionDispjudgeID*/ 0&quot;,
+      &quot;dispJudgePos&quot;: &quot;/*OptionDispjudgeposID*/ 0&quot;,
+      &quot;dispJudgeTouchPos&quot;: &quot;/*OptionDispjudgetouchposID*/ 0&quot;,
+      &quot;adjustTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+      &quot;judgeTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+      &quot;ansVolume&quot;: &quot;/*OptionVolumeAnswerSoundID*/ 0&quot;,
+      &quot;tapHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;criticalSe&quot;: &quot;/*OptionCriticalID*/ 0&quot;,
+      &quot;tapSe&quot;: &quot;/*OptionTapSuccessSeID*/ 0&quot;,
+      &quot;breakSe&quot;: &quot;/*OptionBreakseID*/ 0&quot;,
+      &quot;breakVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;exSe&quot;: &quot;/*OptionExseID*/ 0&quot;,
+      &quot;exVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;slideSe&quot;: &quot;/*OptionSlideseID*/ 0&quot;,
+      &quot;slideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;breakSlideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;touchVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;touchHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;damageSeVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+      &quot;headPhoneVolume&quot;: &quot;/*OptionHeadphonevolumeID*/ 0&quot;,
+      &quot;sortTab&quot;: &quot;/*SortTabID*/ 0&quot;,
+      &quot;sortMusic&quot;: &quot;/*SortMusicID*/ 0&quot;
+    }
+  ],
+  &quot;userCharacterList&quot;: [
+    {
+      &quot;characterId&quot;: 101,
+      &quot;level&quot;: 3,
+      &quot;awakening&quot;: 0,
+      &quot;useCount&quot;: 0
+    }
+  ],
+  &quot;userGhost&quot;: [
+    {
+      &quot;name&quot;: &quot;&quot;,
+      &quot;iconId&quot;: 0,
+      &quot;plateId&quot;: 0,
+      &quot;titleId&quot;: 0,
+      &quot;rate&quot;: 0,
+      &quot;udemaeRate&quot;: 0,
+      &quot;courseRank&quot;: 0,
+      &quot;classRank&quot;: 0,
+      &quot;classValue&quot;: 0,
+      &quot;playDatetime&quot;: &quot;&quot;,
+      &quot;shopId&quot;: 0,
+      &quot;regionCode&quot;: 0,
+      &quot;typeId&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+      &quot;musicId&quot;: 11820,
+      &quot;difficulty&quot;: 0,
+      &quot;version&quot;: 0,
+      &quot;resultBitList&quot;: [],
+      &quot;resultNum&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ],
+  &quot;userMapList&quot;: [
+    {
+      &quot;mapId&quot;: 1,
+      &quot;distance&quot;: 12345,
+      &quot;isLock&quot;: false,
+      &quot;isClear&quot;: false,
+      &quot;isComplete&quot;: false,
+      &quot;unlockFlag&quot;: 0
+    }
+  ],
+  &quot;userLoginBonusList&quot;: [
+    {
+      &quot;bonusId&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;isCurrent&quot;: false,
+      &quot;isComplete&quot;: false
+    }
+  ],
+  &quot;userRatingList&quot;: [
+    {
+      &quot;rating&quot;: 0,
+      &quot;ratingList&quot;: [],
+      &quot;newRatingList&quot;: [],
+      &quot;nextRatingList&quot;: [],
+      &quot;nextNewRatingList&quot;: [],
+      &quot;udemae&quot;: {}
+    }
+  ],
+  &quot;userItemList&quot;: [
+    {
+      &quot;itemKind&quot;: 5,
+      &quot;itemId&quot;: 5011820,
+      &quot;stock&quot;: 0,
+      &quot;isValid&quot;: false
+    }
+  ],
+  &quot;userMusicDetailList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+      &quot;playCount&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;comboStatus&quot;: &quot;/*PlayComboflagID*/ 0&quot;,
+      &quot;syncStatus&quot;: &quot;/*PlaySyncflagID*/ 0&quot;,
+      &quot;deluxscoreMax&quot;: 0,
+      &quot;scoreRank&quot;: &quot;/*MusicClearrankID*/ 0&quot;,
+      &quot;extNum1&quot;: 0
+    }
+  ],
+  &quot;userCourseList&quot;: [
+    {
+      &quot;courseId&quot;: 0,
+      &quot;isLastClear&quot;: false,
+      &quot;totalRestlife&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;playCount&quot;: 0,
+      &quot;clearDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;bestAchievement&quot;: 0,
+      &quot;bestAchievementDate&quot;: &quot;&quot;,
+      &quot;bestDeluxscore&quot;: 0,
+      &quot;bestDeluxscoreDate&quot;: &quot;&quot;
+    }
+  ],
+  &quot;userFriendSeasonRankingList&quot;: [
+    {
+      &quot;seasonId&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;rank&quot;: 0,
+      &quot;rewardGet&quot;: false,
+      &quot;userName&quot;: &quot;玩家昵称&quot;,
+      &quot;recordDate&quot;: &quot;&quot;
+    }
+  ],
+  &quot;userChargeList&quot;: [
+    {
+      &quot;chargeId&quot;: 0,
+      &quot;stock&quot;: 0,
+      &quot;purchaseDate&quot;: &quot;&quot;,
+      &quot;validDate&quot;: &quot;&quot;
+    }
+  ],
+  &quot;userFavoriteList&quot;: [
+    {
+      &quot;itemKind&quot;: 5,
+      &quot;itemIdList&quot;: []
+    }
+  ],
+  &quot;userActivityList&quot;: [
+    {
+      &quot;playList&quot;: [],
+      &quot;musicList&quot;: []
+    }
+  ],
+  &quot;userMissionDataList&quot;: [
+    {
+      &quot;type&quot;: 0,
+      &quot;difficulty&quot;: 0,
+      &quot;targetGenreId&quot;: 0,
+      &quot;targetGenreTableId&quot;: 0,
+      &quot;conditionGenreId&quot;: 0,
+      &quot;conditionGenreTableId&quot;: 0,
+      &quot;clearFlag&quot;: false
+    }
+  ],
+  &quot;userWeeklyData&quot;: {
+    &quot;lastLoginWeek&quot;: &quot;&quot;,
+    &quot;beforeLoginWeek&quot;: &quot;&quot;,
+    &quot;friendBonusFlag&quot;: false
+  },
+  &quot;userGamePlaylogList&quot;: [
+    {
+      &quot;playlogId&quot;: 1,
+      &quot;version&quot;: &quot;&quot;,
+      &quot;playDate&quot;: &quot;&quot;,
+      &quot;playMode&quot;: 0,
+      &quot;useTicketId&quot;: 0,
+      &quot;playCredit&quot;: 0,
+      &quot;playTrack&quot;: 0,
+      &quot;clientId&quot;: &quot;&quot;,
+      &quot;isPlayTutorial&quot;: false,
+      &quot;isEventMode&quot;: false,
+      &quot;isNewFree&quot;: false,
+      &quot;playCount&quot;: 0,
+      &quot;playSpecial&quot;: 0,
+      &quot;playOtherUserId&quot;: 0
+    }
+  ],
+  &quot;user2pPlaylog&quot;: {
+    &quot;userId1&quot;: 0,
+    &quot;userId2&quot;: 0,
+    &quot;userName1&quot;: &quot;&quot;,
+    &quot;userName2&quot;: &quot;&quot;,
+    &quot;regionId&quot;: 0,
+    &quot;placeId&quot;: 0
+  },
+  &quot;userIntimateList&quot;: [
+    {
+      &quot;partnerId&quot;: 0,
+      &quot;intimateLevel&quot;: 0,
+      &quot;intimateCountRewarded&quot;: 0
+    }
+  ],
+  &quot;userShopItemStockList&quot;: [
+    {
+      &quot;shopItemId&quot;: 0,
+      &quot;tradeCount&quot;: 0
+    }
+  ],
+  &quot;userGetPointList&quot;: [
+    {
+      &quot;getKind&quot;: 0,
+      &quot;point&quot;: 0
+    }
+  ],
+  &quot;userTradeItemList&quot;: [
+    {
+      &quot;shopItemId&quot;: 0,
+      &quot;point&quot;: 0,
+      &quot;tradeCount&quot;: 0
+    }
+  ],
+  &quot;userFavoritemusicList&quot;: [
+    {
+      &quot;orderId&quot;: 0,
+      &quot;id&quot;: 0
+    }
+  ],
+  &quot;userKaleidxScopeList&quot;: [
+    {
+      &quot;gateId&quot;: 0,
+      &quot;isGateFound&quot;: false,
+      &quot;isKeyFound&quot;: false,
+      &quot;isClear&quot;: false,
+      &quot;totalRestLife&quot;: 0,
+      &quot;totalAchievement&quot;: 0,
+      &quot;totalDeluxscore&quot;: 0,
+      &quot;bestAchievement&quot;: 0,
+      &quot;bestDeluxscore&quot;: 0,
+      &quot;bestAchievementDate&quot;: &quot;&quot;,
+      &quot;bestDeluxscoreDate&quot;: &quot;&quot;,
+      &quot;playCount&quot;: 0,
+      &quot;clearDate&quot;: &quot;&quot;,
+      &quot;lastPlayDate&quot;: &quot;&quot;,
+      &quot;isInfoWatched&quot;: false
+    }
+  ],
+  &quot;isNewCharacterList&quot;: &quot;10&quot;,
+  &quot;isNewMapList&quot;: &quot;10&quot;,
+  &quot;isNewLoginBonusList&quot;: &quot;10&quot;,
+  &quot;isNewItemList&quot;: &quot;10&quot;,
+  &quot;isNewMusicDetailList&quot;: &quot;10&quot;,
+  &quot;isNewCourseList&quot;: &quot;10&quot;,
+  &quot;isNewFavoriteList&quot;: &quot;10&quot;,
+  &quot;isNewFriendSeasonRankingList&quot;: &quot;10&quot;,
+  &quot;isNewUserIntimateList&quot;: &quot;10&quot;,
+  &quot;isNewFavoritemusicList&quot;: &quot;10&quot;,
+  &quot;isNewKaleidxScopeList&quot;: &quot;10&quot;
+}UserCard字段C# 类型cardIdintcardTypeIdintcharaIdintmapIdintstartDatestringendDatestring{
+  &quot;cardId&quot;: 0,
+  &quot;cardTypeId&quot;: 0,
+  &quot;charaId&quot;: 0,
+  &quot;mapId&quot;: 1,
+  &quot;startDate&quot;: &quot;&quot;,
+  &quot;endDate&quot;: &quot;&quot;
+}UserCharacter字段C# 类型characterIdintleveluintawakeninguintuseCountuint{
+  &quot;characterId&quot;: 101,
+  &quot;level&quot;: 3,
+  &quot;awakening&quot;: 0,
+  &quot;useCount&quot;: 0
+}UserCharge字段C# 类型chargeIdintstockintpurchaseDatestringvalidDatestring{
+  &quot;chargeId&quot;: 0,
+  &quot;stock&quot;: 0,
+  &quot;purchaseDate&quot;: &quot;&quot;,
+  &quot;validDate&quot;: &quot;&quot;
+}UserChargelog字段C# 类型chargeIdintpriceintpurchaseDatestringplayCountintplayerRatingintplaceIdintregionIdintclientIdstring{
+  &quot;chargeId&quot;: 0,
+  &quot;price&quot;: 0,
+  &quot;purchaseDate&quot;: &quot;&quot;,
+  &quot;playCount&quot;: 0,
+  &quot;playerRating&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;regionId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;
+}UserCourse字段C# 类型courseIdintisLastClearbooltotalRestlifeuinttotalAchievementuinttotalDeluxscoreuintplayCountuintclearDatestringlastPlayDatestringbestAchievementuintbestAchievementDatestringbestDeluxscoreuintbestDeluxscoreDatestring{
+  &quot;courseId&quot;: 0,
+  &quot;isLastClear&quot;: false,
+  &quot;totalRestlife&quot;: 0,
+  &quot;totalAchievement&quot;: 0,
+  &quot;totalDeluxscore&quot;: 0,
+  &quot;playCount&quot;: 0,
+  &quot;clearDate&quot;: &quot;&quot;,
+  &quot;lastPlayDate&quot;: &quot;&quot;,
+  &quot;bestAchievement&quot;: 0,
+  &quot;bestAchievementDate&quot;: &quot;&quot;,
+  &quot;bestDeluxscore&quot;: 0,
+  &quot;bestDeluxscoreDate&quot;: &quot;&quot;
+}UserDetail字段C# 类型accessCodestringuserNamestringisNetMemberintpointinttotalPointinticonIdintplateIdinttitleIdintpartnerIdintframeIdintselectMapIdinttotalAwakeintgradeRatingintmusicRatingintplayerRatinginthighestRatingintgradeRankintclassRankintcourseRankintcharaSlotint[]charaLockSlotint[]contentBitulongplayCountintcurrentPlayCountintrenameCreditintmapStockinteventWatchedDatestringlastGameIdstringlastRomVersionstringlastDataVersionstringlastLoginDatestringlastPlayDatestringlastPlayCreditintlastPlayModeintlastPlaceIdintlastPlaceNamestringlastAllNetIdintlastRegionIdintlastRegionNamestringlastClientIdstringlastCountryCodestringlastSelectEMoneyintlastSelectTicketintlastSelectCourseintlastCountCourseintfirstGameIdstringfirstRomVersionstringfirstDataVersionstringfirstPlayDatestringcompatibleCmVersionstringdailyBonusDatestringdailyCourseBonusDatestringlastPairLoginDatestringlastTrialPlayDatestringplayVsCountintplaySyncCountintwinCountinthelpCountintcomboCountinttotalDeluxscorelongtotalBasicDeluxscorelongtotalAdvancedDeluxscorelongtotalExpertDeluxscorelongtotalMasterDeluxscorelongtotalReMasterDeluxscorelongtotalSyncinttotalBasicSyncinttotalAdvancedSyncinttotalExpertSyncinttotalMasterSyncinttotalReMasterSyncinttotalAchievementlongtotalBasicAchievementlongtotalAdvancedAchievementlongtotalExpertAchievementlongtotalMasterAchievementlongtotalReMasterAchievementlongplayerOldRatinglongplayerNewRatinglongbanStateintfriendRegistSkipintdateTimelong{
+  &quot;accessCode&quot;: &quot;604012345678901234&quot;,
+  &quot;userName&quot;: &quot;玩家昵称&quot;,
+  &quot;isNetMember&quot;: 0,
+  &quot;point&quot;: 0,
+  &quot;totalPoint&quot;: 0,
+  &quot;iconId&quot;: 0,
+  &quot;plateId&quot;: 0,
+  &quot;titleId&quot;: 0,
+  &quot;partnerId&quot;: 0,
+  &quot;frameId&quot;: 0,
+  &quot;selectMapId&quot;: 0,
+  &quot;totalAwake&quot;: 0,
+  &quot;gradeRating&quot;: 0,
+  &quot;musicRating&quot;: 0,
+  &quot;playerRating&quot;: 0,
+  &quot;highestRating&quot;: 0,
+  &quot;gradeRank&quot;: 0,
+  &quot;classRank&quot;: 0,
+  &quot;courseRank&quot;: 0,
+  &quot;charaSlot&quot;: [
+    0
+  ],
+  &quot;charaLockSlot&quot;: [
+    0
+  ],
+  &quot;contentBit&quot;: 0,
+  &quot;playCount&quot;: 0,
+  &quot;currentPlayCount&quot;: 0,
+  &quot;renameCredit&quot;: 0,
+  &quot;mapStock&quot;: 0,
+  &quot;eventWatchedDate&quot;: &quot;&quot;,
+  &quot;lastGameId&quot;: &quot;&quot;,
+  &quot;lastRomVersion&quot;: &quot;&quot;,
+  &quot;lastDataVersion&quot;: &quot;&quot;,
+  &quot;lastLoginDate&quot;: &quot;&quot;,
+  &quot;lastPlayDate&quot;: &quot;&quot;,
+  &quot;lastPlayCredit&quot;: 0,
+  &quot;lastPlayMode&quot;: 0,
+  &quot;lastPlaceId&quot;: 0,
+  &quot;lastPlaceName&quot;: &quot;&quot;,
+  &quot;lastAllNetId&quot;: 0,
+  &quot;lastRegionId&quot;: 0,
+  &quot;lastRegionName&quot;: &quot;&quot;,
+  &quot;lastClientId&quot;: &quot;&quot;,
+  &quot;lastCountryCode&quot;: &quot;&quot;,
+  &quot;lastSelectEMoney&quot;: 0,
+  &quot;lastSelectTicket&quot;: 0,
+  &quot;lastSelectCourse&quot;: 0,
+  &quot;lastCountCourse&quot;: 0,
+  &quot;firstGameId&quot;: &quot;&quot;,
+  &quot;firstRomVersion&quot;: &quot;&quot;,
+  &quot;firstDataVersion&quot;: &quot;&quot;,
+  &quot;firstPlayDate&quot;: &quot;&quot;,
+  &quot;compatibleCmVersion&quot;: &quot;&quot;,
+  &quot;dailyBonusDate&quot;: &quot;&quot;,
+  &quot;dailyCourseBonusDate&quot;: &quot;&quot;,
+  &quot;lastPairLoginDate&quot;: &quot;&quot;,
+  &quot;lastTrialPlayDate&quot;: &quot;&quot;,
+  &quot;playVsCount&quot;: 0,
+  &quot;playSyncCount&quot;: 0,
+  &quot;winCount&quot;: 0,
+  &quot;helpCount&quot;: 0,
+  &quot;comboCount&quot;: 0,
+  &quot;totalDeluxscore&quot;: 0,
+  &quot;totalBasicDeluxscore&quot;: 0,
+  &quot;totalAdvancedDeluxscore&quot;: 0,
+  &quot;totalExpertDeluxscore&quot;: 0,
+  &quot;totalMasterDeluxscore&quot;: 0,
+  &quot;totalReMasterDeluxscore&quot;: 0,
+  &quot;totalSync&quot;: 0,
+  &quot;totalBasicSync&quot;: 0,
+  &quot;totalAdvancedSync&quot;: 0,
+  &quot;totalExpertSync&quot;: 0,
+  &quot;totalMasterSync&quot;: 0,
+  &quot;totalReMasterSync&quot;: 0,
+  &quot;totalAchievement&quot;: 0,
+  &quot;totalBasicAchievement&quot;: 0,
+  &quot;totalAdvancedAchievement&quot;: 0,
+  &quot;totalExpertAchievement&quot;: 0,
+  &quot;totalMasterAchievement&quot;: 0,
+  &quot;totalReMasterAchievement&quot;: 0,
+  &quot;playerOldRating&quot;: 0,
+  &quot;playerNewRating&quot;: 0,
+  &quot;banState&quot;: 0,
+  &quot;friendRegistSkip&quot;: 0,
+  &quot;dateTime&quot;: 0
+}UserExtend字段C# 类型selectMusicIdintselectDifficultyIdintcategoryIndexintmusicIndexintextraFlagintselectScoreTypeintextendContentBitulongisPhotoAgreeboolisGotoCodeReadboolselectResultDetailsboolselectResultScoreViewTypeintsortCategorySettingSortTabIDsortMusicSettingSortMusicIDplayStatusSettingPlaystatusTabIDselectedCardListint[]encountMapNpcListMapEncountNpc[]{
+  &quot;selectMusicId&quot;: 0,
+  &quot;selectDifficultyId&quot;: 0,
+  &quot;categoryIndex&quot;: 0,
+  &quot;musicIndex&quot;: 0,
+  &quot;extraFlag&quot;: 0,
+  &quot;selectScoreType&quot;: 0,
+  &quot;extendContentBit&quot;: 0,
+  &quot;isPhotoAgree&quot;: false,
+  &quot;isGotoCodeRead&quot;: false,
+  &quot;selectResultDetails&quot;: false,
+  &quot;selectResultScoreViewType&quot;: 0,
+  &quot;sortCategorySetting&quot;: &quot;/*SortTabID*/ 0&quot;,
+  &quot;sortMusicSetting&quot;: &quot;/*SortMusicID*/ 0&quot;,
+  &quot;playStatusSetting&quot;: &quot;/*PlaystatusTabID*/ 0&quot;,
+  &quot;selectedCardList&quot;: [
+    0
+  ],
+  &quot;encountMapNpcList&quot;: [
+    {
+      &quot;npcId&quot;: 0,
+      &quot;musicId&quot;: 11820
+    }
+  ]
+}UserFavorite字段C# 类型itemKindintitemIdListint[]{
+  &quot;itemKind&quot;: 5,
+  &quot;itemIdList&quot;: [
+    0
+  ]
+}UserFavoriteItem字段C# 类型orderIdulongidulong{
+  &quot;orderId&quot;: 0,
+  &quot;id&quot;: 0
+}UserFriendBonus字段C# 类型returnCodeintgetMilesulong{
+  &quot;returnCode&quot;: 1,
+  &quot;getMiles&quot;: 0
+}UserFriendSeasonRanking字段C# 类型seasonIdintpointintrankintrewardGetbooluserNamestringrecordDatestring{
+  &quot;seasonId&quot;: 0,
+  &quot;point&quot;: 0,
+  &quot;rank&quot;: 0,
+  &quot;rewardGet&quot;: false,
+  &quot;userName&quot;: &quot;玩家昵称&quot;,
+  &quot;recordDate&quot;: &quot;&quot;
+}UserGamePlaylog字段C# 类型playlogIdulongversionstringplayDatestringplayModeintuseTicketIdintplayCreditintplayTrackintclientIdstringisPlayTutorialboolisEventModeboolisNewFreeboolplayCountintplaySpecialintplayOtherUserIdulong{
+  &quot;playlogId&quot;: 1,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;playDate&quot;: &quot;&quot;,
+  &quot;playMode&quot;: 0,
+  &quot;useTicketId&quot;: 0,
+  &quot;playCredit&quot;: 0,
+  &quot;playTrack&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;isPlayTutorial&quot;: false,
+  &quot;isEventMode&quot;: false,
+  &quot;isNewFree&quot;: false,
+  &quot;playCount&quot;: 0,
+  &quot;playSpecial&quot;: 0,
+  &quot;playOtherUserId&quot;: 0
+}UserGamePlaylogRequestVO字段C# 类型userIdulonguserChargelogUserGamePlaylog{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;userChargelog&quot;: {
+    &quot;playlogId&quot;: 1,
+    &quot;version&quot;: &quot;&quot;,
+    &quot;playDate&quot;: &quot;&quot;,
+    &quot;playMode&quot;: 0,
+    &quot;useTicketId&quot;: 0,
+    &quot;playCredit&quot;: 0,
+    &quot;playTrack&quot;: 0,
+    &quot;clientId&quot;: &quot;&quot;,
+    &quot;isPlayTutorial&quot;: false,
+    &quot;isEventMode&quot;: false,
+    &quot;isNewFree&quot;: false,
+    &quot;playCount&quot;: 0,
+    &quot;playSpecial&quot;: 0,
+    &quot;playOtherUserId&quot;: 0
+  }
+}UserGetPoint字段C# 类型getKindintpointlong{
+  &quot;getKind&quot;: 0,
+  &quot;point&quot;: 0
+}UserGhost字段C# 类型namestringiconIdintplateIdinttitleIdintrateintudemaeRateintcourseRankuintclassRankuintclassValueintplayDatetimestringshopIduintregionCodeinttypeIdMusicDifficultyIDmusicIdintdifficultyintversionintresultBitListbyte[]resultNumintachievementint{
+  &quot;name&quot;: &quot;&quot;,
+  &quot;iconId&quot;: 0,
+  &quot;plateId&quot;: 0,
+  &quot;titleId&quot;: 0,
+  &quot;rate&quot;: 0,
+  &quot;udemaeRate&quot;: 0,
+  &quot;courseRank&quot;: 0,
+  &quot;classRank&quot;: 0,
+  &quot;classValue&quot;: 0,
+  &quot;playDatetime&quot;: &quot;&quot;,
+  &quot;shopId&quot;: 0,
+  &quot;regionCode&quot;: 0,
+  &quot;typeId&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+  &quot;musicId&quot;: 11820,
+  &quot;difficulty&quot;: 0,
+  &quot;version&quot;: 0,
+  &quot;resultBitList&quot;: [
+    0
+  ],
+  &quot;resultNum&quot;: 0,
+  &quot;achievement&quot;: 0
+}UserIntimate字段C# 类型partnerIdintintimateLevelintintimateCountRewardedint{
+  &quot;partnerId&quot;: 0,
+  &quot;intimateLevel&quot;: 0,
+  &quot;intimateCountRewarded&quot;: 0
+}UserItem字段C# 类型itemKindintitemIdintstockintisValidbool{
+  &quot;itemKind&quot;: 5,
+  &quot;itemId&quot;: 5011820,
+  &quot;stock&quot;: 0,
+  &quot;isValid&quot;: false
+}UserKaleidxScope字段C# 类型gateIdintisGateFoundboolisKeyFoundboolisClearbooltotalRestLifeinttotalAchievementinttotalDeluxscoreintbestAchievementintbestDeluxscoreintbestAchievementDatestringbestDeluxscoreDatestringplayCountintclearDatestringlastPlayDatestringisInfoWatchedbool{
+  &quot;gateId&quot;: 0,
+  &quot;isGateFound&quot;: false,
+  &quot;isKeyFound&quot;: false,
+  &quot;isClear&quot;: false,
+  &quot;totalRestLife&quot;: 0,
+  &quot;totalAchievement&quot;: 0,
+  &quot;totalDeluxscore&quot;: 0,
+  &quot;bestAchievement&quot;: 0,
+  &quot;bestDeluxscore&quot;: 0,
+  &quot;bestAchievementDate&quot;: &quot;&quot;,
+  &quot;bestDeluxscoreDate&quot;: &quot;&quot;,
+  &quot;playCount&quot;: 0,
+  &quot;clearDate&quot;: &quot;&quot;,
+  &quot;lastPlayDate&quot;: &quot;&quot;,
+  &quot;isInfoWatched&quot;: false
+}UserLoginBonus字段C# 类型bonusIdintpointuintisCurrentboolisCompletebool{
+  &quot;bonusId&quot;: 0,
+  &quot;point&quot;: 0,
+  &quot;isCurrent&quot;: false,
+  &quot;isComplete&quot;: false
+}UserMap字段C# 类型mapIdintdistanceuintisLockboolisClearboolisCompleteboolunlockFlagint{
+  &quot;mapId&quot;: 1,
+  &quot;distance&quot;: 12345,
+  &quot;isLock&quot;: false,
+  &quot;isClear&quot;: false,
+  &quot;isComplete&quot;: false,
+  &quot;unlockFlag&quot;: 0
+}UserMissionData字段C# 类型typeintdifficultyinttargetGenreIdinttargetGenreTableIdintconditionGenreIdintconditionGenreTableIdintclearFlagbool{
+  &quot;type&quot;: 0,
+  &quot;difficulty&quot;: 0,
+  &quot;targetGenreId&quot;: 0,
+  &quot;targetGenreTableId&quot;: 0,
+  &quot;conditionGenreId&quot;: 0,
+  &quot;conditionGenreTableId&quot;: 0,
+  &quot;clearFlag&quot;: false
+}UserMissionResponseData字段C# 类型userWeeklyDataUserWeeklyDatauserMissionDataListUserMissionData[]{
+  &quot;userWeeklyData&quot;: {
+    &quot;lastLoginWeek&quot;: &quot;&quot;,
+    &quot;beforeLoginWeek&quot;: &quot;&quot;,
+    &quot;friendBonusFlag&quot;: false
+  },
+  &quot;userMissionDataList&quot;: [
+    {
+      &quot;type&quot;: 0,
+      &quot;difficulty&quot;: 0,
+      &quot;targetGenreId&quot;: 0,
+      &quot;targetGenreTableId&quot;: 0,
+      &quot;conditionGenreId&quot;: 0,
+      &quot;conditionGenreTableId&quot;: 0,
+      &quot;clearFlag&quot;: false
+    }
+  ]
+}UserMusic字段C# 类型userMusicDetailListUserMusicDetail[]{
+  &quot;userMusicDetailList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+      &quot;playCount&quot;: 0,
+      &quot;achievement&quot;: 0,
+      &quot;comboStatus&quot;: &quot;/*PlayComboflagID*/ 0&quot;,
+      &quot;syncStatus&quot;: &quot;/*PlaySyncflagID*/ 0&quot;,
+      &quot;deluxscoreMax&quot;: 0,
+      &quot;scoreRank&quot;: &quot;/*MusicClearrankID*/ 0&quot;,
+      &quot;extNum1&quot;: 0
+    }
+  ]
+}UserMusicDetail字段C# 类型musicIdintlevelMusicDifficultyIDplayCountuintachievementuintcomboStatusPlayComboflagIDsyncStatusPlaySyncflagIDdeluxscoreMaxuintscoreRankMusicClearrankIDextNum1uint{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: &quot;/*MusicDifficultyID*/ 0&quot;,
+  &quot;playCount&quot;: 0,
+  &quot;achievement&quot;: 0,
+  &quot;comboStatus&quot;: &quot;/*PlayComboflagID*/ 0&quot;,
+  &quot;syncStatus&quot;: &quot;/*PlaySyncflagID*/ 0&quot;,
+  &quot;deluxscoreMax&quot;: 0,
+  &quot;scoreRank&quot;: &quot;/*MusicClearrankID*/ 0&quot;,
+  &quot;extNum1&quot;: 0
+}UserOption字段C# 类型optionKindOptionKindIDnoteSpeedOptionNotespeedIDslideSpeedOptionSlidespeedIDtouchSpeedOptionTouchspeedIDtapDesignOptionGametapIDholdDesignOptionGameholdIDslideDesignOptionGameslideIDstarTypeOptionStartypeIDoutlineDesignOptionGameoutlineIDnoteSizeOptionNotesizeIDslideSizeOptionSlidesizeIDtouchSizeOptionTouchsizeIDstarRotateOptionStarrotateIDdispCenterOptionCenterdisplayIDoutFrameTypeOptionOutframedisplayIDdispChainOptionDispchainIDdispRateOptionDisprateIDdispBarOptionDispbarlineIDtouchEffectOptionToucheffectIDsubmonitorAnimationOptionSubmonitorIDsubmonitorAchiveOptionSubmonAchiveIDsubmonitorAppealOptionAppealIDmatchingOptionMatchingIDtrackSkipOptionTrackskipIDbrightnessOptionMoviebrightnessIDmirrorModeOptionMirrorIDdispJudgeOptionDispjudgeIDdispJudgePosOptionDispjudgeposIDdispJudgeTouchPosOptionDispjudgetouchposIDadjustTimingOptionJudgetimingIDjudgeTimingOptionJudgetimingIDansVolumeOptionVolumeAnswerSoundIDtapHoldVolumeOptionVolumeIDcriticalSeOptionCriticalIDtapSeOptionTapSuccessSeIDbreakSeOptionBreakseIDbreakVolumeOptionVolumeIDexSeOptionExseIDexVolumeOptionVolumeIDslideSeOptionSlideseIDslideVolumeOptionVolumeIDbreakSlideVolumeOptionVolumeIDtouchVolumeOptionVolumeIDtouchHoldVolumeOptionVolumeIDdamageSeVolumeOptionVolumeIDheadPhoneVolumeOptionHeadphonevolumeIDsortTabSortTabIDsortMusicSortMusicID{
+  &quot;optionKind&quot;: &quot;/*OptionKindID*/ 0&quot;,
+  &quot;noteSpeed&quot;: &quot;/*OptionNotespeedID*/ 0&quot;,
+  &quot;slideSpeed&quot;: &quot;/*OptionSlidespeedID*/ 0&quot;,
+  &quot;touchSpeed&quot;: &quot;/*OptionTouchspeedID*/ 0&quot;,
+  &quot;tapDesign&quot;: &quot;/*OptionGametapID*/ 0&quot;,
+  &quot;holdDesign&quot;: &quot;/*OptionGameholdID*/ 0&quot;,
+  &quot;slideDesign&quot;: &quot;/*OptionGameslideID*/ 0&quot;,
+  &quot;starType&quot;: &quot;/*OptionStartypeID*/ 0&quot;,
+  &quot;outlineDesign&quot;: &quot;/*OptionGameoutlineID*/ 0&quot;,
+  &quot;noteSize&quot;: &quot;/*OptionNotesizeID*/ 0&quot;,
+  &quot;slideSize&quot;: &quot;/*OptionSlidesizeID*/ 0&quot;,
+  &quot;touchSize&quot;: &quot;/*OptionTouchsizeID*/ 0&quot;,
+  &quot;starRotate&quot;: &quot;/*OptionStarrotateID*/ 0&quot;,
+  &quot;dispCenter&quot;: &quot;/*OptionCenterdisplayID*/ 0&quot;,
+  &quot;outFrameType&quot;: &quot;/*OptionOutframedisplayID*/ 0&quot;,
+  &quot;dispChain&quot;: &quot;/*OptionDispchainID*/ 0&quot;,
+  &quot;dispRate&quot;: &quot;/*OptionDisprateID*/ 0&quot;,
+  &quot;dispBar&quot;: &quot;/*OptionDispbarlineID*/ 0&quot;,
+  &quot;touchEffect&quot;: &quot;/*OptionToucheffectID*/ 0&quot;,
+  &quot;submonitorAnimation&quot;: &quot;/*OptionSubmonitorID*/ 0&quot;,
+  &quot;submonitorAchive&quot;: &quot;/*OptionSubmonAchiveID*/ 0&quot;,
+  &quot;submonitorAppeal&quot;: &quot;/*OptionAppealID*/ 0&quot;,
+  &quot;matching&quot;: &quot;/*OptionMatchingID*/ 0&quot;,
+  &quot;trackSkip&quot;: &quot;/*OptionTrackskipID*/ 0&quot;,
+  &quot;brightness&quot;: &quot;/*OptionMoviebrightnessID*/ 0&quot;,
+  &quot;mirrorMode&quot;: &quot;/*OptionMirrorID*/ 0&quot;,
+  &quot;dispJudge&quot;: &quot;/*OptionDispjudgeID*/ 0&quot;,
+  &quot;dispJudgePos&quot;: &quot;/*OptionDispjudgeposID*/ 0&quot;,
+  &quot;dispJudgeTouchPos&quot;: &quot;/*OptionDispjudgetouchposID*/ 0&quot;,
+  &quot;adjustTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+  &quot;judgeTiming&quot;: &quot;/*OptionJudgetimingID*/ 0&quot;,
+  &quot;ansVolume&quot;: &quot;/*OptionVolumeAnswerSoundID*/ 0&quot;,
+  &quot;tapHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;criticalSe&quot;: &quot;/*OptionCriticalID*/ 0&quot;,
+  &quot;tapSe&quot;: &quot;/*OptionTapSuccessSeID*/ 0&quot;,
+  &quot;breakSe&quot;: &quot;/*OptionBreakseID*/ 0&quot;,
+  &quot;breakVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;exSe&quot;: &quot;/*OptionExseID*/ 0&quot;,
+  &quot;exVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;slideSe&quot;: &quot;/*OptionSlideseID*/ 0&quot;,
+  &quot;slideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;breakSlideVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;touchVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;touchHoldVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;damageSeVolume&quot;: &quot;/*OptionVolumeID*/ 0&quot;,
+  &quot;headPhoneVolume&quot;: &quot;/*OptionHeadphonevolumeID*/ 0&quot;,
+  &quot;sortTab&quot;: &quot;/*SortTabID*/ 0&quot;,
+  &quot;sortMusic&quot;: &quot;/*SortMusicID*/ 0&quot;
+}UserPhoto字段C# 类型orderIdintuserIdulongdivNumberintdivLengthintdivDatastringplaceIdintclientIdstringuploadDatestringplaylogIdulongtrackNoint{
+  &quot;orderId&quot;: 0,
+  &quot;userId&quot;: 100000000000000001,
+  &quot;divNumber&quot;: 0,
+  &quot;divLength&quot;: 0,
+  &quot;divData&quot;: &quot;&quot;,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;uploadDate&quot;: &quot;&quot;,
+  &quot;playlogId&quot;: 1,
+  &quot;trackNo&quot;: 0
+}UserPlaylog字段C# 类型userIdulongorderIdintplaylogIdulongversionintplaceIdintplaceNamestringloginDatelongplayDatestringuserPlayDatestringtypeintmusicIdintlevelinttrackNointvsModeintvsUserNamestringvsStatusintvsUserRatingintvsUserAchievementintvsUserGradeRankintvsRankintplayerNumintplayedUserId1ulongplayedUserName1stringplayedMusicLevel1intplayedUserId2ulongplayedUserName2stringplayedMusicLevel2intplayedUserId3ulongplayedUserName3stringplayedMusicLevel3intcharacterId1intcharacterLevel1intcharacterAwakening1intcharacterId2intcharacterLevel2intcharacterAwakening2intcharacterId3intcharacterLevel3intcharacterAwakening3intcharacterId4intcharacterLevel4intcharacterAwakening4intcharacterId5intcharacterLevel5intcharacterAwakening5intachievementintdeluxscoreintscoreRankintmaxCombointtotalCombointmaxSyncinttotalSyncinttapCriticalPerfectinttapPerfectinttapGreatinttapGoodinttapMissintholdCriticalPerfectintholdPerfectintholdGreatintholdGoodintholdMissintslideCriticalPerfectintslidePerfectintslideGreatintslideGoodintslideMissinttouchCriticalPerfectinttouchPerfectinttouchGreatinttouchGoodinttouchMissintbreakCriticalPerfectintbreakPerfectintbreakGreatintbreakGoodintbreakMissintisTapboolisHoldboolisSlideboolisTouchboolisBreakboolisCriticalDispboolisFastLateDispboolfastCountintlateCountintisAchieveNewRecordboolisDeluxscoreNewRecordboolcomboStatusintsyncStatusintisClearboolbeforeRatingintafterRatingintbeforeGradeintafterGradeintafterGradeRankintbeforeDeluxRatingintafterDeluxRatingintisPlayTutorialboolisEventModeboolisFreedomModeboolplayModeintisNewFreebooltrialPlayAchievementintextNum1intextNum2intextNum4intextBool1boolextBool2boolextBool3bool{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;orderId&quot;: 0,
+  &quot;playlogId&quot;: 1,
+  &quot;version&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;placeName&quot;: &quot;&quot;,
+  &quot;loginDate&quot;: 0,
+  &quot;playDate&quot;: &quot;&quot;,
+  &quot;userPlayDate&quot;: &quot;&quot;,
+  &quot;type&quot;: 0,
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;trackNo&quot;: 0,
+  &quot;vsMode&quot;: 0,
+  &quot;vsUserName&quot;: &quot;&quot;,
+  &quot;vsStatus&quot;: 0,
+  &quot;vsUserRating&quot;: 0,
+  &quot;vsUserAchievement&quot;: 0,
+  &quot;vsUserGradeRank&quot;: 0,
+  &quot;vsRank&quot;: 0,
+  &quot;playerNum&quot;: 0,
+  &quot;playedUserId1&quot;: 0,
+  &quot;playedUserName1&quot;: &quot;&quot;,
+  &quot;playedMusicLevel1&quot;: 0,
+  &quot;playedUserId2&quot;: 0,
+  &quot;playedUserName2&quot;: &quot;&quot;,
+  &quot;playedMusicLevel2&quot;: 0,
+  &quot;playedUserId3&quot;: 0,
+  &quot;playedUserName3&quot;: &quot;&quot;,
+  &quot;playedMusicLevel3&quot;: 0,
+  &quot;characterId1&quot;: 0,
+  &quot;characterLevel1&quot;: 0,
+  &quot;characterAwakening1&quot;: 0,
+  &quot;characterId2&quot;: 0,
+  &quot;characterLevel2&quot;: 0,
+  &quot;characterAwakening2&quot;: 0,
+  &quot;characterId3&quot;: 0,
+  &quot;characterLevel3&quot;: 0,
+  &quot;characterAwakening3&quot;: 0,
+  &quot;characterId4&quot;: 0,
+  &quot;characterLevel4&quot;: 0,
+  &quot;characterAwakening4&quot;: 0,
+  &quot;characterId5&quot;: 0,
+  &quot;characterLevel5&quot;: 0,
+  &quot;characterAwakening5&quot;: 0,
+  &quot;achievement&quot;: 0,
+  &quot;deluxscore&quot;: 0,
+  &quot;scoreRank&quot;: 0,
+  &quot;maxCombo&quot;: 0,
+  &quot;totalCombo&quot;: 0,
+  &quot;maxSync&quot;: 0,
+  &quot;totalSync&quot;: 0,
+  &quot;tapCriticalPerfect&quot;: 0,
+  &quot;tapPerfect&quot;: 0,
+  &quot;tapGreat&quot;: 0,
+  &quot;tapGood&quot;: 0,
+  &quot;tapMiss&quot;: 0,
+  &quot;holdCriticalPerfect&quot;: 0,
+  &quot;holdPerfect&quot;: 0,
+  &quot;holdGreat&quot;: 0,
+  &quot;holdGood&quot;: 0,
+  &quot;holdMiss&quot;: 0,
+  &quot;slideCriticalPerfect&quot;: 0,
+  &quot;slidePerfect&quot;: 0,
+  &quot;slideGreat&quot;: 0,
+  &quot;slideGood&quot;: 0,
+  &quot;slideMiss&quot;: 0,
+  &quot;touchCriticalPerfect&quot;: 0,
+  &quot;touchPerfect&quot;: 0,
+  &quot;touchGreat&quot;: 0,
+  &quot;touchGood&quot;: 0,
+  &quot;touchMiss&quot;: 0,
+  &quot;breakCriticalPerfect&quot;: 0,
+  &quot;breakPerfect&quot;: 0,
+  &quot;breakGreat&quot;: 0,
+  &quot;breakGood&quot;: 0,
+  &quot;breakMiss&quot;: 0,
+  &quot;isTap&quot;: false,
+  &quot;isHold&quot;: false,
+  &quot;isSlide&quot;: false,
+  &quot;isTouch&quot;: false,
+  &quot;isBreak&quot;: false,
+  &quot;isCriticalDisp&quot;: false,
+  &quot;isFastLateDisp&quot;: false,
+  &quot;fastCount&quot;: 0,
+  &quot;lateCount&quot;: 0,
+  &quot;isAchieveNewRecord&quot;: false,
+  &quot;isDeluxscoreNewRecord&quot;: false,
+  &quot;comboStatus&quot;: 0,
+  &quot;syncStatus&quot;: 0,
+  &quot;isClear&quot;: false,
+  &quot;beforeRating&quot;: 0,
+  &quot;afterRating&quot;: 0,
+  &quot;beforeGrade&quot;: 0,
+  &quot;afterGrade&quot;: 0,
+  &quot;afterGradeRank&quot;: 0,
+  &quot;beforeDeluxRating&quot;: 0,
+  &quot;afterDeluxRating&quot;: 0,
+  &quot;isPlayTutorial&quot;: false,
+  &quot;isEventMode&quot;: false,
+  &quot;isFreedomMode&quot;: false,
+  &quot;playMode&quot;: 0,
+  &quot;isNewFree&quot;: false,
+  &quot;trialPlayAchievement&quot;: 0,
+  &quot;extNum1&quot;: 0,
+  &quot;extNum2&quot;: 0,
+  &quot;extNum4&quot;: 0,
+  &quot;extBool1&quot;: false,
+  &quot;extBool2&quot;: false,
+  &quot;extBool3&quot;: false
+}UserPortrait字段C# 类型userIdulongdivNumberintdivLengthintdivDatastringplaceIdintclientIdstringuploadDatestringfileNamestring{
+  &quot;userId&quot;: 100000000000000001,
+  &quot;divNumber&quot;: 0,
+  &quot;divLength&quot;: 0,
+  &quot;divData&quot;: &quot;&quot;,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;&quot;,
+  &quot;uploadDate&quot;: &quot;&quot;,
+  &quot;fileName&quot;: &quot;&quot;
+}UserRate字段C# 类型musicIdintlevelintromVersionuintachievementuint{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;romVersion&quot;: 0,
+  &quot;achievement&quot;: 0
+}UserRating字段C# 类型ratingintratingListUserRate[]newRatingListUserRate[]nextRatingListUserRate[]nextNewRatingListUserRate[]udemaeUserUdemae{
+  &quot;rating&quot;: 0,
+  &quot;ratingList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;romVersion&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ],
+  &quot;newRatingList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;romVersion&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ],
+  &quot;nextRatingList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;romVersion&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ],
+  &quot;nextNewRatingList&quot;: [
+    {
+      &quot;musicId&quot;: 11820,
+      &quot;level&quot;: 3,
+      &quot;romVersion&quot;: 0,
+      &quot;achievement&quot;: 0
+    }
+  ],
+  &quot;udemae&quot;: {
+    &quot;rate&quot;: 0,
+    &quot;maxRate&quot;: 0,
+    &quot;classValue&quot;: 0,
+    &quot;maxClassValue&quot;: 0,
+    &quot;totalWinNum&quot;: 0,
+    &quot;totalLoseNum&quot;: 0,
+    &quot;maxWinNum&quot;: 0,
+    &quot;maxLoseNum&quot;: 0,
+    &quot;winNum&quot;: 0,
+    &quot;loseNum&quot;: 0,
+    &quot;npcTotalWinNum&quot;: 0,
+    &quot;npcTotalLoseNum&quot;: 0,
+    &quot;npcMaxWinNum&quot;: 0,
+    &quot;npcMaxLoseNum&quot;: 0,
+    &quot;npcWinNum&quot;: 0,
+    &quot;npcLoseNum&quot;: 0
+  }
+}UserRecommendRateMusic字段C# 类型musicIdintlevelintaverageAchievementint{
+  &quot;musicId&quot;: 11820,
+  &quot;level&quot;: 3,
+  &quot;averageAchievement&quot;: 0
+}UserRegion字段C# 类型regionIdintplayCountintcreatedstring{
+  &quot;regionId&quot;: 0,
+  &quot;playCount&quot;: 0,
+  &quot;created&quot;: &quot;&quot;
+}UserRivalData字段C# 类型rivalIdulongrivalNamestring{
+  &quot;rivalId&quot;: 0,
+  &quot;rivalName&quot;: &quot;&quot;
+}UserRivalMusic字段C# 类型musicIdintuserRivalMusicDetailListUserRivalMusicDetail[]{
+  &quot;musicId&quot;: 11820,
+  &quot;userRivalMusicDetailList&quot;: [
+    {
+      &quot;level&quot;: 3,
+      &quot;achievement&quot;: 0,
+      &quot;deluxscoreMax&quot;: 0
+    }
+  ]
+}UserRivalMusicDetail字段C# 类型levelintachievementintdeluxscoreMaxint{
+  &quot;level&quot;: 3,
+  &quot;achievement&quot;: 0,
+  &quot;deluxscoreMax&quot;: 0
+}UserRivalMusicLevel字段C# 类型levelint{
+  &quot;level&quot;: 3
+}UserScoreRanking字段C# 类型tournamentIdinttotalScorelongrankingintrankingDatestring{
+  &quot;tournamentId&quot;: 0,
+  &quot;totalScore&quot;: 0,
+  &quot;ranking&quot;: 0,
+  &quot;rankingDate&quot;: &quot;&quot;
+}UserShopStock字段C# 类型shopItemIdinttradeCountint{
+  &quot;shopItemId&quot;: 0,
+  &quot;tradeCount&quot;: 0
+}UserTradeItem字段C# 类型shopItemIdlongpointlongtradeCountint{
+  &quot;shopItemId&quot;: 0,
+  &quot;point&quot;: 0,
+  &quot;tradeCount&quot;: 0
+}UserUdemae字段C# 类型rateintmaxRateintclassValueintmaxClassValueinttotalWinNumuinttotalLoseNumuintmaxWinNumuintmaxLoseNumuintwinNumuintloseNumuintnpcTotalWinNumuintnpcTotalLoseNumuintnpcMaxWinNumuintnpcMaxLoseNumuintnpcWinNumuintnpcLoseNumuint{
+  &quot;rate&quot;: 0,
+  &quot;maxRate&quot;: 0,
+  &quot;classValue&quot;: 0,
+  &quot;maxClassValue&quot;: 0,
+  &quot;totalWinNum&quot;: 0,
+  &quot;totalLoseNum&quot;: 0,
+  &quot;maxWinNum&quot;: 0,
+  &quot;maxLoseNum&quot;: 0,
+  &quot;winNum&quot;: 0,
+  &quot;loseNum&quot;: 0,
+  &quot;npcTotalWinNum&quot;: 0,
+  &quot;npcTotalLoseNum&quot;: 0,
+  &quot;npcMaxWinNum&quot;: 0,
+  &quot;npcMaxLoseNum&quot;: 0,
+  &quot;npcWinNum&quot;: 0,
+  &quot;npcLoseNum&quot;: 0
+}UserWeeklyData字段C# 类型lastLoginWeekstringbeforeLoginWeekstringfriendBonusFlagbool{
+  &quot;lastLoginWeek&quot;: &quot;&quot;,
+  &quot;beforeLoginWeek&quot;: &quot;&quot;,
+  &quot;friendBonusFlag&quot;: false
+}附录 B：枚举参考B.1 解锁相关核心枚举（游戏侧，Manager.MaiStudio / UserData）MusicLockType（Music.xml 的 lockType / subLockType；礼物 ItemKind 的对应关系见上表）值枚举名含义普通选曲0Unlock开放曲直接可玩1Lock常规解禁曲（地图/活动/门票）需 Base 解锁列表有该曲2Challenge完美挑战曲随活动开放，无需解锁3Transmission传导曲游玩一次后写入 Base 列表4KaleidScope万花筒模式曲模式内通关后写入 Base 列表subLockType：0 = 白谱启用（受 subEventName 活动控制）；非 0 = 白谱槽位禁用（并非“锁定待解锁”）。紫/白谱可玩性：曲目 ID &lt; 10000（FiNALE 移植老曲）硬编码永远开放；ID ≥ 10000 查账号 MusicUnlockMasterList / MusicUnlockReMasterList（即 ItemKind 6/7 的物品），客户端只读不写， 由服务器在达成条件后下发。MapTreasureType（舞里程宝藏类型）值枚举名含义1Character收藏角色2MusicNew解锁乐曲（写入 Base 列表）3LevelUpAll全员升级4Otomodachi伙伴5NamePlate名牌6Frame相框7MapTaskMusic地图任务曲（解锁乐曲）8Challenge完美挑战9Title称号10Icon头像11Present礼物（亲密道具）12Gate万花筒之门13Key万花筒钥匙MapTreasureFlag（地图里程碑标记）: None / DispCharacter（显示角色）/ ReleaseFlag（解禁）/ End（终点）UserData.MusicUnlock（账号四个解锁列表）: Base（整曲）/ Master（紫谱）/ ReMaster（白谱）/ Strong（Utage 谱）B.1.7 常用游戏侧枚举补充MusicDifficultyID（谱面难度索引，Music.xml notesData 的下标）值枚举名难度0Basic绿谱1Advanced黄谱2Expert红谱3Master紫谱4ReMaster白谱5Strong宴/特殊谱位（Utage 曲唯一启用的谱位，受 StrongList 管辖）PlayComboflagID（连击状态，决定舞里程连击加成）值枚举名含义里程加成0None无—1SilverFullCombo+20002GoldFullCombo++20003AllPerfectAll Perfect+30004AllPerfectPlusAll Perfect++3000PlaySyncflagID（二人同步状态，决定舞里程同步加成）值枚举名含义里程加成0None无—1ChainLowSync—2ChainHiSync+—3SyncLowFull Sync+40004SyncHiFull Sync++40005SyncPlaySync Play多人加成 +1000GetPresentType（礼物领取过滤，GetPresentProcess）值枚举名含义0None不领取1Ticket只领门票2Music只领乐曲3ALL全部领取B.1.5 稀有宝藏类型全量清单（Gate / Key / Present）自动扫描 1.55 全部资源包：Gate（万花筒之门）7 处、Present（亲密道具）3 处、Key（万花筒钥匙）0 处。宝藏ID名称类型关联所在地图地图ID里程点 Distance里程碑标记来源包450501プレゼントPresent亲密道具 ×1BUDDiES区域2450005500000NoneA000500199蓝色之门Gate万花筒之门 GateId=1天空街区域6500001800000EndA000500299白色之门Gate万花筒之门 GateId=2天界区域85000021100000EndA000500399紫色之门Gate万花筒之门 GateId=3BLACK ROSE区域10500003800000EndA000500499黑色之门Gate万花筒之门 GateId=4大都会区域95000041400000EndA000500501プレゼントPresent亲密道具 ×1棱镜区域500005500000NoneA000550199黃色之门Gate万花筒之门 GateId=5七彩区域550001900000EndA000550299红色之门Gate万花筒之门 GateId=6龙之区域45500021200000EndA015550399棱镜塔Gate万花筒之门 GateId=77sRef区域45500032000000EndA031550401プレゼントPresent亲密道具 ×1棱镜区域2550004500000NoneA000注：当前版本数据中没有通过舞里程宝藏发放的 Key（万花筒钥匙），钥匙由カレイドスコープ模式自身进度发放。礼物领取的重要限制：客户端领取代码（GetPresentProcess.GetCollection）只处理 Music(5)/Ticket(12)/Icon(3)/Plate(1)/Frame(11)/Character(9)/Title(2)/Partner(10)/Mile(13)/IntimateItem(14) 这 10 种类型；MusicMas(6)/MusicRem(7)/MusicSrg(8)/KaleidxScopeKey(15) 没有领取分支（礼物界面展示代码中也是空 case）。这 4 种需由服务器直接写入对应数据：谱面解锁写 UserItem(itemKind=6/7/8)（登录时映射到 MusicUnlockMasterList/ReMasterList/StrongList），钥匙写 UserKaleidxScope.isKeyFound=true（见 B.1.6）。B.1.6 万花筒钥匙（KaleidxScopeKey）全量清单共 10 把钥匙。礼物编码 presentId = 15,000,000 + keyId（ItemKind.KaleidxScopeKey=15，客户端可校验但不能通过礼物盒领取，需按 B.1.5 的说明直接写数据：对应门的 UserKaleidxScope.isKeyFound = true）。keyId钥匙对应门gateId解禁活动 (eventName)releaseTag来源包礼物 presentId1蓝色钥匙蓝色之门1251224\_03\_2：青のカレイドスコープ解禁Ver1.50.00A000150000012白色钥匙白色之门2260210\_03\_2：白のカレイドスコープ解禁Ver1.50.00A000150000023紫色钥匙紫色之门3260325\_03\_2：紫のカレイドスコープ解禁Ver1.50.00A000150000034黑色钥匙黑色之门4260428\_03\_2：黒のカレイドスコープ解禁Ver1.50.00A000150000045黃色钥匙黃色之门5260610\_03\_2：黄のカレイドスコープ解禁Ver1.55.00A000150000056红色钥匙红色之门6260805\_03\_2：赤のカレイドスコープ解禁Ver1.55.00A015150000067万能钥匙棱镜塔7261001\_03\_2：虹のカレイドスコープ解禁Ver1.55.00A031150000078なしKALEIDXSCOPE8261001\_03\_3：カレイドスコープ解禁（イベント1）Ver1.55.00A031150000089希望钥匙希望之门9261001\_03\_4：希望の扉解禁Ver1.55.00A0311500000910KALEIDXSCOPEの鍵KALEIDXSCOPE10261001\_03\_5：カレイドスコープ解禁（イベント2）Ver1.55.00A03115000010钥匙与门一一对应（KaleidxScopeKeyData.gateName）；服务器写入时按 gateId 找到该玩家的 UserKaleidxScope 记录并置 isKeyFound = true 即视为获得钥匙。B.2 Net.VO.Mai2 全部枚举（自动提取）ActivityKind值成员说明1Play 2Music ApiKind值成员说明0GetUserDataApi 1GetUserCharacterApi 2GetUserItemApi 3GetUserFavoriteApi 4GetUserGhostApi 5GetUserMapApi 6GetUserLoginBonusApi 7GetUserRegionApi 8GetUserRecommendRateMusicApi 9GetUserRecommendSelectMusicApi 10GetUserOptionApi 11GetUserExtendApi 12GetUserRatingApi 13GetUserMusicApi 14GetUserPortraitApi 15GetUserActivityApi 16GetUserFavoriteItemApi 17GetUserRivalDataApi 18GetUserRivalMusicApi 19GetUserMissionDataApi 20GetUserFriendBonusApi 21GetUserIntimateApi 22GetUserShopStockApi 23GetUserKaleidxScopeApi 24UploadUserPlaylogListApi 25UpsertUserAllApi 26ENUM_MAX FavoriteItemKind值成员说明1FavoriteMusic 2RivalScore ItemKind值成员说明1Plate名牌 Plate2Title称号 Title3Icon头像 Icon4Present礼物(占位)5Music整曲解锁 Music → Base列表6MusicMasMaster紫谱解锁 MusicMas7MusicRemRe:Master白谱解锁 MusicRem8MusicSrgStrong谱解锁 MusicSrg9Character角色 Character10Partner搭档 Partner11Frame相框 Frame12Ticket门票 Ticket13Mile里程 Mile14IntimateItem亲密道具 IntimateItem15KaleidxScopeKey万花筒钥匙 KaleidxScopeKeyLogoutType值成员说明0None 1Logout 2Cancel 3Error 4TestIn 5Quit </description>
+</item>
+<item rdf:about="../../../../archives/RealCUGAN.html">
+<title>RealCUGAN 网页端超·分辨率</title>
+<link>../../../../archives/RealCUGAN.html</link>
+<dc:date>2026-08-29T15:11:32+08:00</dc:date>
+<description>因为之前一直在用的RealCUGAN web网站不见了，所以就自己fork了原仓库搭了个新的。在原仓库基础上增加了几个模型，也改动了前端（加了让设备能卡卡的动效），其他的就没有变化了。你可以在博客左侧边栏的其他工具中找到，或者直接点这里RealCUGAN 超·分辨率为什么要写这个呢，因为该死的咕咕噜到现在都不愿意收录我的这个站，提交了很多次也改了seo也不收录網頁未編入索引：已檢索 - 目前尚未建立索引所以就只能这里来引流了在线网站：https://realcugan.lemonno.xyz本作仓库：https://github.com/lemonno2333/realcugan-ncnn-webassembly原作仓库：https://github.com/hanFengSan/realcugan-ncnn-webassembly</description>
+</item>
+<item rdf:about="../../../../archives/P4.html">
+<title>微信小票机P4的不完全折腾笔记</title>
+<link>../../../../archives/P4.html</link>
+<dc:date>2026-08-25T23:58:00+08:00</dc:date>
+<description>前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。到货之后才发现，这玩意儿是有内置联通卡的，除了微信小票，其他啥也不能打，那我买回来干〇毛啊，整整5卷纸我又不是真的商户什么时候才能用完。搜了一下，唯一一个有记载的就是N站的一个帖子 1元买了台微信收款小票机4G版P5 ，但是也并没有什么用，里面没有任何有用的消息。在多方询问下，得知，后台小程序里有一个可以给小票自定义推广位的页面，在那里设置完推广位之后，选择打印，就能打印推广位了。如果你这个时候不小心打开了抓包软件，就能在里面找到https://xxxxxxxxxx/smartqr/printerad/printad从api名称就能看到，这个接口确实是留给打印广告的，里面的内容大致为{
+  &quot;device_sn&quot;: &quot;&quot;,
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: [
+        {
+          &quot;text&quot;: {
+            &quot;column&quot;: [
+              {
+                &quot;value&quot;: &quot;123&quot;
+              }
+            ],
+            &quot;column_align&quot;: [
+              {}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  &quot;account_type&quot;: ,
+  &quot;sid&quot;: &quot;&quot;
+}聪明的你一定就知道下一步该做什么了，随后，你就可以用这个小票机打印你想打印的东西了。但还没完，只知道能打印文字那也太无聊了，这个小票机能做到的上限是什么呢，在和gpt一起捣鼓了两天之后，也算是把目前能做到摸了个大概了。如果你懒得看下面的内容的话，可以直接下载WeChat Printer进行使用PS：这里的sid是有有效期的，过期之后得重新抓一次接口结构所有打印内容都通过：{
+  &quot;ad_content&quot;: {
+    &quot;user_define_template&quot;: {
+      &quot;root&quot;: []
+    }
+  }
+}发送。其中 root 是一个数组。数组中的元素会按照顺序从上到下依次打印。目前确认存在三种组件：content（表格/文本）icon（二维码/图片）text（简单文本）content：最重要的组件目前绝大多数排版都是通过 content 完成的。例如：{
+  &quot;content&quot;: {
+    &quot;column_align&quot;: [
+      {
+        &quot;column_width&quot;: 20,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 0
+        }
+      },
+      {
+        &quot;column_width&quot;: 10,
+        &quot;style&quot;: {
+          &quot;justification&quot;: 2
+        }
+      }
+    ],
+    &quot;lines&quot;: {
+      &quot;linelist&quot;: [
+        {
+          &quot;column&quot;: [
+            &quot;可乐&quot;,
+            &quot;3&quot;
+          ]
+        }
+      ]
+    },
+    &quot;maxcolumn&quot;: 2,
+    &quot;style&quot;: {
+      &quot;height&quot;: 0,
+      &quot;width&quot;: 0
+    }
+  }
+}列数目前已经验证：1列
+2列
+3列
+5列都可以正常工作。五列表格测试结果也完全正常。例如：#   项目          单价   数量   小计
+1   手冲咖啡超大杯  28     2     56列宽column_width 不是实际宽度。而是权重。例如：10 : 20和：20 : 40最终效果完全一致。因此可以理解为类似 CSS 的 flex 权重。对齐{
+  &quot;style&quot;: {
+    &quot;justification&quot;: 0
+  }
+}对应：0 = 左对齐
+1 = 居中
+2 = 右对齐无论是整行还是单列都支持，图片/二维码/表格也都支持用这个设置对齐方式。字体大小目前确认：height = 0
+width  = 0标准字体。height = 1
+width  = 1双倍字体。height = 2
+width  = 2也能正常使用。你也可以单独设定height和width的值，例如height = 1
+width  = 0就可以得到一个窄窄的字，反之则是宽宽的字。在不能换字体的情况下，也算是多了一点可玩性。自动换行如果某列文字超出分配宽度：手冲咖啡超大杯会自动折行，而且不会影响其它列，例如：手冲咖啡超
+大杯右边价格列依旧保持正常对齐，排版逻辑比我想象中完善很多。content 的一个坑我原本以为{
+  &quot;lines&quot;: {
+    &quot;linelist&quot;: [
+      {...},
+      {...}
+    ]
+  }
+}可以实现多行表格，结果直接打印空白。这玩意儿还不能和其他的小票机一样content里面塞完整个小票的内容，一个 content 节点只能渲染一行。如果要实现：商品A
+商品B
+商品C就只能这样写{
+  &quot;root&quot;: [
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} },
+    { &quot;content&quot;: {...} }
+  ]
+}icon：二维码与图片二维码在官方小程序中，二维码是这样实现的{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 1,
+    &quot;value&quot;: &quot;https://example.com&quot;
+  }
+}value的值并不是一个图片链接，而是一个链接，在多次测试后得知type = 1就是二维码组件，value既可以是 URL，也可以是任意字符串，最后打印的时候会自动转换成二维码打印出来。但是这个小票机的精度很低，这里塞的值太长的话，二维码容易糊在一起，就扫不了了。图片依旧是官方小程序，图片就简单多了，是这样实现的{
+  &quot;icon&quot;: {
+    &quot;type&quot;: 3,
+    &quot;value&quot;: &quot;https://example.com/test.png&quot;
+  }
+}type = 3也就是图片组件了，我刚开始以为图片的url只能用官方的接口，或者只能用腾讯的域名，毕竟那张联通卡很有可能是一个物联卡，可能并不能访问非腾讯的资源，但是我错了，这里的url什么都能填，唯一需要注意的是，url不能太长，太长小票机就会读不到图片了。以及不管你传入什么尺寸的图片，都只会按照固定大小和固定比例1：1打印出来，而且如果是png图片，透明像素会被填充为黑色。进阶：灰度图片这里踩了很久的坑，由于小票机只能打印黑色，所以这里打印图片都会被二值化，根本没法看，唯一的解决办法就是在交给小票机之前，手动将图片抖动处理比如Floyd-Steinberg，Atkinson，Bayer，处理之后，图片中灰色的地方就能用密集度不一样的小点打印出来，视觉上看起来就会有颜色的过渡。其他 type其他的type我也试过了，要么打印出来是空白，要么服务器直接拒绝了，摸黑测试过于困难于是就放弃了，交给有缘人吧text：简单文本组件除了 content 之外，还存在一个组件{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;Hello World&quot;
+  }
+}不过目前看比较鸡肋，因为它的样式基本不会生效，字体大小也无法调整，除非你懒得写太多东西进json，否则大多数场景下直接用 content 更方便，能自定义的东西也更多。特殊控制符目前发现一个有意思的地方。{
+  &quot;text&quot;: {
+    &quot;value&quot;: &quot;__EOL__&quot;
+  }
+}会输出一个空白行，相当于换行符，但__LINE__
+__CUT__只会被当作普通文字打印出来。可以打印的特殊字符特殊符号∞、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈〉《》「」『』〖〗【】
+±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥
+∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※
+→←↑↓〓〡〢〣〤〥〦〧〨〩㊣
+㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕
+︰￢￤℡ˊˋ˙–―‥‵℅℉
+↖↗↘↙∕∟∣≒≦≧⊿
+═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬
+╭╮╯╰╱╲╳
+▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▓▔▕
+▼▽◢◣◤◥☉⊕〒〝〞罗马数字ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ
+ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ带圈、带括号数字⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛
+⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇
+①②③④⑤⑥⑦⑧⑨⑩
+㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩拼音字母āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü希腊字母ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ
+αβγδεζηθικλμνξοπρστυφχψω已确认可打印的上标样式字符˙  *  ′已知支持的能力目前已经确认支持：普通文本大字体超大字体自动换行左中右对齐单列表格双列表格三列表格五列表格二维码图片 URL图文混排空白行目前还没搞清楚的部分虽然已经能正常打印复杂内容了，但还有几个地方没测试：root 最大节点数目前还没测试过上限，理论上应该存在服务端限制，但谁能写那么多东西呢，大不了多打几次嘛是否存在更多组件目前只发现：content
+icon
+text三个组件，不确定是否存在barcode
+line
+table之类隐藏组件。icon.type 是否还有其它合法值目前已知1 = QRCode
+3 = Image但理论上应该还有其它枚举值，只是暂时没找到。type：2的话能被服务器接受，但是打出来是空白总结折腾了半天发现这玩意儿也没什么好玩的，所以搓了一个小程序让他可以打印聊天记录，找不到我人的时候就可以飞鸽传书了。但每次打印的时候都有一个巨大的语音播报，所以干脆拆机给喇叭拔了。至于他还能做什么呢，我也就不知道了，等其他有缘人来折腾吧。</description>
+</item>
+<item rdf:about="../../../../archives/Apple.html">
+<title>Apple 钥匙串异常修复日志</title>
+<link>../../../../archives/Apple.html</link>
+<dc:date>2026-07-29T00:51:00+08:00</dc:date>
+<description>前言前几年从安卓换到了iOS，就一直用的老Apple账号，新机从拿到手的时候就发现有些问题，部分软件开启会卡第一屏，而且Wi-Fi和蓝牙有时候也会出问题，要么Wi-Fi打不开，要么蓝牙连不上，甚至airdrop也会出现问题。由于自己买的是资源机，以为就这样，再加上手机放了两天再用的时候，所有问题都不见了，当时以为是iOS的小bug，也就顺着用了。后面发现不止是iPhone，甚至iPad和Mac也会有类似的问题，但也都是偶尔出现一下。一直到今天，我才发现，问题出在Apple的钥匙串同步里。打开Mac的钥匙串数据库keychain-2.db发现，数据库占用居然有3.99G！不用想，这肯定有问题。谁家老好人密码能存3个多G啊，Wi-Fi万能钥匙吗？致电Apple客服之后，也只是让我退出账号，删除本地钥匙串，重启，登录账号，看看钥匙串有没有异常。要不然就进入恢复模式再试试，要不然就重置一下Mac再试试。一堆操作做下来，p用没有，反而呢，我的钥匙串又膨胀了。来到了惊人的5个多G。不是？没弄好就算了，越弄越大是何意味啊。这下我坐不住了，开始在Google搜索，发现这个问题居然在2017年就首次出现了，在2018年更是引起了集中的讨论，也被人提交到了Apple developer，很显然Apple并没有修，甚至完全没有要修复这个bug的迹象。所以！当你的iPhone/iPad/Mac等Apple设备，会出现以下情况的。打开任意app后，有几率在Splash Screen（软件第一屏，也就是打开软件后显示软件logo，或者广告的界面）卡死，且有几率自动退出。开机引导登录iCloud之后，会一直卡在iCloud账户登录转圈圈。Wi-Fi或蓝牙能搜到，但是无法连接，甚至开关也失效。打开设置app后，进入Wi-Fi/蓝牙/数据流量选项卡时，设置卡死。从iCloud恢复手机备份时，所有app，甚至系统app都无法正常打开。信任证书的时候，ui正常但是无法下一步，需要等待一段时间才正常Mac打开钥匙串访问直接卡死填充密码时卡死多apple设备之间通信异常（Airdrop无法连接，无法在mac/iPad上自动打开iPhone热点，apple watch解锁mac异常等）如果你有遇到上述情况，且问题均为偶发现象，无法稳定复现，Apple账户还开启了双重认证。那么恭喜你，你也很有可能遇到了Apple钥匙串的问题。相关帖子一览https://www.v2ex.com/t/491980https://www.v2ex.com/t/482876https://www.v2ex.com/t/495543https://www.v2ex.com/t/1150915开始折腾吧更新！！！！！这里我使用了“重置端对端数据”的操作方法，可以在不重置设备的情况下让钥匙串体积缩减。 反转了，老老实实重置设备吧孩子们。首先你需要台越狱的iPhone或者一台mac，以下内容我会基于越狱iPhone的操作方法演示，mac同理。注意事项重置端对端数据的时候，你会丢失以下内容密码app里的所有数据，请你先导出密码等数据密码APP的所有数据（Wi-Fi，密码，验证码，通行密钥）蓝牙配对记录健康app数据如果打开了高级数据防护，您将丢失所有iCloud数据（maybe）家庭app数据iMessage信息和短信-可能还有其他的但我不知道了强烈建议您先关闭高级数据保护，联系人密钥验证之后再进行以下操作1.登出Apple ID首先请你退出其他iCloud设备，只剩下两台设备，一台为你重置keychain的设备（mac或者越狱设备）另一台没有限制，然后在你的Mac或越狱设备中登出iCloud账号，直接在设备上退出iCloud账号之后，还需要在其他设备的iCloud设置里面查看，下方的设备列表中设备是否真的退出了，如果设备还存在于iCloud列表中，请你手动移除设备！！！！（这非常重要，大于一台设备登录时，可能会导致无法触发端对端数据重置），登出之后，再把剩下的设备也登出。此时你的iCloud应该没有任何设备登入。2.重置keychain接下来重置本地keychain文件，iOS/iPadOS在/var/Keychains/keychain-2.db目录下，删除时要连带keychain-2.db-shm和keychain-2.db-wal一起删除，否则会出现连不上Wi-Fi等异常情况；MacOS在/Users/[User]/Library/Keychains/[UUID]目录下（UUID是一串数字和字母，用-号分段连接），macOS直接删除整个uuid文件夹即可。删除之后重启设备，检查keychain-2.db文件是否生成，大小是否为几mb或者更少，如果不是，请你继续上述操作重置keychain，或者使用/usr/sbin/ckksctl reset重置本地数据库（iOS可以通过SSH执行）；如果是，那么就可以开始登录Apple ID了。3.重置端到端数据登录时，会先让你输入本机的锁屏密码，此时不要输入，直接进入keychain文件夹，再次删除keychain文件，并重启设备。重启后再次检查keychain文件，如果大小正常，就进入设置- iCloud-钥匙串，打开开关后会提示输入apple账号密码，然后再次提示输入本机锁屏密码，这里正常输入即可，等到第二个弹窗提示“请输入xx的xxx的锁屏密码”这种提示出现时，请不要输入密码，而是点击下方的“忘记xxx的xxxx密码”，此时会弹出一个弹窗，请选择“还原加密数据”选项，并在第二个弹窗中再次选择“还原加密数据”，然后iCloud会删除云端的加密数据，此时设备可能会没有任何提示，是正常的。随后，钥匙串同步应该会自动打开，且本地keychain文件大小恢复正常。4.善后对于脏设备，如果你的其他设备也是Mac或者越狱的iOS设备，只需要删除本地keychain并重新登录iCloud即可。如果是无法越狱或删除keychain文件的设备，请将脏设备抹掉数据后再登录！抹除之前，你可以使用爱思或iMazing等，现将设备备份，重置后在恢复。请勿全量恢复，避免将脏keychain再次写回设备。如果你不想付费使用iMazing（没想到Mac独占破解版），爱思又不能取消钥匙串的备份，那么你可以在进行这样的操作下载iMazing进行试用备份设备使用Ai工具剔除备份中的KeychainDomain/keychain-backup.plist使用爱思或其他工具还原备份5.修复iMessage如果你遇到iMessage无法使用Appleid登入，Mac上的短信app在登录后会自动登出，请前往https://apple.co/IMFT-mac 提交申请即可，一般1-2天就会通过邮件回复你，如果没有就多申请两次即可-下面是我的折腾时写的记录，可以随便看看2026-11-18，我在Mac上进行的所有操作，reset只能对本地数据生效，reset-cloudkit会直接超时，不管尝试多少次都没有效果，可能是由于我的钥匙串文件过于庞大了。在一番搜索后，我找到了这个文章Fixed: iPhone freezing, huge System Data, securityd at 100% CPU from millions of iCloud Keychain TLK share records里面有这样的解决方案，（吗的这个死Apple，还要给论坛关了，11-20之后就打不开这个文章了）但在你实际操作前，务必先关闭高级数据保护功能，并且删除恢复数据的紧急联系人，并备份密码app中的密码，通行密钥没办法备份，只能后期慢慢重新添加了。首先请你退出所有设备的apple账号，避免触发通过设备恢复数据的功能，导致无法重置端对端加密。这里请你准备一个没有登录过你apple账号的apple设备，也可以在mac上新开一个账户，然后在新账户里面登录apple账号。当apple提示“此Mac的解锁密码也将用于访问已存密码以及iCloud中储存其他敏感数据。”之类提示的时候，输入本机密码，接下来apple会让你输入其他设备的密码，此时一定不要输入，而是点击“忘记密码”，按道理这时候的弹窗就会显示“还原加密数据的选项”，但我在操作的时候，就算更换了一台完全没有登录过我账号的Mac，这里都只会让我稍后再试。搜索后发现，macOS 26.5之后才修复这个按钮，但我是26.6，依旧没有还原的选项；又有人说使用macOS15及以下系统的Mac可以显示这个选项，但是我实测问题依旧。切记不要重复输入错误的密码，这里不会让apple显示重置选项，而是会触发冷却倒计时。随后我在我iOS15的iPhone上登录账号时，发现还原加密数据的选项出现了，点击之后，iPhone上3.9G的keychain文件慢慢缩小到了618MB，虽然也很大，但是比起3.9G还是少了很多了，但几个小时后这个文件的大小又自己慢慢膨胀了起来。变成了1.32G，且还在慢慢膨胀。等我在摸索摸索.....2026-11-19，发现昨天重置端对端数据之后，现在keychain的文件被替换成了iPhone上的1.5g的版本，我猜测只要先让手机本地的钥匙串是一个纯净的版本，再触发端对端重置，就能把云端数据替换成干净数据，但目前得找个办法先重置信任设备，才能反复在iPhone上触发重置端对端 ，诶不对，我发现我退出iCloud并且在另一台设备的iCloud中移除iPhone之后，iPhone每次都会要求输入其他设备密码。一番操作后iPhone钥匙串保持在了5.1mb的大小，且不会膨胀，让我登录其他设备试试。Mac由于有本地和云端两个钥匙串文件（/Users/[User]/Library/Keychains），所以Wi-Fi密码等其他钥匙串内容不会跟随keychain的删除而删除，而我在Mac上登录iCloud后，keychain涨到了8.7mb，不算大。导入了我的密码之后来到了27mb。我直接登录了留有脏数据的iPhone和iPad，iPad在登录时卡了5分钟，iPhone卡了3分半，登录完后，mac和越狱iPhone里的钥匙串都会有0.几mb的小幅正常增长，但不会一下子膨胀几十mb或者gb。过了几分钟脏数据就被同步到iCloud了，看来是必须要重置了。以下为旧内容，你也可以参考下面的步骤进行修复。你需要准备的东西由于问题出现在钥匙串的 keychain-2.db 这个数据库文件内，而出现问题的项不会在钥匙串访问内显示，所以你在iPhone/iPad上通过越狱插件或者巨魔插件，想要删除掉异常的项来恢复正常，几乎是不可能的。当然，由于傻逼Apple这么久了也没修复这些bug，所以你找官方客服也是没用的，他们也不会修。所以要修复这个bug，你得先有台Mac。黑苹果也行，能登录iCloud账号同步数据的都可以。问题原因我不是专业的，所以你想要深入分析问题的话，建议移步至iCloud Keychain database grows when 2-factor enabled Excessive data consumption for "Documents & Sync" and constantly high CPU load on iPhone and iPad iOS异常流量消耗及大范围应用闪退问题的分析这三个帖子，本文也正是基于iOS异常流量消耗及大范围应用闪退问题的分析得来的。重置CloudKit在此之前，请确认你的Mac已经登录了异常的Apple账户，随后前往以下目录~/Library/Keychains/(UUID)/UUID就是那个文件夹，一般是数字英文和-符号，这三个要素加在一起的，不过一般来说，这个目录下也就只有一个文件夹。打开终端，输入下面的指令，确认CloudKit的登录状态。/usr/sbin/ckksctl fetch我的设备是macOS 26.5，在执行完后并找不到 CloudKit account:logged in 的字样，只有View: Contacts
+
+Key state:            fetching
+CKKS managed view:    yes
+Current TLK:          missing; pointer is B32F4D19-4115-44C4-96F9-EC8A2096376B
+Current ClassA:       missing; pointer is 1F9A3A7B-6495-48FD-8C5E-D455A75799B7
+Current ClassC:       missing; pointer is 97A3F2E1-B6D8-4F15-8214-04821EB60C3D
+TLK shares: 这里的key state一定要保证都在ready状态，fetching表示正在同步，下面的数据库重置操作做了也没用。为了避免本地数据库与云端不一致，接下来再手动同步一次，执行/usr/sbin/ckksctl fetch原文已经说了不一定能成功，我这里也确实只返回了Error: timed out waiting for response这里我建议再次查看一下cloudkit状态，查看是否所有项目都是ready/usr/sbin/ckksctl status -s接下来重置本地数据库，继续执行/usr/sbin/ckksctl reset执行这个的时候，就已经能看到keychain-2.db文件在慢慢变小了，如果你出现了以下报错Beginning local reset for all zones...
+reset error: Error Domain=NSCocoaErrorDomain Code=4097 &quot;connection to service named com.apple.securityd.ckks&quot; UserInfo={NSDebugDescription=connection to service named com.apple.securityd.ckks}说明你的cloudkit还是在从云端拉取数据，不过此时keychain-2.db会减小，建议再次检查cloudkit状态，是否所有项目都是ready而不是fetching（我等到数据库文件完全缩小后才继续，但是看起来本地数据库缩小后会直接重新拉取云端数据库同步，导致体积再次开始膨胀，所以你可以不和我一样等他做完再同步）接下来重置iCloud数据库，执行/usr/sbin/ckksctl reset-cloudkit接下来在macOS设备上登出异常的Apple账户，这个时候我的数据库文件已经膨胀到4G了，所以这里我又重置了一下本地数据库，这次就很正常的返回Beginning local reset for all zones...
+reset complete.但是keychain依旧是3.26GB，登录Apple账户的时候又会降低到500mb左右，然后又开始继续膨胀。后面发现，无论我怎样重置keychain，数据库大小最小也是1.5G，经过一番排查后发现，罪魁祸首是我之前在闲鱼上买过Apple watch心电图开通，登录过其他人的iCloud账号还保存了数据在本地。所以我的数据库不仅是我自己的数据，还有很多别人设备的脏数据，打开Apple健康的设备可以看到，里面会有很多删不掉的iPhone。到此就只能自己清理数据库了。手动清理数据库该步骤有很大的风险，建议不到万不得已就不要做既然问题出自于Apple健康，那么首先就把Apple健康的数据给删掉。在你的iPhone/iPad上，打开设置- Apple账户- iCloud-查看全部-健康-管理储存空间。这里我的健康数据有100多MB，看起来还不是很离谱，但还是删了吧。点击“从iCloud中删除数据”，删除之后还会询问是否要保留本地数据，也要选删除本地数据。那么有的人就要说了，我还是想要Apple Watch全功能开启怎么办。如果你有Mac的话，可以试试anygo这款软件，如果你没有Mac的话，可以试试wloc这个脚本，具体方法不在此赘述。这时回到Mac，再次触发一次数据同步/usr/sbin/ckksctl fetch/usr/sbin/ckksctl status -s依旧等到状态全部为ready的时候再进行下面的操作。此时可以在代理软件里屏蔽一下iCloud同步的域名gateway.icloud.com，避免操作的时候又出发cloudkit同步，导致功亏一篑。如果实在不会的话，可以用GPT或者Claude帮你操作一下，切记要用一个聪明一点的Ai，免费的GPT在长上下文的情况下也会流口水，DeepSeek的话记得用专家模式！有条件的话最好是用codex，Claude code等agent工具让Ai可以在本地操作。DELETE FROM ckmirror WHERE ckzone='Manatee'DELETE FROM inet WHERE vwht='Manatee'此时我的数据库大小来到了1.5G和最开始reset的最小大小相同，随后就只能让Ai帮你分析数据库里的内容有哪些可以删除的了，这里我是让GPT把2025年以前的数据全部删掉，2026年以前的数据部分删掉。Wi-Fi和蓝牙配对也是如此。一顿清理后，keychain来到了66mb，这依旧不太正常，毕竟我看了很多人的keychain就只有十几mb的大小，但是100mb以内的大小我已经很满足了，剩下的东西我也不敢乱动。此时先把清理完毕的数据库备份一下，防止解除域名屏蔽的时候又开始同步。随后解除域名，开始重置iCloud/usr/sbin/ckksctl reset-cloudkit然后把本地数据上传一下/usr/sbin/ckksctl push此时keychain还是会继续增长，但最终不会涨得太过分，我的keychain大小最终停留在了79.3MB其他设备对于其他Apple设备上的脏数据，可以重置手机进行删除，备份的时候建议使用iMazing进行选择性备份，而不是使用iCloud云端或其他助手APP的完整备份，完整备份会把设备内的脏数据也一并备份，导致脏数据再次被恢复下来，恢复的时候如果有选项，切记不要恢复钥匙串/keychain的数据，而是让他从iCloud拉取清理过的新数据。如果还是遇到问题的话，建议先登出其他所有设备并重置，在Mac上清理完毕后同步keychain到云端，然后再登出并登入Mac的Apple ID，等待Mac上的keychain大小是否正常，如Mac上的keychain大小正常且稳定后，再在其他设备登入Apple ID。结尾至此，你的钥匙串问题应该就完美解决了。如果还是有问题，请转至iOS异常流量消耗及大范围应用闪退问题的分析那里的教程更详细，评论区的方法也更多。如果问题依旧的话，还是换一个Apple ID吧。很难想象，我找了这么久的问题，Wi-Fi蓝牙AirDrop间歇性失灵，软件间歇性卡Splash Screen，居然都是keychain的问题，我中途重新做过几次系统，甚至DFU深刷了都不行。而这个2018年就已经反馈过的bug，到现在Apple也没有修复，甚至没有给一个方便解决故障的入口。其他帖子下面还看到，有人和美国Apple工程师来来回回发送了1G多的日志，截图，录屏，最终也无济于事。Apple你长点心吧。文章备份：amro101-Fixed: iPhone freezing, huge System Data, securityd at 100% CPU from millions of iCloud Keychain TLK share recordsPosting this because I couldn't find the answer anywhere, and it finally fixed my iPhone 17 Pro Max on iOS 26.2.1 after months of freezing.Symptoms: apps hanging on launch (Messages, DoorDash, Nest and others), System Data over 60 GB, and "available" storage wildly wrong. Crash logs showed apps killed while waiting on securityd, which sat at 98% CPU for ten minutes at a time. A factory reset only helped until iCloud synced again.Cause: an old iPhone had written about 2 million "TLK share" records into iCloud Keychain, addressed to about 115,000 device identities that never existed. Every device that joined my account downloaded all of them.How to check, from a Mac on the same Apple Account: give Terminal Full Disk Access, then run:sqlite3 &quot;file:$(ls ~/Library/Keychains/*/keychain-2.db)?immutable=1&amp;mode=ro&quot; &quot;select count(*) from tlkshare&quot;A normal account has about 100. Mine had 2,082,503. If yours is in the hundreds, this isn't your problem.What didn't work: "Reset End-to-End Encrypted Data" failed three times with "Unable to Connect to iCloud". The log showed Server Rejected Request (15/6000) .transactionalFailure, probably because the server can't delete millions of records in one transaction. Running ckksctl reset-cloudkit from a trusted Mac didn't stick either, because the records came right back.What worked, in this order:Make a full backup first. Step 4 deletes your end-to-end encrypted iCloud data, including keychain data and possibly Messages in iCloud.On a Mac that is NOT trusted in iCloud Keychain and holds no local copy of the junk, run in Terminal: ckksctl reset-cloudkitConfirm the server is empty: ckksctl resync should return changed=0 for every zone.Then run Reset End-to-End Encrypted Data from that Mac. It is offered when you turn on Passwords and Keychain sync and the Mac cannot be approved by another device. With the zones empty it went through on the first try.The iPhone dropped its local copy within minutes. Free space jumped by 30+ GB, the freezes stopped, and no erase was needed.Happy to answer questions if anyone hits the same thing.iPhone 17 Pro Max, iOS 26Posted on Oct 29, 2026 7:07 PM</description>
+</item>
+<item rdf:about="../../../../archives/54.html">
+<title>移动校园网自动认证脚本</title>
+<link>../../../../archives/54.html</link>
+<dc:date>2026-04-04T13:13:00+08:00</dc:date>
+<description>RT，本脚本并不能帮你绕过校园网认证访问互联网，只能用你的账号密码自动进行上网认证。仅支持如图所示的中国移动认证网页。其他认证网页未测试。Github仓库：ChinaMobileCampusPortal食用方法脚本支持PC端和路由器端使用，目前仅在Windows端测试成功PC端（以Windows为例）首先你需要确定电脑中安装了python，且已经添加到环境变量中。首先请将仓库克隆到本地随后安装Pillowpip install pillow打开login.py文件，编辑以下内容（内容需填写至引号内）USERNAME = &quot;&quot;
+PASSWORD = &quot;&quot;
+PORTAL = &quot;&quot;
+PARAMS = {
+    &quot;brasip&quot;: &quot;183.221.85.251&quot;,
+    &quot;braslogoutip&quot;: &quot;&quot;,
+    &quot;area&quot;: &quot;union&quot;,
+    &quot;wlanuserip&quot;: &quot;null&quot;,
+    &quot;redirectUrl&quot;: &quot;example/sccmcceducookie/cnunion&quot;,
+    &quot;domain&quot;: &quot;@cmccgxsd&quot;,
+    &quot;wlanparameter&quot;: &quot;null&quot;
+}
+CAPTCHA_IMG = &quot;captcha.png&quot;
+SOLVE_SCRIPT = &quot;solve_captcha-PC.py&quot;
+TEMPLATE_DIR = &quot;templates&quot;其中 USERNAME 填写你的校园网账号PASSWORD 填写你的校园网密码PORTAL 填写校园网认证网址，如：http://xxx.xxx.xxx.xxx/portalserverPARAMS 的内容需要根据实际情况填写，首先请打开你的校园网认证页面，用F12或者其他方法唤起开发者工具，并且点击”网络“菜单，并且开启录制网络日志(如图)随后正常登录一次校园网，找到发送的请求（如图）请求网址大致如下
+http://xxx.xxx.xxx.xxx:xxxx/portalserver/user/unionautologin.do?brasip=xxxx&amp;braslogoutip=&amp;area=union&amp;wlanuserip=null&amp;redirectUrl=example/sccmcceducookie/cnunion&amp;domain=@cmccgxsd&amp;wlanparameter=null其中校园网认证网址之后的，就是你需要添加进PARAMS 的内容，比如此处，认证网址为 http://xxx.xxx.xxx.xxx:xxxx/portalserver/user/unionautologin.do? 则需要添加的内容为    &quot;brasip&quot;: &quot;xxxx&quot;,
+    &quot;braslogoutip&quot;: &quot;&quot;,
+    &quot;area&quot;: &quot;union&quot;,
+    &quot;wlanuserip&quot;: &quot;null&quot;,
+    &quot;redirectUrl&quot;: &quot;example/sccmcceducookie/cnunion&quot;,
+    &quot;domain&quot;: &quot;@cmccgxsd&quot;,
+    &quot;wlanparameter&quot;: &quot;null&quot;如果你的校园网认证网址不为http://xxx.xxx.xxx.xxx:xxxx/portalserver/user/unionautologin.do?开头的话，则需将login.py中其他地方的网址一起修改。例如你的网址是http://xxx.xxx.xxx.xxx:xxxx/portalserver/example/unionexample.do，则login\_once的session.get(f&quot;{PORTAL}/user/unionautologin.do&quot;, params=PARAMS)需要修改成session.get(f&quot;{PORTAL}/example/unionexample.do&quot;, params=PARAMS)而验证的获取逻辑img_resp = session.get(f&quot;{PORTAL}/user/randomimage&quot;)也可能需要同步更改成img_resp = session.get(f&quot;{PORTAL}/example/randomimage&quot;)具体网址请通过F12或抓包进行确认。修改完成后，执行python login.py即可自动进行登录。路由器端（以OpenWRT为例）首先使用ssh连接至路由器，并安装python和libjpeg-turbo-utilsapk add libjpeg-turbo-utils
+apk add python或者使用opkg进行安装opkg install python
+opkg install libjpeg-turbo-utils随后将仓库克隆下来，保留campus\_login.sh，solve\_captcha-Router.py和templates文件夹保留，其余文件可根据路由器内存大小自行决定是否保留。打开campus\_login.sh文件，编辑以下内容（内容需填写至引号内）USERNAME=&quot;&quot;
+PASSWORD=&quot;&quot;
+PORTAL=&quot;&quot;
+PARAMS=&quot;&quot;
+COOKIE=&quot;/tmp/campus_cookie.txt&quot;
+CAPTCHA_IMG=&quot;/tmp/captcha.jpg&quot;
+SOLVE_SCRIPT=&quot;/usr/bin/Xiaoyuanwang/solve_captcha-Router.py&quot;
+MAX_RETRIES=5
+CHECK_HOST=&quot;223.5.5.5&quot;USERNAME为你的校园网账号PASSWORD为你的校园网密码PORTAL为你的校园网认证网址PARAMS 的内容与PC端的大致相同，此处不做赘述，唯一需要注意的是http://xxx.xxx.xxx.xxx:xxxx/portalserver/user/unionautologin.do?brasip=xxxx&amp;braslogoutip=&amp;area=union&amp;wlanuserip=null&amp;redirectUrl=example/sccmcceducookie/cnunion&amp;domain=@cmccgxsd&amp;wlanparameter=null在此处只需填写为brasip=xxxx&amp;braslogoutip=&amp;area=union&amp;wlanuserip=null&amp;redirectUrl=example/sccmcceducookie/cnunion&amp;domain=@cmccgxsd&amp;wlanparameter=null即PARAMS=&quot;brasip=xxxx&amp;braslogoutip=&amp;area=union&amp;wlanuserip=null&amp;redirectUrl=example/sccmcceducookie/cnunion&amp;domain=@cmccgxsd&amp;wlanparameter=null&quot;MAX\_RETRIES为最大重试次数，可按需修改CHECK\_HOST为测试连通性的网址，此处为阿里DNS如果你不按照此教程的目录存放脚本，则需将SOLVE\_SCRIPT手动指向solve\_captcha-Router.py的所在目录编辑完成后，手动将campus\_login.sh，solve\_captcha-Router.py和templates文件夹上传到路由器的/usr/bin/Xiaoyuanwang/目录下（也可存放至其他目录，但请手动修改脚本中的相关内容）随后在ssh内执行chmod +x /usr/bin/Xiaoyuanwang/campus_login.sh设置权限。随后要登录时，ssh执行sh /usr/bin/Xiaoyuanwang/campus_login.sh即可执行脚本可能遇到的问题OpenWRT如果运行脚本时提示root@OWRT:~# sh /usr/bin/Xiaoyuanwang/campus_login.sh
+: not foundaoyuanwang/campus_login.sh: line 4: 
+: not foundaoyuanwang/campus_login.sh: line 14: 
+[19:40:07] 
+: not foundaoyuanwang/campus_login.sh: line 17: }
+: not foundaoyuanwang/campus_login.sh: line 18: 
+/usr/bin/Xiaoyuanwang/campus_login.sh: line 21: redir error
+root@OWRT:~#则需要处理以下换行符，ssh执行sed -i &#039;s/\r//&#039; /usr/bin/Xiaoyuanwang/campus_login.sh随后再次运行即可。如果需要设置开机自启，可以在OpenWRT管理页面中的 系统&gt;启动项&gt;本地启动脚本 中，添加下列指令即可sleep 120 &amp;&amp; sh /usr/bin/Xiaoyuanwang/campus_login.sh &gt;&gt; /tmp/campus_login.log 2&gt;&amp;1 &amp;此处默认开机后2分钟后再进行认证，如需修改，请手动将sleep 120处的120修改为相应的秒数。你也可以开启日志，方便除错，如果设备空间较小的话，则保持不变即可如果脚本运行时间过长或卡死，则为路由器性能问题，请酌情考虑是否要在路由器上使用此脚本如果遇到其他问题，复制相关报错到Ai进行解答，或许更方便</description>
+</item>
+<item rdf:about="../../../../archives/48.html">
+<title>在不支持UU加速器的小米路由器上安装UU加速器Openwrt版</title>
+<link>../../../../archives/48.html</link>
+<dc:date>2026-01-31T01:23:00+08:00</dc:date>
+<description>在此之前你需要知道的是，只有在打开ssh权限的小米路由器上才可以进行此操作。想要为您的小米路由器打开ssh权限，可以移步至恩山论坛。此文章以小米AX1800路由器1.0.399版本进行演示。获取SSH权限如您的AX1800固件低于1.0.399，可尝试使用以下教程进行更为方便快捷的SSH权限获取，或降级至低版本进行操作AX3600/AX1800/AX5/AC2100官方固件开启SSH方法而1.0.399在不降级的情况下，也有打开SSH权限的方式。可参考【教程】小米 AX3000/AX3600/AX9000/万兆路由器/AC2100/AC2350/AX1800/AX5400 开启SSH支持的设备以及固件版本如下小米万兆路由器: MiWiFi ROM 稳定版 1.0.53
+小米路由器 AC2100: MiWiFi ROM 稳定版 2.0.743
+小米路由器 AX1800: MiWiFi ROM 稳定版 1.0.399
+小米路由器 AX3000: MiWiFi ROM 稳定版 1.0.48 / 1.0.46
+小米 AIoT 物联路由器 AX3600: MiWiFi ROM 稳定版 1.1.21
+小米路由器 AX9000: MiWiFi ROM 稳定版 1.0.165
+小米 AIoT 物联路由器 AC2350: MiWiFi ROM 稳定版 1.3.8
+红米路由器 AX5400 电竞版: MiWiFi ROM 稳定版 1.0.95
+红米路由器 AX3000: MiWiFi ROM 稳定版 1.0.33原版教程已足够详细，这里不多赘述，此外你也可以使用XMiR-Patcher脚本快速获取SSH权限安装UU加速器OpenWrt版本首先使用SSH连接至您的路由器如果连接时提示Unable to negotiate with 192.168.31.1 port 22: no matching host key type found. Their offer: ssh-rsa则使用ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa root@192.168.31.1进行连接随后运行wget https://uurouter.gdl.netease.com/uuplugin-script/openwrt/install/v2/install.sh或者wget http://uurouter.gdl.netease.com/uuplugin-script/openwrt/install/v2/install.sh下载完成后执行/bin/sh install.sh openwrt $(uname -m)由于此型号版本的固件已安装kmod-tun和tun模块，所以此时打开uu主机加速器，绑定路由器即可看到安装成功如果你是更高版本的openwrt，使用uu加速器加速主机之后，主机完全无法上网，可以试试下面的步骤记录一个UU主机加速在openwrt上失效的问题</description>
+</item>
+<item rdf:about="../../../../archives/45.html">
+<title>用 UpDownTool 无损降级系统到 windows10 ltsc</title>
+<link>../../../../archives/45.html</link>
+<dc:date>2025-09-07T13:03:00+08:00</dc:date>
+<description>主播一直用的是Windows10专业版，眼瞅着微软要结束windows10的更新，在准备转战ltsc续命的时候发现了UpDownTool这个无损降级/转换版本的工具，所以试了一下，踩了不少坑。所以写出来给大家参考。点击下载UpDownTool准备事项UWP应用由于ltsc 并不内置uwp应用商店，且现有的uwp应用都会被移除，所以在开始之前你应该手动将现有的uwp应用程序备份然后删除。Windows10/11自带的图片和视频查看器也属于UWP应用，如果你正在使用，请先在默认程序中取消此应用的打开方式，临时切换到其他打开方式要不然你就会和我一样收获Microsoft WinRT Storage API打开方式，然后再也不能用这几个UWP应用打开了驱动清理为了避免驱动不兼容导致的蓝屏，推荐在降级之前使用DriverStoreExplorer对旧版驱动进行清理，如果你有安装Voicemeeter此类虚拟声卡/摄像头等软件，且安装过其提供的驱动，最好也先将其卸载。至少Voicemeeter是真的会蓝屏不知道是不是个体原因，我还遇到了N卡驱动导致蓝屏的情况，在刚开始安装时和安装结束后都会因为nvpcf.sys蓝屏所以如果你在安装时就因为这个驱动导致蓝屏回滚的话，请使用Display Driver Uninstaller（DDU）在安全模式下删除N卡驱动后（记得勾选阻止自动安装驱动），再进行降级。使用 UpDownTool 进行降级/版本更换在下载完iSO镜像后，使用管理员权限打开镜像内的downgrade.bat随后等待程序自行运行。此过程耗时较长，且电脑会自动重启，笔记本记得插好电源。如果不出意外的话，你应该会成功进入桌面。哇哦，我也蓝屏了倘若你也和我一样，不幸的蓝屏了。请一定要记住二维码右侧文字最下方stop code和What failed的内容。如果What failed是xxxx.sys这样以.sys结尾的文件名的话，请进入安全模式或PE系统，到C:\Windows\System32\drivers这个目录下手动删除对应的驱动文件。强烈建议删除前先在搜索引擎中搜索一下该驱动是干什么的，以免误伤关键驱动，导致系统进一步损坏后续操作此时你的系统应该成功变成Windows 10 IoT 企业版 LTSC。修改系统语言此时系统语言可能会变成英文，请打开Settings-Time and language-language，在右侧下拉选单中选择中文，如果下拉选单中没有中文选项，请点击下方add language添加中文。恢复UWP应用请先下载LTSC-Add-MicrosoftStore，解压后以管理员运行Add-Store.cmd即可。</description>
+</item>
+<item rdf:about="../../../../archives/41.html">
+<title>舞萌DX收藏品查询</title>
+<link>../../../../archives/41.html</link>
+<dc:date>2025-08-29T19:15:00+08:00</dc:date>
+<description>搓了一个舞萌DX收藏品查询的网站，或许能帮上什么忙https://sdgb.lemonno.xyz/</description>
+</item>
+<item rdf:about="../../../../archives/39.html">
+<title>宝塔开心版去广告</title>
+<link>../../../../archives/39.html</link>
+<dc:date>2025-08-29T14:17:00+08:00</dc:date>
+<description>水一篇blog吧宝塔开心版的广告放在了/www/server/panel/BTPanel/static/js/bt.js里面，打开js文件，把里面const config下的links改成下面的样子。  links: {
+    top: [
+    ],
+    left: [
+    ],
+    footer: [
+    ]
+  }然后保存再重启面板，下面的广告就没有了如果发现还是有广告，可以试试清楚浏览器缓存再试。当然你也可以选择更快速的方法，直接安装没有广告的开心版宝塔https://bt.sb/bbs/thread-25728-1-1.html</description>
+</item>
+<item rdf:about="../../../../archives/37.html">
+<title>小米电视4A Root并移除系统广告</title>
+<link>../../../../archives/37.html</link>
+<dc:date>2025-08-24T16:33:15+08:00</dc:date>
+<description>本教程仅在小米电视4A上尝试过，其他型号请自测在开始之前你需要注意的事项此操作会导致您电视无法通过其他智能家居局域网内唤醒和关机有可能会导致电视无法正常启动您将会丢失所有的数据电视的部分功能（如投屏）会遭到破坏准备工作一个容量最好不少于8G的U盘一台配置有adb环境的电脑你的电视鼠标降级系统首先你需要保证你的电视处于android版本6.0.1，部分机型处于6.0.1版本也无法进入TWRP，所以需要降级。小米电视降级包 提取码: 79cr如何选择降级包？在分享目录中的“供参考.png”中有说明如果你的电视型号（可在/system/build.prop中的ro.product.name直接查看代号）为MiTV4A，则对应的的、机型代号为matrix，下载update-matrix内的zip压缩包即可。如果你的电视型号为MiTV4-ANSM0,则还需去确认/system/build.prop中ro.mitv.product.platformid项的值在降级之前，请将U盘格式化并将分区设置为FAT32格式，并将zip压缩包的内容解压放至U盘根目录。（不要重命名）随后将电视关机，最好再将电源拔出，保证电视完全关机，然后在关机状态下插入U盘和电源，再开机。此时电视应该会自动进行降级操作如果你的电视没有出现升级界面，而是直接进入了系统，请进行下面的操作蓝牙遥控器关机状态下长按遥控器上的“确认”和“返回”键，再使用电视的开机按键（一般位于电视小米LOGO下方）开机，直到升级界面出现红外遥控器关机状态下长按遥控器上的“主页”和“菜单”键，再使用电视的开机按键（一般位于电视小米LOGO下方）开机，直到升级界面出现等到进度条走完，并进入系统页面时，则降级成功降级过程中请勿拔掉u盘或断电进入TWRP获取Root权限首先请下载TWRP文件MiTV-TWRP（4PDA论坛）或者百度云 提取码: pk21下载论坛中的三个TWRP文件备用将电脑和电视连接同一网络，并且在电视中打开设置-关于-产品型号，连按五次确认键打开开发者模式，并在网络信息中，记下电视IP地址。然后回到设置页面，点击账户与安全，选择开启ADB调试在电脑中的cmd或powershell使用adb connect 192.168.xxx.xxx（请将IP地址更换为电视的IP地址）此时电视会提示是否允许USB调试，允许即可如果电脑提示connected to xxxx：5555则为连接成功再次拿出更新系统的u盘，连接至电脑，将TWRP-01解压至u盘根目录再将magisk.zip同样放入U盘，然后插入电视。电脑执行adb reboot update随后电视会重启，重启后会进入TWRP，如未进入TWRP，则将TWRP-02或03解压至U盘并且重复上述操作如果成功进入TWRP，请使用鼠标连接电视，进行下面的操作首先在Mount里勾选system挂载分区，再点击Install，找到U盘根目录，点击你准备的magisk.zip进行刷入即可，完成后即可重启电视获取Root权限并删除广告此时回到电视系统，下载Magisk主程序和MiProjA1-Tools（如提示404请先登入论坛后再试）再将这两个apk文件放入u盘，插入电视进行安装安装完成后打开magisk确认是否正常安装并且获得root权限，随后打开MiProjA1-Tools，此时会弹出授权root权限的窗口，允许即可。在进行下面步骤之前请先确定电视上已经安装第三方桌面，如emotn否则电视将无法正常使用随后在MiProjA1中找到“冻结系统应用”（可能是英文），等待操作完成即可此时你电视上的广告程序将会被冻结，开机将不再出现广告其他的事项在MiProjA1还有其他功能可以自行探索，如安装Google套件安装Magisk后开机速度会变慢，以及magisk中尽量不要安装模块，可能会导致电视无法记住WIFI密码</description>
+</item>
+</rdf:RDF>

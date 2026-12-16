@@ -1,0 +1,1248 @@
+
+
+
+<!DOCTYPE HTML>
+<html class="small-scroll-bar no-js bg" lang="zh-cmn-Hans">
+<head>
+<script src="../../_net/boot.js" data-net-boot="1"></script>
+    <script>
+        (function () {
+            var key = 'handsome_theme_preference';
+            var preference = 'auto';
+            try {
+                var saved = window.localStorage.getItem(key);
+                if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+                    preference = saved;
+                }
+            } catch (e) {}
+
+            var dark = preference === 'dark' ||
+                (preference === 'auto' && window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches);
+            var root = document.documentElement;
+            if (dark) {
+                root.classList.add('theme-dark');
+            } else {
+                root.classList.remove('theme-dark');
+            }
+            root.style.colorScheme = dark ? 'dark' : 'light';
+            root.setAttribute('data-theme-preference', preference);
+            window.handsomeThemePreference = preference;
+        }());
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="UTF-8">
+    <!--IE 8浏览器的页面渲染方式-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+    <!--默认使用极速内核：针对国内浏览器产商-->
+    <meta name="renderer" content="webkit">
+    <!--chrome Android 地址栏颜色-->
+    <meta name="theme-color" content="#FFF0F5"/>
+<!--    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">-->
+<!--    <meta name="mobile-web-app-capable" content="yes">-->
+<!--    <meta name="apple-mobile-web-app-capable" content="yes">-->
+<!--    <meta name="apple-mobile-web-app-status-bar-style" content="default">-->
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+
+    
+    <title>标签 小票机 下的文章 - 深夜不开门的深夜食堂</title>
+            <link rel="icon" type="image/ico" href="../../favicon.png">
+        <link rel="pingback" href="../..#/index.html" />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="../..#/index.html?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="../..#/index.html?wlw" />
+<link rel="alternate" type="application/rss+xml" title="小票机 &raquo; 深夜不开门的深夜食堂 &raquo; RSS 2.0" href="../../feed/tag/小票机/index.xml" />
+<link rel="alternate" type="application/rdf+xml" title="小票机 &raquo; 深夜不开门的深夜食堂 &raquo; RSS 1.0" href="../../feed/rss/tag/小票机/index.xml" />
+<link rel="alternate" type="application/atom+xml" title="小票机 &raquo; 深夜不开门的深夜食堂 &raquo; ATOM 1.0" href="../../feed/atom/tag/小票机/index.xml" />
+<meta name="keywords" content="小票机" />
+<meta name="generator" content="Typecho 1.3.0" />
+<meta name="template" content="handsome" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="index.html" />
+<meta name="twitter:title" property="og:title" itemprop="name" content="小票机" />
+<meta name="twitter:description" property="og:description" itemprop="description" content="沦陷于深渊，也终能找到希望" />
+<meta property="og:site_name" content="深夜不开门的深夜食堂" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:domain" content="../../index.html" />
+
+
+    
+    <script type="text/javascript">
+
+        window['LocalConst'] = {
+            //base
+            BASE_SCRIPT_URL: '../../usr/themes/handsome/index.html',
+            BLOG_URL: '../../index.html',
+            BLOG_URL_N: '../../index.html',
+            STATIC_PATH: '../../usr/themes/handsome/assets/index.html',
+            BLOG_URL_PHP: '../../index.html',
+            VDITOR_CDN: 'https://cdn.jsdelivr.net/npm/vditor@3.9.4',
+            ECHART_CDN: 'https://cdnjs.cloudflare.com/ajax/libs/echarts/4.5.0',
+            HIGHLIGHT_CDN: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.3',
+
+            MATHJAX_SVG_CDN: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js',
+            THEME_VERSION: '10.1.020250302301',
+            THEME_VERSION_PRO: '10.1.0',
+            DEBUG_MODE: '0',
+
+            //comment
+            COMMENT_NAME_INFO: '必须填写昵称或姓名',
+            COMMENT_EMAIL_INFO: '必须填写电子邮箱地址',
+            COMMENT_URL_INFO: '必须填写网站或者博客地址',
+            COMMENT_EMAIL_LEGAL_INFO: '邮箱地址不合法',
+            COMMENT_URL_LEGAL_INFO: '网站或者博客地址不合法',
+            COMMENT_CONTENT_INFO: '必须填写评论内容',
+            COMMENT_SUBMIT_ERROR: '提交失败，请重试！',
+            COMMENT_CONTENT_LEGAL_INFO: '无法获取当前评论(评论已复制到剪切板)，可能原因如下：',
+            COMMENT_NOT_IN_FIRST_PAGE:'尝试请前往评论第一页查看',
+            COMMENT_NOT_BELONG_CURRENT_TAG:'当前评论不属于该标签，请关闭标签筛选后查看',
+            COMMENT_NO_EMAIL:'如果没有填写邮箱则进入审核队列',
+            COMMENT_PAGE_CACHED:'页面如果被缓存无法显示最新评论',
+            COMMENT_BLOCKED:'评论可能被拦截且无反馈信息',
+            COMMENT_AJAX_ERROR:'评论请求失败',
+            COMMENT_TITLE: '评论通知',
+            STAR_SUCCESS:'点赞成功',
+            STAR_REPEAT:'您已点赞',
+            STAR_ERROR_NETWORK:'点赞请求失败',
+            STAR_ERROR_CODE:'点赞返回未知错误码',
+            COOKIE_PREFIX: '07daeaaea8db24bbe5b108363bde8a26',
+            COOKIE_PATH: '/',
+
+            //login
+            LOGIN_TITLE: '登录通知',
+            REGISTER_TITLE: '注册通知',
+            LOGIN_USERNAME_INFO: '必须填写用户名',
+            LOGIN_PASSWORD_INFO: '请填写密码',
+            REGISTER_MAIL_INFO: '请填写邮箱地址',
+            LOGIN_SUBMIT_ERROR: '登录失败，请重新登录',
+            REGISTER_SUBMIT_ERROR: '注册失败，请稍后重试',
+            LOGIN_SUBMIT_INFO: '用户名或者密码错误，请重试',
+            LOGIN_SUBMIT_SUCCESS: '登录成功',
+            REGISTER_SUBMIT_SUCCESS: '注册成功，您的密码是：',
+            CLICK_TO_REFRESH: '点击以刷新页面',
+            PASSWORD_CHANGE_TIP: '初始密码仅显示一次，可在管理后台修改密码',
+            LOGOUT_SUCCESS_REFRESH: '退出成功，正在刷新当前页面',
+
+            LOGOUT_ERROR: '退出失败，请重试',
+            LOGOUT_SUCCESS: '退出成功',
+            SUBMIT_PASSWORD_INFO: '密码错误，请重试',
+            SUBMIT_TIME_MACHINE:'发表新鲜事',
+            REPLY_TIME_MACHINE:'回应',
+
+            //comment
+            ChANGYAN_APP_KEY: '',
+            CHANGYAN_CONF: '',
+
+            COMMENT_SYSTEM: '0',
+            COMMENT_SYSTEM_ROOT: '0',
+            COMMENT_SYSTEM_CHANGYAN: '1',
+            COMMENT_SYSTEM_OTHERS: '2',
+            EMOJI: '表情',
+            COMMENT_NEED_EMAIL: '1',
+            COMMENT_NEED_URL: '',
+            COMMENT_REJECT_PLACEHOLDER: '居然什么也不说，哼',
+            COMMENT_PLACEHOLDER: '说点什么吧……',
+
+            //pjax
+            IS_PJAX: '',
+            IS_PAJX_COMMENT: '1',
+            PJAX_ANIMATE: 'default',
+            PJAX_TO_TOP: 'auto',
+            TO_TOP_SPEED: '100',
+
+
+            USER_COMPLETED: {"data":""},
+            VDITOR_COMPLETED: {"data":""},
+
+            //ui
+            OPERATION_NOTICE: '操作通知',
+            SCREENSHOT_BEGIN: '正在生成当前页面截图……',
+            SCREENSHOT_NOTICE: '点击顶部下载按钮保存当前卡片',
+            SCREENSHORT_ERROR: '由于图片跨域原因导致截图失败',
+            SCREENSHORT_SUCCESS: '截图成功',
+
+            //music
+            MUSIC_NOTICE: '播放通知',
+            MUSIC_FAILE: '当前音乐地址无效，自动为您播放下一首',
+            MUSIC_FAILE_END: '当前音乐地址无效',
+            MUSIC_LIST_SUCCESS: '歌单歌曲加载成功',
+            MUSIC_AUTO_PLAY_NOTICE:"即将自动播放，点击<a class='stopMusic'>停止播放</a>",
+            MUSIC_API: '../../action/handsome-meting-api/index.html',
+            MUSIC_API_PARSE: '../../action/handsome-meting-api/index.html',
+
+            //tag
+            EDIT:'编辑',
+            DELETE:'删除',
+            OPERATION_CONFIRMED:'确认',
+            OPERATION_CANCELED:'取消',
+
+            TAG_EDIT_TITLE: '编辑提示',
+            TAG_EDIT_DESC: '请输入修改后的标签名称（如果输入标签名称已存在，则会合并这两个标签）：',
+            TAG_DELETE_TITLE: '删除提示',
+            TAG_DELETE_DESC: '确认要删除该标签吗，删除该标签的同时会删除与该标签绑定的评论列表',
+
+            CROSS_DELETE_DESC:'确认删除该条时光机吗？将无法恢复',
+
+
+            //option
+            TOC_TITLE: '文章目录',
+            HEADER_FIX: '固定头部',
+            ASIDE_FIX: '固定导航',
+            ASIDE_FOLDED: '折叠导航',
+            ASIDE_DOCK: '置顶导航',
+            CONTAINER_BOX: '盒子模型',
+            DARK_MODE: '深色模式',
+            DARK_MODE_AUTO: '深色模式（自动）',
+            DARK_MODE_FIXED: '深色模式（固定）',
+            EDITOR_CHOICE: 'origin',
+            NO_LINK_ICO:'',
+            NO_SHOW_RIGHT_SIDE_IN_POST: '',
+
+            CDN_NAME: '',
+            LAZY_LOAD: '',
+            PAGE_ANIMATE: '1',
+            THEME_COLOR: '19',
+            THEME_COLOR_EDIT: 'white-white-white',
+            THEME_HEADER_FIX: '1',
+            THEME_ASIDE_FIX: '1',
+            THEME_ASIDE_FOLDED: '',
+            THEME_ASIDE_DOCK: '',
+            THEME_CONTAINER_BOX: '1',
+            THEME_HIGHLIGHT_CODE: '1',
+            THEME_TOC: '1',
+            THEME_DARK_MODE: 'auto',
+
+            THEME_DARK_MODE_VALUE: 'auto',
+            SHOW_SETTING_BUTTON: '1',
+
+            THEME_DARK_HOUR: '18',
+            THEME_LIGHT_HOUR: '6',
+            THUMB_STYLE: 'normal',
+            AUTO_READ_MODE: '',
+            SHOW_LYRIC:'',
+            AUTO_SHOW_LYRIC:'1',
+            //代码高亮
+            CODE_STYLE_LIGHT: 'mac_light',
+            CODE_STYLE_DARK: 'mac_dark',
+            THEME_POST_CONTENT:'2',
+            //other
+            OFF_SCROLL_HEIGHT: '55',
+            SHOW_IMAGE_ALT: '1',
+            USER_LOGIN: '',
+            USE_CACHE: '1',
+            POST_SPEECH: '1',
+            POST_MATHJAX: '',
+            SHOW_FOOTER:'1',
+            IS_TRANSPARENT:'',
+            LOADING_IMG:'',
+            PLUGIN_READY:'1',
+            EXPERT_ERROR: '',
+            PLUGIN_URL:'../../usr/plugins/index.html',
+            FIRST_SCREEN_ANIMATE:'',
+            RENDER_LANG:'zh_CN',
+            SERVICE_WORKER_INSTALLED:false,
+            CLOSE_LEFT_RESIZE:'',
+            CLOSE_RIGHT_RESIZE:'',
+            CALENDAR_GITHUB:'',
+            LATEST_POST_TIME:'1795940509',
+            LATEST_TIME_COMMENT_TIME:'1796798457',
+            LEFT_LOCATION: '1',
+
+            INPUT_NEW_TAG:'输入结束后加空格创建新标签'
+        };
+
+        function clearCache(needRefresh = false) {
+            window.caches && caches.keys && caches.keys().then(function (keys) {
+                keys.forEach(function (key) {
+                    console.log("delete cache",key);
+                    caches.delete(key);
+                    if (needRefresh){
+                        window.location.reload();
+                    }
+                });
+            });
+        }
+
+        function unregisterSW() {
+            navigator.serviceWorker.getRegistrations()
+                .then(function (registrations) {
+                    for (var index in registrations) {
+                        // 清除缓存
+                        registrations[index].unregister();
+                    }
+                });
+        }
+
+        function registerSW() {
+            navigator.serviceWorker.register(LocalConst.BLOG_URL + 'sw.min.js?v=10.1.020250302301')
+                .then(function (reg) {
+                    if (reg.active){
+                        LocalConst.SERVICE_WORKER_INSTALLED = true;
+                    }
+                }).catch(function (error) {
+                console.log('cache failed with ' + error); // registration failed
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+            if (LocalConst.USE_CACHE && !isSafari) {//safari的sw兼容性较差目前关闭
+                registerSW();
+            } else {
+                unregisterSW();
+                clearCache();
+            }
+        }
+    </script>
+
+    <!-- 第三方CDN加载CSS -->
+    <link href="../../usr/themes/handsome/assets/libs/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- 本地css静态资源 -->
+
+        <link rel="stylesheet" href="../../usr/themes/handsome/assets/css/origin/function.min.css?v=10.1.020250302301-2" type="text/css"/>
+    <link rel="stylesheet"
+          href="../../usr/themes/handsome/assets/css/handsome.min.css?v=10.1.020250302301-motion3"
+          type="text/css"/>
+    <link rel="stylesheet" type="text/css"
+          href="../../usr/themes/handsome/assets/css/features/theme.min.css?v=10.1.020250302301">
+    <link id="theme_dark_css" rel="stylesheet" type="text/css"
+          href="../../usr/themes/handsome/assets/css/features/dark.min.css?v=10.1.020250302301">
+
+    
+    <!--主题组件css文件加载-->
+    
+    <!--引入英文字体文件-->
+            <link rel="stylesheet" href="../../usr/themes/handsome/assets/css/features/font.min.css?v=10.1.020250302301" type="text/css"/>
+    
+    <style type="text/css">
+        
+        html.bg {
+        background: url(../../usr/themes/handsome/Background.jpg) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+        .cool-transparent .off-screen+#content {
+        background: url(../../usr/themes/handsome/Background.jpg) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+@media (max-width:767px){
+    html.bg {
+        background: url(#EFEFEF) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+        .cool-transparent .off-screen+#content {
+        background: url(#EFEFEF) center center no-repeat no-repeat fixed #6A6B6F;background-size: cover;
+        }
+}
+    </style>
+
+    <link rel="stylesheet"
+          href="../../usr/themes/handsome/assets/css/features/wide-layout.css?v=10.1.020250302301-5"
+          type="text/css"/>
+    <link rel="stylesheet"
+          href="../../usr/themes/handsome/assets/css/cyberpunk.min.css?v=10.1.020250302301-77"
+          type="text/css"/>
+
+    <!--全站jquery-->
+    <script src="../../usr/themes/handsome/assets/libs/jquery/jquery.min.js"></script>
+    <script>
+        if (LocalConst.USE_CACHE && !window.jQuery){
+            console.log("jQuery is Bad",document.cookie.indexOf("error_cache_refresh"));
+            if (document.cookie && document.cookie.indexOf("error_cache_refresh")===-1){//半个小时内没有刷新过
+                console.log("jQuery is Bad，we need clear cache,retry refresh");
+                document.cookie = "error_cache_refresh=1;max-age=1800;path=/";
+                clearCache(true);
+                if ('serviceWorker' in navigator) {
+                    //todo 尝试注销sw后再启用sw
+                }
+            }
+        }
+    </script>
+    <!--网站统计代码-->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "深夜不开门的深夜食堂",
+  "alternateName": "",
+  "url": "../../index.html"
+}
+</script>
+
+
+
+</head>
+
+<body id="body" class="fix-padding skt-loading">
+
+    <!-- aside -->
+      
+    <div id="alllayout" class="app app-aside-fix container app-header-fixed ">  <!-- headnav -->
+  <header id="header" class="app-header navbar box-shadow-bottom-lg fix-padding" role="menu">
+    <!-- navbar header（交集处） -->
+    <div id="header_left" class="text-ellipsis navbar-header bg-white">
+    <button type="button" class="pull-right visible-xs" ui-toggle-class="show animated animated-lento fadeIn" target=".navbar-collapse"
+            aria-label="打开搜索" title="打开搜索">
+        <span class="menu-icons"><i data-feather="search"></i></span>
+    </button>
+    <button type="button" class="cyber-theme-toggle cyber-theme-toggle-mobile pull-right visible-xs"
+            data-theme-toggle aria-label="主题模式：自动跟随系统" title="主题模式：自动跟随系统">
+        <span class="menu-icons"><i data-feather="monitor"></i></span>
+    </button>
+    <button type="button" class="pull-left visible-xs" ui-toggle-class="off-screen animated" target=".app-aside" ui-scroll="app"
+            aria-label="打开侧边栏" title="打开侧边栏">
+        <span class="menu-icons"><i data-feather="menu"></i></span>
+    </button>
+    <!-- brand -->
+    <a href="../../index.html" class="navbar-brand text-lt">
+                <span class="hidden-folded m-l-xs cyber-brand-text"><span class="cyber-brand-char">深</span><span class="cyber-brand-char">夜</span><span class="cyber-brand-char">不</span><span class="cyber-brand-char">开</span><span class="cyber-brand-char">门</span><span class="cyber-brand-char">的</span><span class="cyber-brand-char">深</span><span class="cyber-brand-char">夜</span><span class="cyber-brand-char">食</span><span class="cyber-brand-char">堂</span></span>
+    </a>
+    <!-- / brand -->
+    </div>
+    <!-- / navbar header -->
+
+    <!-- navbar collapse（顶部导航栏） -->
+    <div id="header_right" class="collapse pos-rlt navbar-collapse bg-white">
+    <!-- statitic info-->
+        <ul class="nav navbar-nav hidden-sm">
+        <li class="dropdown pos-stc">
+            <a id="statistic_pane" data-status="false" href="#" data-toggle="dropdown" class="dropdown-toggle feathericons dropdown-toggle"
+               aria-expanded="false">
+                <i data-feather="pie-chart"></i>
+                <span class="caret"></span>
+            </a>
+            <div class="dropdown-menu wrapper w-full bg-white">
+                <div class="row">
+                    <div class="col-sm-8 b-l b-light">
+                        <div class="m-l-xs m-t-xs  font-bold">动态日历                        </div>
+                        <div class="text-muted m-l-xs " style="font-size: 12px">统计近10个月的博主文章和评论数目</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="post-calendar" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">分类雷达图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="category-radar" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">发布统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="posts-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">分类统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="categories-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 b-l b-light">
+                        <div class="m-l-xs m-t-xs m-b-sm font-bold">标签统计图</div>
+                        <div class="text-center">
+                            <nav class="loading-echart text-center m-t-lg m-b-lg">
+                                <p class="infinite-scroll-request"><i class="animate-spin fontello fontello-refresh"></i>Loading...</p>
+                            </nav>
+                            <div id="tags-chart" class="top-echart hide"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+    
+    <!-- search form -->
+
+    <form id="searchform1" class="searchform navbar-form navbar-form-sm navbar-left shift" method="post"
+          role="search">
+        <div class="form-group">
+            <div class="input-group rounded bg-white-pure box-shadow-wrap-normal">
+                <input  autocomplete="off" id="search_input" type="search" name="s" class="transparent rounded form-control input-sm no-borders padder" required placeholder="搜索（Ctrl + K）">
+                <!--搜索提示-->
+                <ul id="search_tips_drop" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu hide" style="display:
+                 block;top:
+                30px; left: 0px;">
+                </ul>
+                <span id="search_submit" class="transparent input-group-btn">
+                  <button  type="submit" class="transparent btn btn-sm">
+                      <span class="feathericons icon-search"><i data-feather="search"></i></span>
+                      <span class="feathericons animate-spin  hide spin-search"><i
+                                  data-feather="loader"></i></span>
+                  </button>
+              </span>
+            </div>
+            <a href="#search_modal" class="btn btn-sm btn-icon open_search_modal_mobile" data-toggle="modal"
+               aria-label="在弹窗中搜索" title="在弹窗中搜索"><i data-feather="external-link"></i></a>
+        </div>
+    </form>
+    <a href="" style="display: none" id="searchUrl"></a>
+    <!-- / search form -->
+        <ul class="nav navbar-nav navbar-right">
+                <li class="hidden-xs cyber-search-item">
+            <button type="button" class="cyber-search-trigger feathericons" aria-label="打开搜索" title="打开搜索">
+                <i data-feather="search"></i>
+            </button>
+        </li>
+        <li class="dropdown hidden-xs cyber-theme-dropdown">
+            <a href="#" class="cyber-theme-toggle feathericons dropdown-toggle"
+               data-toggle="dropdown" data-theme-menu-trigger aria-haspopup="true" aria-expanded="false"
+               aria-label="主题模式：自动跟随系统" title="主题模式：自动跟随系统">
+                <span data-theme-icon><i data-feather="monitor"></i></span>
+            </a>
+            <ul class="dropdown-menu cyber-theme-menu cyber-dropdown-enter" role="menu">
+                <li data-theme-option="auto" class="active">
+                    <a href="#" role="menuitemradio" aria-checked="true">
+                        <i data-feather="monitor"></i><span>自动跟随系统</span>
+                    </a>
+                </li>
+                <li data-theme-option="light">
+                    <a href="#" role="menuitemradio" aria-checked="false">
+                        <i data-feather="sun"></i><span>浅色模式</span>
+                    </a>
+                </li>
+                <li data-theme-option="dark">
+                    <a href="#" role="menuitemradio" aria-checked="false">
+                        <i data-feather="moon"></i><span>深色模式</span>
+                    </a>
+                </li>
+            </ul>
+        </li>
+                            <!--闲言碎语-->
+            <li class="dropdown">
+                <a href="#" data-toggle="dropdown" class="feathericons dropdown-toggle">
+                    <i data-feather="twitch"></i>
+                    <span class="visible-xs-inline">
+              时光机              </span>
+                    <span class="badge badge-sm up bg-danger pull-right-xs notify_talk">新</span>
+                </a>
+                <!-- dropdown -->
+                <div id="small-talk" class="dropdown-menu w-xl animated fadeInUp">
+                    <div class="panel bg-white">
+                        <div class="panel-heading b-light bg-white">
+                            <strong>
+                                <span class="nav-icon"><i data-feather="instagram"></i></span>
+                                时光机                            </strong>
+                        </div>
+                        <div class="list-group" id="smallRecording">
+                                                    </div>
+                    </div>
+                </div>
+            </li>
+            <!--/闲言碎语-->
+                            <!--登录管理-->
+            <li class="dropdown" id="easyLogin">
+                <a onclick="return false" data-toggle="dropdown" class="dropdown-toggle clear" data-toggle="dropdown">
+                                            <span class="feathericons"><i data-feather="key"></i></span>
+                                        <b class="caret"></b><!--下三角符号-->
+                </a>
+                <!-- dropdown(已经登录) -->
+                                    <div class="dropdown-menu w-lg wrapper bg-white cyber-dropdown-enter" aria-labelledby="navbar-login-dropdown" id="user_panel">
+
+                        <div class="tab-container post_tab" data-stopPropagation="true">
+                            
+                            <div class="tab-content no-border">
+                                <div role="tabpanel" id="login_container" class="tab-pane fade active in">
+                                    <form id="login_form" action="../../index.php/action/login/index.html" method="post">
+                                        <div class="form-group">
+                                            <label for="navbar-login-user">用户名</label>
+                                            <input type="text" name="name" id="navbar-login-user" class="form-control" placeholder="用户名或电子邮箱"></div>
+                                        <div class="form-group">
+                                            <label for="navbar-login-password">密码</label>
+                                            <input autocomplete type="password" name="password" id="navbar-login-password"
+                                                   class="form-control" placeholder="密码"></div>
+                                        <button style="width: 100%" type="submit"  class="user_op_submit btn-rounded box-shadow-wrap-lg btn-gd-primary padder-lg">
+                                            <span>登录</span>
+                                            <span class="text-active">登录中...</span>
+                                            <i class="animate-spin  fontello fontello-spinner hide"></i>
+                                        </button>
+
+                                        <input type="hidden" name="referer" value="../../index.html"></form>
+                                </div>
+
+                                                            </div>
+                        </div>
+                    </div>
+                            </li>
+            <!--/登录管理-->
+            </ul>
+    </div>
+    <!-- / navbar collapse -->
+</header>
+  <div id="search_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="search_modal_title" aria-describedby="search_modal_status">
+   <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content box-shadow-wrap-lg">
+     <div class="modal-header">
+        <div class="search-modal-heading">
+            <div id="search_modal_title" class="search-modal-kicker">SEARCH / ARCHIVE</div>
+            <button type="button" class="close" data-dismiss="modal" aria-label="关闭搜索"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <form id="search_modal_form" class="form-group" role="search">
+            <div class="input-group box-shadow-wrap-normal slight-border">
+                <input autocomplete="off" id="search_modal_input" type="search" name="s" class="transparent form-control input-sm padder" required placeholder="输入关键词搜索…" aria-controls="search_modal_list time_search_modal_list">
+                <!--搜索提示-->
+                <span id="search_modal_submit" class="transparent input-group-btn">
+                  <button type="submit" class="transparent btn btn-sm" aria-label="提交搜索">
+                      <span class="feathericons icon-search"><i data-feather="search"></i></span>
+                      <span class="feathericons animate-spin hide spin-search"><i data-feather="loader"></i></span>
+                  </button>
+                </span>
+            </div>
+        </form>
+        <div id="search_modal_status" class="search-modal-status" role="status" aria-live="polite"></div>
+     </div> 
+     <div class="modal-body"> 
+      <div class="tab-container post_tab"> 
+       <ul class="nav no-padder b-b scroll-hide" role="tablist"> 
+        <li class="nav-item active" role="presentation"><a id="search_modal_tab_posts" class="nav-link active" style="" data-toggle="tab" role="tab" data-target="#post_search_content" aria-controls="post_search_content" aria-selected="true" tabindex="0">文章</a></li> 
+        <li class="nav-item " role="presentation"><a id="search_modal_tab_time" class="nav-link " style="" data-toggle="tab" role="tab" data-target="#time_search_content" aria-controls="time_search_content" aria-selected="false" tabindex="0">时光机</a></li> 
+       </ul> 
+       <div class="tab-content no-border no-padder">
+       <div role="tabpanel" id="post_search_content" class="tab-pane fade active in" aria-labelledby="search_modal_tab_posts" tabindex="0">
+       <ul id="search_modal_list" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu">
+                </ul>
+        </div>
+        
+        
+       <div role="tabpanel" id="time_search_content" class="tab-pane fade" aria-labelledby="search_modal_tab_time" tabindex="0">
+       <ul id="time_search_modal_list" class="search_modal_list overflow-y-auto small-scroll-bar dropdown-menu">
+                </ul>
+        </div>
+                
+       </div>
+       <!--tab-content--> 
+      </div> 
+      <!--tab-container-->
+     </div> 
+     <!--modal-body--> 
+    </div>
+    <!--modal-content--> 
+   </div>
+   <!--modal-dialog--> 
+  </div>
+  <!--modal-->  <!-- / headnav -->
+
+  <!--选择侧边栏的颜色-->
+  <aside id="aside" class="gpu-speed app-aside hidden-xs bg-white">  <!--<aside>-->
+        <div class="aside-wrap" layout="column">
+          <!-- user：放在 navi-wrap（滚动层）之外。aside-wrap 是 flex column，
+               头像名片固定在顶部，下方导航在 navi-wrap 自己的层里滚动 -->
+          <div class="clearfix hidden-xs text-center hide  show" id="aside-user">
+            <div class="dropdown wrapper m-t-sm ">
+                <div ui-nav>
+                    <span class="thumb-lg w-auto-folded avatar  ">
+                                                <a href="../../start-page.html" no-pjax data-no-instant>
+                            <img src="https://secure.gravatar.com/avatar/4def66041e55b5dbc57b2af220c6d9d4?s=220&amp;r=X&amp;d=mm" class="img-full img-circle">
+                        </a>
+                        
+                      <i class="md b-white bottom hide" id="auto_status" data-toggle="tooltip" data-placement="left"
+                           title=""></i>
+                                      </span>
+                </div>
+                              <a href="#" data-toggle="dropdown" class="dropdown-toggle hidden-folded  ">
+                <span class="clear">
+                  <span class="block">
+                    <strong class="font-bold text-lt">柠檬</strong>
+                    <b class="caret"></b>
+                  </span>
+                  <span class="text-muted text-xs block">无限摸鱼</span>
+                </span>
+              </a>
+              <!-- dropdown -->
+              <ul class="dropdown-menu animated fadeIn w hidden-folded no-padder">
+                <li class="wrapper b-b m-b-sm bg-info m-n">
+                  <span class="arrow top hidden-folded arrow-info"></span>
+                  <div>
+                                                <p>晚上好，注意早点休息</p>
+                                  </div>
+                  <div class="progress progress-xs m-b-none dker">
+                    <div class="progress-bar bg-white" data-toggle="tooltip" data-original-title="时间已经度过8.33%" style="width: 8.33%"></div>
+                  </div>
+                </li>
+              </ul>
+              <!-- / dropdown -->
+                            </div>
+          </div>
+          <!-- / user -->
+
+        <div class="navi-wrap scroll-y scroll-hide" flex>
+          <!-- nav -->
+          <nav ui-nav class="navi clearfix">
+            <ul class="nav">
+             <!--index-->
+                <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+<!--                <span>--><!--</span>-->
+              </li>
+                                          <!--主页-->
+              <li>
+                <a href="../../index.html" class="auto">
+                    <span class="nav-icon"><i data-feather="home"></i></span>
+                    <span>首页</span>
+                </a>
+              </li>
+              <!-- /主页 -->
+                            <li> <a target="_self" href="" 
+class ="auto"><span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span><span class="nav-icon" ><i data-feather="tool"></i></span><span >小站的其他工具</span></a><ul class="nav nav-sub dk"><li> <a target="_self" href="https://realcugan.lemonno.xyz/" 
+class ="auto"><span class="nav-icon" ><i data-feather="cpu"></i></span><span >动漫图片超分辨率</span></a></li></ul></li>                              <li class="line dk"></li>
+			<!--Components-->
+              <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+<!--                <span>--><!--</span>-->
+              </li>
+              <!--分类category-->
+                              <li >
+                <a class="auto">
+                  <span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span>
+<!--                  <i class="glyphicon glyphicon-th"></i>-->
+                    <span class="nav-icon"><i data-feather="grid"></i></span>
+
+                    <span>分类</span>
+                </a>
+                <ul class="nav nav-sub dk">
+<!--                  <li class="nav-sub-header">-->
+<!--                    <a>-->
+<!--                      <span>--><!--</span>-->
+<!--                    </a>-->
+<!--                  </li>-->
+                  <!--循环输出分类-->
+
+                    <li class="category-level-0 category-parent"><a  href="../../category/default/index.html"><b class="badge pull-right">18</b>默认分类</a></li>
+                    <!--/循环输出分类-->
+
+                </ul>
+              </li>
+                                    <!--独立页面pages-->
+              <li>
+                <a class="auto">
+                  <span class="pull-right text-muted">
+                    <i class="fontello icon-fw fontello-angle-right text"></i>
+                    <i class="fontello icon-fw fontello-angle-down text-active"></i>
+                  </span>
+                    <span class="nav-icon"><i data-feather="file"></i></span>
+                  <span>页面</span>
+                </a>
+                <ul class="nav nav-sub dk">
+<!--                  <li class="nav-sub-header">-->
+<!--                    <a data-no-instant>-->
+<!--                      <span>--><!--</span>-->
+<!--                    </a>-->
+<!--                  </li>-->
+                    <!--这个字段不会被显示出来-->
+                  <!--循环输出独立页面-->
+                                                                                   <li><a href="../../start-page.html" no-pjax data-no-instant><span>关于</span></a></li>
+                                                                 <li><a href="../../cross.html"><span>时光机</span></a></li>
+                                                                 <li><a href="../../friends.html" no-pjax data-no-instant><span>友情链接</span></a></li>
+                                   </ul>
+              </li>
+                                                    <!--友情链接：直接进入星际友链页面（阿卡宇宙）-->
+                              <li>
+                <a href="../../friends.html" no-pjax data-no-instant>
+                    <span class="nav-icon"><i data-feather="globe"></i></span>
+                  <span>友链</span>
+                </a>
+              </li>
+                                                </ul>
+          </nav>
+          <!-- nav -->
+        </div>
+          <!--end of .navi-wrap-->
+            <!--left_footer-->
+                            <div id="left_footer" class="social_icon box-shadow-wrap-normal aside-items b-normal nav-xs lt">
+                    <a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="评论RSS订阅"
+                           target="_blank"  href="../../feed/index.xml" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="message-square"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="文章RSS订阅"
+                           target="_blank"  href="../../feed/index.xml" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="rss"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="舞萌DX — 收藏品查询"
+                           target="_self"  href="https://sdgb.lemonno.xyz/" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="smile"></i></span>
+                        </a><a data-container="body" data-toggle="tooltip" data-placement="top" data-original-title="我的Github"
+                           target="_self"  href="https://github.com/lemonno2333" class="aside-item btn btn-sm  btn-icon">
+                            <span class="left-bottom-icons block"><i data-feather="github"></i></span>
+                        </a>                </div>
+                  </div><!--.aside-wrap-->
+  </aside>
+<!-- content -->
+<div id="content" class="app-content">
+    <div class="resize-pane">
+        <div id="trigger_left_content" class="trigger_content"><div class="trigger_drag_content"></div></div>
+        <div id="trigger_left_button" data-placement="right" data-toggle="tooltip" data-original-title="点击展开左侧边栏" class="normal-widget resize-pane-trigger box-shadow-wrap-lg"><i data-feather="sidebar"></i></div>
+    </div>
+    <!--loading animate-->
+    <div id="loading" class="butterbar active hide">
+            <span class="bar"></span>
+        </div>    <!-- / aside -->
+
+  <a class="off-screen-toggle hide"></a>
+    <div class="hide" id="post_category"><a href="../../category/default/index.html"></a></div>
+  <main class="app-content-body animated fadeIn">
+    <div class="hbox hbox-auto-xs hbox-auto-sm">
+      <div class="col center-part gpu-speed" id="post-panel">
+        <header class="bg-light lter  wrapper-md">
+          <h1 class="m-n font-thin h3 text-black l-h">标签 小票机 下的文章 </h1>
+            <small class="text-muted letterspacing indexWords"></small>
+          </header>
+        <div class="wrapper-md">
+            <ol class="breadcrumb bg-white-pure panel no-shadow" itemscope=""><li>
+                     <a href="../../index.html" itemprop="breadcrumb" title="返回首页" data-toggle="tooltip"><span class="home-icons"><i data-feather="home"></i></span>首页</a>
+                 </li><li class="active">小票机</li></ol>                   <!-- 输出文章 TODO:整合该部分代码-->
+           <div class="blog-post post-list"><div class="panel-small single-post box-shadow-wrap-normal">
+    <div class="index-post-img-small post-feature index-img-small">
+        <a href="../../archives/P4.html">
+            <div class="item-thumb-small lazy">
+            <img  src="../../usr/uploads/2026/08/2828754244.png" class="post-pic lazy">
+</div>
+        </a>
+    </div><div class="post-meta wrapper-lg padder-v">
+<div class="post_title_wrapper">    <h2 class="m-t-xs text-ellipsis index-post-title text-title"><a 
+    href="../../archives/P4.html">微信小票机P4的不完全折腾笔记</a></h2>
+</div> <!-- end of post_title_wrapper--><p class="summary l-h-2x text-muted">前几天微信弹了一个通知，说是可以一块钱买一个小票机，都一块钱了那也就没有不要的道理，于是买回来了。到货之...</p><div class="text-muted post-item-foot post-item-foot-icon text-ellipsis list-inline">
+<li>
+<span class="m-r-sm right-small-icons"><i data-feather="user"></i></span><a href="../../author/1/index.html">Lemonno</a></li>
+
+<li><span class="right-small-icons m-r-sm"><i data-feather="clock"></i></span><span class="cyber-full-date">2026 年 08 月 25 日</span><span class="cyber-short-date">2026.08.25</span></li><li><span class="right-small-icons m-r-sm"><i 
+data-feather="message-square"></i></span><a href="../../archives/P4.html#comments">9 条评论</a></li></div> <!--post-meta wrapper-lg--></div><!--text-muted-->
+</div><!--panel/panel-small-->
+</div>       
+          <!--分页 按钮-->
+          <nav class="text-center m-t-lg m-b-lg" role="navigation">
+                        </nav>
+            <style>
+                .page-navigator>li>a, .page-navigator>li>span{
+                    line-height: 1.42857143;
+                    padding: 6px 12px;
+                }
+            </style>
+        </div>
+      </div>
+      <!-- 右侧栏-->
+               <aside id="rightAside" class="asideBar col w-md bg-white-only bg-auto no-border-xs" role="complementary">
+     <div id="sidebar">
+               <section id="right_first_section" class="widget widget_tabs clear">
+       <div class="nav-tabs-alt no-js-hide new-nav-tab-wrap">
+        <ul class="nav nav-tabs nav-justified box-shadow-wrap-normal tablist new-nav-tab" role="tablist">
+            <li  data-index="0" class="active" role="presentation"> <a  data-target="#widget-tabs-4-hots" role="tab"
+                                                                   aria-controls="widget-tabs-4-hots" aria-expanded="true" data-toggle="tab"><div class="sidebar-icon" data-toggle="tooltip" title="热门文章" data-container="body"><i data-feather="thumbs-up"></i><span class="sr-only">热门文章</span></div> </a></li>
+                            <li role="presentation" data-index="1"> <a data-target="#widget-tabs-4-comments" role="tab" aria-controls="widget-tabs-4-comments" aria-expanded="false" data-toggle="tab"><div data-toggle="tooltip" title="最新评论" data-container="body" class="sidebar-icon"><i  data-feather="message-square"></i><span class="sr-only">最新评论</span></div>  </a></li>
+                        <span class="navs-slider-bar"></span>
+        </ul>
+       </div>
+       <div class="tab-content new-nav-tab-content">
+       <!--热门文章-->
+        <div id="widget-tabs-4-hots" class="tab-pane  fade in wrapper-md active" role="tabpanel">
+<!--         <h5 class="widget-title m-t-none text-md">--><!--</h5>-->
+         <ul class="list-group no-bg no-borders pull-in m-b-none">
+          <li class="list-group-item">
+                <a href="../../archives/37.html" class="pull-left thumb-sm m-r"><img src="../../usr/themes/handsome/assets/img/sj2/16.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="../../archives/37.html" title="小米电视4A Root并移除系统广告"> 小米电视4A Root并移除系统广告 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">9</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="../../archives/P4.html" class="pull-left thumb-sm m-r"><img src="../../usr/themes/handsome/assets/img/sj2/20.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="../../archives/P4.html" title="微信小票机P4的不完全折腾笔记"> 微信小票机P4的不完全折腾笔记 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">9</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="../../archives/Apple.html" class="pull-left thumb-sm m-r"><img src="../../usr/themes/handsome/assets/img/sj2/5.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="../../archives/Apple.html" title="Apple 钥匙串异常修复日志"> Apple 钥匙串异常修复日志 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">4</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="../../archives/18.html" class="pull-left thumb-sm m-r"><img src="../../usr/themes/handsome/assets/img/sj2/13.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="../../archives/18.html" title="SEGA系街机游戏APP/OPT解包的不完全指南"> SEGA系街机游戏APP/OPT解包的不完全指南 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">2</span>
+                    </span></small></div></li><li class="list-group-item">
+                <a href="../../archives/41.html" class="pull-left thumb-sm m-r"><img src="../../usr/themes/handsome/assets/img/sj2/12.jpeg" class="img-40px normal-shadow img-square"></a>
+                <div class="clear">
+                    <h4 class="h5 l-h text-second text-ellipsis"> <a href="../../archives/41.html" title="舞萌DX收藏品查询"> 舞萌DX收藏品查询 </a></h4>
+                    <small class="text-muted post-head-icon text-second"><span class="meta-views"> <span class="right-small-icons"><i data-feather="message-circle"></i></span>  <span class="sr-only">评论数：</span> <span class="meta-value">2</span>
+                    </span></small></div></li>         </ul>
+        </div>
+                   <!--最新评论-->
+        <div id="widget-tabs-4-comments" class="tab-pane fade wrapper-md no-js-show" role="tabpanel">
+<!--         <h5 class="widget-title m-t-none text-md">--><!--</h5>-->
+         <ul class="list-group no-borders pull-in auto m-b-none no-bg">
+                              <li class="list-group-item">
+
+              <a href="../../archives/P4.html#comment-28" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=2262954455&s=100" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="../../archives/P4.html#comment-28" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="../../archives/P4.html#comment-28" title="鸭鸭"> 鸭鸭 </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          期待大佬                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="../../archives/18.html#comment-27" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/d7b8c2335f873eeccc149092ecc2fbeb?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="../../archives/18.html#comment-27" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="../../archives/18.html#comment-27" title="看透一切的匿名人士"> 看透一切的匿名人士 </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          可以問一下rstudio免費版沒辦法解超過1Mb的檔案 有其他...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="../../archives/Apple.html#comment-26" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/52cd1a47da68e7c85a76bbae28cd46a5?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="../../archives/Apple.html#comment-26" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="../../archives/Apple.html#comment-26" title="CVY.AI"> CVY.AI </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          文末补充的 TLK share 记录处理流程（未受信任 Mac...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="../../archives/RealCUGAN.html#comment-25" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://cravatar.cn/avatar/6ffe44a9ffd9a0cf73a9572466b53308?s=65&r=PG&d=" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="../../archives/RealCUGAN.html#comment-25" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="../../archives/RealCUGAN.html#comment-25" title="PicToText"> PicToText </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          文中提到在原仓库基础上增加了几个模型，但没有列出名称或适用场景...                      </span>
+                  </small>
+              </div>
+          </li>
+                    <li class="list-group-item">
+
+              <a href="../../archives/37.html#comment-20" class="pull-left thumb-sm avatar m-r">
+                  <img nogallery src="https://q2.qlogo.cn/g?b=qq&nk=729117569&s=100" class="img-40px photo img-square normal-shadow">              </a>
+              <a href="../../archives/37.html#comment-20" class="text-muted">
+                  <!--<i class="iconfont icon-comments-o text-muted pull-right m-t-sm text-sm" title="" aria-hidden="true" data-toggle="tooltip" data-placement="auto left"></i>
+                  <span class="sr-only"></span>-->
+              </a>
+              <div class="clear">
+                  <div class="text-ellipsis">
+                      <a href="../../archives/37.html#comment-20" title="ECS-tasy"> ECS-tasy </a>
+                  </div>
+                  <small class="text-muted">
+                      <span>
+                          为啥我发表评论，填了邮箱，能知道我的头像？                      </span>
+                  </small>
+              </div>
+          </li>
+                   </ul>
+        </div>
+                  </div>
+      </section>
+         
+               <!--博客信息-->
+               <section id="blog_info" class="widget widget_categories wrapper-md padder-v-none clear">
+       <h5 class="widget-title m-t-none">博客信息</h5>
+       <ul class="list-group box-shadow-wrap-normal">
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="award"></i></span> <span
+                       class="badge
+           pull-right">18</span>文章数目</div></li>
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="message-circle"></i></span>
+               <span class="badge
+           pull-right">29</span>评论数目</div></li>
+                      <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="calendar"></i></span>
+               <span class="badge
+           pull-right">2年258天</span>运行天数</div></li>
+           <li class="list-group-item"><div class="text-second"><span class="blog-info-icons"> <i data-feather="activity"></i></span> <span
+                       class="badge
+           pull-right">2 个月前</span>最后活动</div></li>
+       </ul>
+      </section>
+                        <!--非文章页面-->
+            <section id="tag_cloud" class="widget widget_tag_cloud wrapper-md padder-v-none clear">
+       <h5 class="widget-title m-t-none">标签云</h5>
+          <div class="tags l-h-2x panel wrapper-sm padder-v-ssm">
+                                                                    <a href="../SEGA/index.html" class="label badge">SEGA</a>
+                                        <a href="../街机游戏/index.html" class="label badge">街机游戏</a>
+                                        <a href="../逆向工程/index.html" class="label badge">逆向工程</a>
+                                        <a href="../OPT解包/index.html" class="label badge">OPT解包</a>
+                                        <a href="../密码找回/index.html" class="label badge">密码找回</a>
+                                        <a href="../远程控制/index.html" class="label badge">远程控制</a>
+                                        <a href="../计算机安全/index.html" class="label badge">计算机安全</a>
+                                        <a href="../免费资源/index.html" class="label badge">免费资源</a>
+                                        <a href="../盗版软件/index.html" class="label badge">盗版软件</a>
+                                        <a href="../Mac学习/index.html" class="label badge">Mac学习</a>
+                                        <a href="../Bitlocker/index.html" class="label badge">Bitlocker</a>
+                                        <a href="../MX基板/index.html" class="label badge">MX基板</a>
+                                        <a href="../硬盘修复/index.html" class="label badge">硬盘修复</a>
+                                        <a href="../游戏资源解密/index.html" class="label badge">游戏资源解密</a>
+                                        <a href="../音频解密/index.html" class="label badge">音频解密</a>
+                                        <a href="../图像解密/index.html" class="label badge">图像解密</a>
+                                        <a href="../APP解包/index.html" class="label badge">APP解包</a>
+                                        <a href="../收藏品查询/index.html" class="label badge">收藏品查询</a>
+                                        <a href="../网站/index.html" class="label badge">网站</a>
+                                        <a href="../Lemonno/index.html" class="label badge">Lemonno</a>
+                                        <a href="../去广告/index.html" class="label badge">去广告</a>
+                                        <a href="../开心版/index.html" class="label badge">开心版</a>
+                                        <a href="../JavaScript/index.html" class="label badge">JavaScript</a>
+                                        <a href="index.html" class="label badge">小票机</a>
+                                        <a href="../P4/index.html" class="label badge">P4</a>
+                                        <a href="../购买/index.html" class="label badge">购买</a>
+                                        <a href="../Super-resolution/index.html" class="label badge">Super-resolution</a>
+                                        <a href="../Web-based/index.html" class="label badge">Web-based</a>
+                                        <a href="../Image-upscaling/index.html" class="label badge">Image upscaling</a>
+                                        <a href="../API/index.html" class="label badge">API</a>
+                                          </div>
+      </section>
+                    </div>
+     </aside>
+      </div>
+  </main>
+
+    <!-- footer -->
+    </div><!-- /content -->
+
+<!--right panel-->
+    <script type="text/template" id="tmpl-customizer">
+        <div class="settings panel panel-default setting_body_panel right_panel" aria-hidden="true">
+            <button class="rightSettingBtn btn btn-default pos-abt border-radius-half-left"
+                    data-toggle="tooltip" data-placement="left" data-original-title="夜/日间模式"
+                    data-toggle-class=".settings=active, .settings-icon=animate-spin-span,.tocify-mobile-panel=false">
+                  <span class="settings-icon"><i width="13px" height="13px"
+                                                 data-feather="settings"></i></span>
+            </button>
+            <div class="panel-heading">
+                <button class="mode-set pull-right btn btn-xs btn-rounded btn-danger " name="reset" data-toggle="tooltip"
+                        data-placement="left" data-original-title="恢复默认值" >重置</button>
+                夜/日间模式
+            </div>
+            <div class="setting_body">
+                <div class="panel-body">
+                    <# for ( var keys = _.keys( data.sections.settings ), i = 0, name; keys.length > i; ++i ) { #>
+                    <div<# if ( i !== ( keys.length - 1 ) ) print( ' class="m-b-sm"' ); else print(' id="mode_set" class="mode_set"')
+                    #>>
+                    <label class="i-switch bg-info pull-right">
+                        <input type="checkbox" name="{{ keys[i] }}" <#
+                        print( ' value="'+handsome_UI.mode+data
+                        .defaults[keys[i]]+'"' )
+                        if ((data.defaults[keys[i]]=="auto" && handsome_UI.mode =="dark") || data
+                        .defaults[keys[i]] == true) print( ' checked="checked"' );
+                        #> />
+                        <i></i>
+                    </label>
+
+                    <span> <# if(data.defaults[keys[i]]=="auto") print(LocalConst.DARK_MODE_AUTO); else if(data
+                      .sections.settings[keys[i]] == LocalConst.DARK_MODE) {print(LocalConst.DARK_MODE_FIXED)
+                      }else print(data.sections.settings[keys[i]]);#></span>
+                    <# if ( i == ( keys.length - 1 ) ) {print( ' <small id="auto_info"'); if(data.defaults[keys[i]]!=="auto") print(' style="display:none"') ;print('><i class="glyphicon glyphicon-info-sign" data-toggle="tooltip" data-placement="bottom" data-original-title="网站深色模式自动依据您的设备关于深色模式的设置进行切换"></i></small>')}; #>
+                </div>
+                <# } #>
+            </div>
+            <div class="wrapper b-t b-light bg-light lter r-b">
+                <div class="row row-sm">
+                    <div class="col-xs-3">
+                        <#
+                        _.each( data.sections.colors, function( color, i ) {
+                        var newColumnBefore = ( i % 6 ) === 5;
+                        #>
+                        <label class="i-checks block<# if ( !newColumnBefore ) print( ' m-b-sm' ); #>">
+                            <input type="radio" name="color" value="{{ i }}"<# if ( data.defaults['color'] === i ) print( ' checked="checked"' ); #> />
+                            <span class="block bg-light clearfix pos-rlt">
+								<span class="active pos-abt w-full h-full bg-black-opacity text-center">
+									<i class="fontello fontello-check text-md text-white m-t-xs"></i>
+								</span>
+								<b class="{{ color.navbarHeader }} header"></b>
+								<b class="{{ color.navbarCollapse }} header"></b>
+								<b class="{{ color.aside.replace( ' b-r', '' ) }}"></b>
+							</span>
+                        </label>
+                        <#
+                        if ( newColumnBefore && ( i + 1 ) < data.sections.colors.length )
+                        print( '</div><div class="col-xs-3">' );
+                        } );
+                        #>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </script>
+<div class="topButton panel panel-default">
+    <button id="goToTop" class=" btn btn-default rightSettingBtn  pos-abt cyber-top-hidden
+          border-radius-half-left"
+            data-toggle="tooltip" data-placement="left" data-original-title="返回顶部">
+        <span class="settings-icon2"><i width="13px" height="13px" data-feather="corner-right-up"></i></span>
+        <!--              <i class="fontello fontello-chevron-circle-up" aria-hidden="true"></i>-->
+    </button>
+</div>
+    <div class="tag_toc_body hide">
+        <div class="tocify-mobile-panel panel panel-default setting_body_panel right_panel" aria-hidden="true">
+            <button class="rightSettingBtn border-radius-half-left btn btn-default pos-abt "
+                    data-toggle="tooltip"
+                    data-placement="left"
+                    data-original-title="目录" data-toggle-class=".tocify-mobile-panel=active,
+                    .settings=false">
+                <span class="settings-icon2"><i width="13px" height="13px" data-feather="list"></i></span>
+            </button>
+            <div class="panel-heading">文章目录</div>
+            <div class="setting_body toc-mobile-body">
+                <div class="panel-body">
+                    <div id="tocTree" class="tocTree"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<footer id="footer" class="app-footer" role="footer">
+
+        <span class="text-ellipsis">&copy;&nbsp;2026 All rights reserved.
+                        </span>
+
+</footer>
+
+
+
+  </div><!--end of .app app-header-fixed-->
+
+
+
+
+<!--定义全局变量-->
+
+
+<style>
+    .setting_body .panel-body .m-b-sm{
+        display: none;
+    }
+    .setting_body .panel-body ~ .wrapper{
+        display: none;
+    }
+</style>
+
+<!--主题核心js-->
+
+
+
+
+
+    <script src="../../usr/themes/handsome/assets/js/function.min.js?v=10.1.020250302301-1"></script>
+
+    <script src="../../usr/themes/handsome/assets/js/core.min.js?v=10.1.020250302301-5"></script>
+
+
+<!-- Bootstrap 的遮罩层会追加到 body。打赏 Modal 原本嵌套在文章卡片中，
+     可能受祖先层叠上下文影响而被遮罩层盖住，因此在显示前临时提升到 body。 -->
+<script>
+    $(document)
+        .on('show.bs.modal', '#myModal', function () {
+            if (this.parentNode !== document.body) {
+                var placeholder = document.createComment('reward-modal-placeholder');
+                this.parentNode.insertBefore(placeholder, this);
+                $(this).data('reward-modal-placeholder', placeholder).appendTo(document.body);
+            }
+        })
+        .on('hidden.bs.modal', '#myModal', function () {
+            var placeholder = $(this).data('reward-modal-placeholder');
+            if (placeholder && placeholder.parentNode) {
+                placeholder.parentNode.insertBefore(this, placeholder);
+                placeholder.parentNode.removeChild(placeholder);
+            }
+            $(this).removeData('reward-modal-placeholder');
+        });
+</script>
+
+<script>
+    $(function () {
+        if ('serviceWorker' in navigator) {
+            if (LocalConst.USE_CACHE) {
+                navigator.serviceWorker.addEventListener('controllerchange', function (ev) {
+                    try {
+                        if (LocalConst.SERVICE_WORKER_INSTALLED){
+                            $.message({
+                                title:"检测到本地缓存需要更新",
+                                message:"<a href='#' onclick='window.location.reload();'>点击刷新页面</a>更新本地缓存",
+                                type:'warning',
+                                time: '300000'
+                            });
+                        }else{
+                            console.log("controllerchange:first sw install success");
+                        }
+                    }catch (e) {
+                        console.log("controllerchange error",e);
+                    }
+                });
+            }
+        }
+    })
+</script>
+
+<!--主题组件js加载-->
+
+    <!--平滑滚动组件-->
+    <script src="../../usr/themes/handsome/assets/js/features/SmoothScroll.min.js"></script>
+
+
+<!--pjax动画组件-->
+
+
+
+
+
+
+<!--主题组件js加载结束-->
+
+<!--用户自定义js-->
+<script type="text/javascript">
+    try{
+            }catch (e){
+        handsome_util.settingError("外观设置————开发者设置——自定义js");
+        console.error(e);
+    }
+</script>
+
+
+<!-- 首页需要时由 home-feed.js 动态加载 InfiniteScroll，避免非首页请求该库。 -->
+<script src="../../usr/themes/handsome/assets/js/features/home-feed.js?v=10.1.020250302301-10"></script>
+<script src="../../usr/themes/handsome/assets/js/cyberpunk.js?v=10.1.020250302301-46"></script>
+<script src="../../usr/themes/handsome/assets/js/features/reading.js?v=10.1.020250302301-2"></script>
+
+
+<script>window.__CF$cv$params={r:'a6afc555d9fcffff',t:'MTc5NzQ0NTk0Nw==',u:'01a28020939a722593c4cc3fb0a6085c',ut:'CmLr2t8ZCRGcPSvrDZ-34m6sf2Yi5aqfE3bV_fvnNIbtUxR0VwDGLVvTEqo-jzpG_qewW42QpKc8US4FLfpoaixZcN_mLiL6CW2XVvYFujNthE_b9JPkeKlSoGPBj_8YtwxTxrs9rTHPt9IeQ14zIrT4_aV38wRhQvLI0yXO6rtL2lfUQrZ98kI4MnhjNCjUKA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new url(l.origin).origin}catch(e){try{o=new URL(new url(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6afc555d9fcffff',s=document.createElement('script');s.src=o?new url(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html><!--html end-->
+
+    <!-- / footer -->
