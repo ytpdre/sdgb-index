@@ -4,26 +4,31 @@
   var P = R + "assets/xml.pack.gz";
   var I = R + "assets/xml-index.json";
   var of = globalThis.fetch.bind(globalThis);
-  var lp = null;
+  var li = null, lp = null;
 
-  async function load(){
-    var jr = await of(I, {cache: "no-cache"});
-    if(!jr.ok) throw new Error("xml-index " + jr.status);
-    var j = await jr.json();
-    var pr = await of(P, {cache: "force-cache"});
-    if(!pr.ok) throw new Error("xml-pack " + pr.status);
-    var buf;
-    if(pr.body && typeof DecompressionStream !== "undefined"){
-      buf = await new Response(pr.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    }else{
-      buf = await pr.arrayBuffer();
+  function idx(){
+    if(!li){
+      li = of(I, {cache: "no-cache"}).then(function(r){
+        if(!r.ok) throw new Error("xml-index " + r.status);
+        return r.json();
+      });
+      li.catch(function(){ li = null; });
     }
-    return {files: j.files, u: new Uint8Array(buf)};
+    return li;
   }
 
-  function ensure(){
+  function pack(){
     if(!lp){
-      lp = load();
+      lp = of(P, {cache: "force-cache"}).then(async function(pr){
+        if(!pr.ok) throw new Error("xml-pack " + pr.status);
+        var buf;
+        if(pr.body && typeof DecompressionStream !== "undefined"){
+          buf = await new Response(pr.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+        }else{
+          buf = await pr.arrayBuffer();
+        }
+        return new Uint8Array(buf);
+      });
       lp.catch(function(){ lp = null; });
     }
     return lp;
@@ -34,10 +39,11 @@
       var u = new URL(typeof input === "string" ? input : (input && input.url) || "", location.href);
       if(u.pathname.indexOf(X) === 0){
         var rel = u.pathname.slice(u.pathname.indexOf("/assets/") + 8);
-        var m = await ensure();
-        var ent = m.files[rel];
+        var j = await idx();
+        var ent = j.files[rel];
         if(ent){
-          var b = m.u.subarray(ent[0], ent[0] + ent[1]);
+          var u8 = await pack();
+          var b = u8.subarray(ent[0], ent[0] + ent[1]);
           return new Response(b, {status: 200, headers: {
             "content-type": "application/xml; charset=utf-8",
             "cache-control": "no-cache"
