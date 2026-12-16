@@ -1,54 +1,81 @@
 (function(){
   var R = new URL("../", import.meta.url).pathname;
   var X = R + "assets/xml/";
-  var P = R + "assets/xml.pack.gz";
-  var I = R + "assets/xml-index.json";
+  var IX = R + "assets/xml-index2.json.gz";
+  var PK = R + "assets/xmlpack/";
   var of = globalThis.fetch.bind(globalThis);
-  var li = null, lp = null;
+  var li = null;
+  var cache = new Map();
+  var MAXP = 8;
+
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  function gunzip(buf){
+    if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("no DecompressionStream"));
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }
+
+  async function tryFetch(url, tries, mode){
+    var last;
+    for(var a = 0; a < tries; a++){
+      try{
+        var r = await of(url, {cache: mode || "force-cache"});
+        if(r.ok) return r;
+        last = new Error("http " + r.status);
+        if(r.status === 404) break;
+      }catch(e){ last = e; }
+      await sleep(600 * (a + 1));
+    }
+    throw last || new Error("fetch failed");
+  }
 
   function idx(){
     if(!li){
-      li = of(I, {cache: "no-cache"}).then(function(r){
-        if(!r.ok) throw new Error("xml-index " + r.status);
-        return r.json();
-      });
+      li = (async function(){
+        var r = await tryFetch(IX, 4, "force-cache");
+        var ab = await gunzip(await r.arrayBuffer());
+        return JSON.parse(new TextDecoder().decode(new Uint8Array(ab)));
+      })();
       li.catch(function(){ li = null; });
     }
     return li;
   }
 
-  function pack(){
-    if(!lp){
-      lp = of(P, {cache: "force-cache"}).then(async function(pr){
-        if(!pr.ok) throw new Error("xml-pack " + pr.status);
-        var buf;
-        if(pr.body && typeof DecompressionStream !== "undefined"){
-          buf = await new Response(pr.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-        }else{
-          buf = await pr.arrayBuffer();
-        }
-        return new Uint8Array(buf);
-      });
-      lp.catch(function(){ lp = null; });
+  function shard(j, si){
+    var key = si;
+    if(cache.has(key)){
+      var v = cache.get(key);
+      cache.delete(key); cache.set(key, v);
+      return v;
     }
-    return lp;
+    var p = (async function(){
+      var r = await tryFetch(PK + j.shards[si], 4, "force-cache");
+      var ab = await gunzip(await r.arrayBuffer());
+      return new Uint8Array(ab);
+    })();
+    cache.set(key, p);
+    if(cache.size > MAXP) cache.delete(cache.keys().next().value);
+    p.catch(function(){ cache.delete(key); });
+    return p;
   }
 
   globalThis.fetch = async function(input, init){
+    var u = null;
     try{
-      var u = new URL(typeof input === "string" ? input : (input && input.url) || "", location.href);
-      if(u.pathname.indexOf(X) === 0){
-        var rel = u.pathname.slice(u.pathname.indexOf("/assets/") + 8);
-        var j = await idx();
-        var ent = j.files[rel];
-        if(ent){
-          var u8 = await pack();
-          var b = u8.subarray(ent[0], ent[0] + ent[1]);
-          return new Response(b, {status: 200, headers: {
-            "content-type": "application/xml; charset=utf-8",
-            "cache-control": "no-cache"
-          }});
-        }
+      u = new URL(typeof input === "string" ? input : (input && input.url) || "", location.href);
+    }catch(e){ return of(input, init); }
+    if(u.pathname.indexOf(X) !== 0) return of(input, init);
+    try{
+      var rel = u.pathname.slice(u.pathname.indexOf("/assets/") + 8);
+      var j = await idx();
+      var ent = j.files[rel];
+      if(ent){
+        var u8 = await shard(j, ent[0]);
+        var b = u8.subarray(ent[1], ent[1] + ent[2]);
+        return new Response(b, {status: 200, headers: {
+          "content-type": "application/xml; charset=utf-8",
+          "cache-control": "no-cache"
+        }});
       }
     }catch(e){
       console.warn("[xml-shim]", e);
