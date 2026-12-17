@@ -1,5 +1,5 @@
 /* sdgb-index/network 多镜像兜底 Service Worker（同源优先） */
-const VER = 'net-v6';
+const VER = 'net-v7';
 const CACHE = VER + '::assets';
 const MIRRORS = [
  "https://gh-proxy.com/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network/",
@@ -122,7 +122,15 @@ self.addEventListener('fetch', e => {
 
   // 静态站不存在的 PHP 接口：直接给空结果，避免 404 与加载卡顿
   if (rel.indexOf('action/') === 0) {
-    e.respondWith(new Response('{"code":0,"msg":"offline mirror","data":[]}', { status: 200,
+    const emptyRel = /content-get/.test(rel) ? '{"refer_list":[],"used_list":[]}' : '{"code":0,"msg":"offline mirror","data":[]}';
+    e.respondWith(new Response(emptyRel, { status: 200,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } }));
+    return;
+  }
+
+  // 兼容旧缓存页面残留的 archives/action/content-get 相对路径请求
+  if (/action\/content-get/.test(rel)) {
+    e.respondWith(new Response('{"refer_list":[],"used_list":[]}', { status: 200,
       headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } }));
     return;
   }
