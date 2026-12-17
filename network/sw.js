@@ -1,6 +1,6 @@
 /* sdgb-index/network 多镜像兜底 Service Worker（同源优先） */
-const VER = 'net-v7';
-const CACHE = VER + '::assets';
+const VER = 'net-v8';
+const CACHE = 'net-mirror::assets';
 const MIRRORS = [
  "https://gh-proxy.com/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network/",
  "https://gh.jsdelivr.fyi/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network/",
@@ -36,6 +36,96 @@ function mimeOf(rel) {
 }
 
 const ASSET_RE = /\.(css|js|mjs|png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot|mp3|mp4|webm|ogg|wav|wasm|json)$/i;
+
+
+/* ---------- net-v8 页面兜底 ---------- */
+const OFFLINE_HTML = "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>离线镜像 · 页面暂不可用</title><style>body{font-family:system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;background:#f5f6f7;color:#333;margin:0;padding:36px 22px;line-height:1.8}h1{font-size:19px;margin:0 0 14px}p{font-size:15px;color:#666;margin:0 0 10px}a{display:inline-block;margin-top:20px;padding:11px 22px;background:#4a90d9;color:#fff;border-radius:8px;text-decoration:none;font-size:15px}</style></head><body><h1>这个页面未存入离线镜像</h1><p>本站是 lemonno.xyz 的离线备份，仅包含归档时存在的页面与图片。</p><p>当前页面不在归档范围内，或网络暂时不可用。</p><a href=\"__HOME__\">返回首页</a></body></html>";
+
+function offlinePage() {
+  const home = new URL('index.html', self.registration.scope).href;
+  return new Response(OFFLINE_HTML.replace('__HOME__', home), {
+    status: 200, statusText: 'OK',
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
+  });
+}
+
+function refreshInBackground(req, cache) {
+  fetch(req).then(function (r) {
+    if (r && r.ok) { cache.put(req, r.clone()).catch(function () {}); }
+  }).catch(function () {});
+}
+
+function pageCandidates(rel) {
+  const norm = String(rel || '').replace(/[?#].*$/, '');
+  const out = [];
+  const noSlash = norm.replace(/\/+$/, '');
+  if (!/\.html?$/i.test(noSlash)) { out.push(noSlash + '/index.html'); }
+  out.push(norm.slice(-1) === '/' ? norm + 'index.html' : norm);
+  if (!/\.[a-z0-9]+$/i.test(noSlash)) { out.push(noSlash + '.html'); }
+  out.push('index.html');
+  return out.filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+}
+
+async function mirrorPage(cands) {
+  for (const c of cands.slice(0, 3)) {
+    try {
+      const r = await fromMirrors(c);
+      if (!r) continue;
+      const buf = await r.arrayBuffer();
+      if (!buf || buf.byteLength < 200) continue;
+      return new Response(buf, {
+        status: 200, statusText: 'OK',
+        headers: { 'content-type': 'text/html; charset=utf-8', 'access-control-allow-origin': '*' }
+      });
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function pageFallback(req, rel) {
+  const scope = self.registration.scope;
+  const cache = await caches.open(CACHE);
+  const cands = pageCandidates(rel);
+
+  // 1) 缓存优先：命中即秒开，同时在后台静默更新
+  try {
+    const direct = await cache.match(req, { ignoreSearch: true, ignoreVary: true });
+    if (direct) { refreshInBackground(req, cache); return direct; }
+  } catch (_) {}
+  for (const c of cands) {
+    try {
+      const hit = await cache.match(new URL(c, scope).href, { ignoreSearch: true, ignoreVary: true });
+      if (hit) { refreshInBackground(req, cache); return hit; }
+    } catch (_) {}
+  }
+
+  // 2) 网络：成功则写入缓存（按无 query 的规范 key 存）
+  let netRes = null;
+  try {
+    netRes = await fetch(req);
+    if (netRes && netRes.ok) {
+      try { await cache.put(new URL(cands[1] || cands[0], scope).href, netRes.clone()); } catch (_) {}
+      return netRes;
+    }
+  } catch (_) {}
+
+  // 3) 镜像兜底（同源 404 / 5xx / 网络异常）
+  const m = await mirrorPage(cands);
+  if (m) {
+    try { await cache.put(new URL(cands[1] || cands[0], scope).href, m.clone()); } catch (_) {}
+    return m;
+  }
+
+  // 4) 首页兜底，最后才是中文离线提示页
+  try {
+    const idx = await cache.match(new URL('index.html', scope).href, { ignoreSearch: true });
+    if (idx) return idx;
+  } catch (_) {}
+
+  if (netRes && netRes.status !== 404 && netRes.status < 500) return netRes;
+  return offlinePage();
+}
+/* ---------- net-v8 结束 ---------- */
 
 function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
 
@@ -88,7 +178,7 @@ self.addEventListener('install', e => {
       }
       const q = list.slice();
       const w = async () => { while (q.length) { const rel = q.shift(); try { const u = base + rel; if (await cache.match(u)) continue; const res = await fetch(u); if (res && res.ok) await cache.put(u, res); } catch (_) {} } };
-      await Promise.all([w(), w(), w(), w()]);
+      await Promise.all([w(), w(), w()]);
     } catch (_) {}
   })());
 });
@@ -136,24 +226,15 @@ self.addEventListener('fetch', e => {
   }
 
   if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      try {
-        const res = await fetch(req);
-        if (res && res.ok) { try { await cache.put(req, res.clone()); } catch (_) {} }
-        return res;
-      } catch (_) {
-        const hit = await cache.match(req, { ignoreSearch: true });
-        if (hit) return hit;
-        const idx = await cache.match(scope + 'index.html', { ignoreSearch: true });
-        return idx || new Response('<!doctype html><meta charset="utf-8"><title>offline</title><p>page not cached yet</p>', { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
-      }
-    })());
+    e.respondWith(pageFallback(req, rel));
     return;
   }
 
-  if (!ASSET_RE.test(rel)) return;          // HTML/XML 由 Pages 直供
   if (req.headers.get('range')) return;     // Range 请求交回同源
+  if (!ASSET_RE.test(rel) || /\.(html?|xml)$/i.test(rel)) {
+    e.respondWith(pageFallback(req, rel));  // HTML/XML 走页面兜底，不再透传 Pages 404
+    return;
+  }
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
