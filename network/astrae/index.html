@@ -3,6 +3,25 @@
 <head>
 <script>
 (function () {
+  (function () {
+    function patch(t) {
+      var _add = t.addEventListener;
+      if (!_add) return;
+      t.addEventListener = function (type, fn, opts) {
+        if (typeof fn === 'function') {
+          if (type === 'DOMContentLoaded' && document.readyState !== 'loading') {
+            setTimeout(function () { try { fn.call(t, { type: type, target: t, currentTarget: t }); } catch (e) { } }, 0);
+          } else if (type === 'load' && document.readyState === 'complete') {
+            setTimeout(function () { try { fn.call(t, { type: type, target: t, currentTarget: t }); } catch (e) { } }, 0);
+          }
+        }
+        return _add.apply(this, arguments);
+      };
+    }
+    patch(document);
+    patch(window);
+  })();
+
   var RAW = 'https://raw.githubusercontent.com/ytpdre/astrae-studio/main/wiki/';
   var H = [
     'https://gh-proxy.com/' + RAW,
@@ -16,11 +35,13 @@
   var JD = 'https://cdn.jsdelivr.net/gh/ytpdre/astrae-studio@main/wiki/';
   var S = [JD].concat(H);
   var cur = 0;
+  var DIR = /\/viewer\/[^\/?#]*$/.test(location.pathname) ? 'viewer/' : '';
 
   function norm(p) {
     p = String(p);
     return p.replace(/^(?:\.\.\/)+/, '').replace(/^\.\//, '').replace(/^\//, '');
   }
+  function rnorm(p) { return DIR + norm(p); }
   function abs(p) { return H[cur] + norm(p); }
   function isRel(u) {
     return typeof u === 'string' && u.length > 0 && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u);
@@ -29,18 +50,11 @@
     return location.href.split('?')[0].split('#')[0].replace(/[^\/]*$/, '');
   }
 
-  /* Every relative URL in this document resolves against the mirror root, so
-     <img>, CSS url(), setAttribute(), innerHTML and dynamic styles are all
-     served from the GitHub mirrors without per-API patching. */
-  document.write('<base href="' + H[0] + '">');
+  window.__AS = { hosts: H, abs: abs, norm: norm, dir: DIR, cur: function () { return cur; } };
 
-  window.__AS = {
-    hosts: H,
-    abs: abs,
-    norm: norm,
-    isRel: isRel,
-    cur: function () { return cur; }
-  };
+  /* the mirror root becomes the document base, so <img>, CSS url(), setAttribute()
+     and every dynamic inline style resolve to GitHub mirrors automatically */
+  document.write('<base href="' + H[0] + '">');
 
   window.__AS_CSSF = function (el) {
     var rel = el.getAttribute('data-rel');
@@ -67,7 +81,7 @@
       (function tryHost() {
         if (hi >= S.length) { idx++; return next(); }
         var s = document.createElement('script');
-        s.src = S[hi] + rel;
+        s.src = S[hi] + norm(rel);
         s.async = false;
         s.onerror = function () { hi++; tryHost(); };
         s.onload = function () { idx++; next(); };
@@ -101,17 +115,16 @@
     document.head.appendChild(el);
   };
 
-  /* --- data layer: try mirrors in order, current host first --- */
+  /* --- data layer: mirrors tried in order, current host first --- */
   var _fetch = window.fetch ? window.fetch.bind(window) : null;
   var order = [0, 1, 2, 3, 4, 5, 6];
 
-  function multiFetch(input, init) {
-    var rel = norm(input);
+  function multiFetch(rel, init) {
     var list = [cur].concat(order.filter(function (i) { return i !== cur; }));
     var i = 0;
     function attempt() {
       if (i >= list.length) return Promise.reject(new Error('astrae mirror exhausted: ' + rel));
-      var url = H[list[i++]] + rel;
+      var url = H[list[i++]] + norm(rel);
       return _fetch(url, init).then(function (r) {
         if (r && (r.ok || r.status === 206)) return r;
         return attempt();
@@ -123,7 +136,7 @@
   if (_fetch) {
     window.fetch = function (input, init) {
       if (typeof input === 'string' && isRel(input) && !/^data:/i.test(input)) {
-        return multiFetch(input, init);
+        return multiFetch(rnorm(input), init);
       }
       return _fetch(input, init);
     };
@@ -132,19 +145,19 @@
   var _open = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function (method, url) {
     if (typeof url === 'string' && isRel(url)) {
-      arguments[1] = abs(url);
+      arguments[1] = abs(rnorm(url));
     }
     return _open.apply(this, arguments);
   };
 
-  /* --- element layer: rewrite + retry across mirrors --- */
+  /* --- element layer: rewrite and retry across mirrors --- */
   var dImg = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   if (dImg && dImg.set) {
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true,
       get: dImg.get,
       set: function (v) {
-        if (isRel(v)) { this.__asRel = v; return dImg.set.call(this, abs(v)); }
+        if (isRel(v)) { this.__asRel = rnorm(v); return dImg.set.call(this, abs(rnorm(v))); }
         return dImg.set.call(this, v);
       }
     });
@@ -155,7 +168,7 @@
       configurable: true,
       get: dMedia.get,
       set: function (v) {
-        if (isRel(v)) { this.__asRel = v; return dMedia.set.call(this, abs(v)); }
+        if (isRel(v)) { this.__asRel = rnorm(v); return dMedia.set.call(this, abs(rnorm(v))); }
         return dMedia.set.call(this, v);
       }
     });
@@ -169,8 +182,7 @@
     if (tag !== 'IMG' && tag !== 'AUDIO' && tag !== 'VIDEO' && tag !== 'SOURCE' && tag !== 'LINK') return;
     var rel = el.__asRel || (tag === 'LINK' ? el.getAttribute('data-rel') : null);
     if (!rel) return;
-    var n = seen.get(el) || 0;
-    n++;
+    var n = (seen.get(el) || 0) + 1;
     seen.set(el, n);
     if (n >= H.length) return;
     var url = H[n] + norm(rel);
@@ -180,7 +192,7 @@
     if (tag === 'AUDIO' || tag === 'VIDEO') { try { el.load(); } catch (_) { } }
   }, true);
 
-  /* --- keep internal page links on the Pages host, not on raw mirrors --- */
+  /* keep internal page links on the Pages host instead of raw mirrors */
   function fixLinks() {
     var pre = webroot();
     var as = document.querySelectorAll('a[href]');
