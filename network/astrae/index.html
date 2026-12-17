@@ -3,6 +3,9 @@
 <head>
 <script>
 (function () {
+  /* page URL must be captured before <base> points at a mirror */
+  var PAGE = location.origin + location.pathname;
+
   (function () {
     function patch(t) {
       var _add = t.addEventListener;
@@ -18,22 +21,46 @@
         return _add.apply(this, arguments);
       };
     }
-    patch(document);
-    patch(window);
+    patch(document); patch(window);
+  })();
+
+  /* ---- state handlers must resolve against the page, never the mirror base ---- */
+  (function () {
+    var keys = ['replaceState', 'pushState'];
+    for (var k = 0; k < keys.length; k++) {
+      (function (name) {
+        var raw = history[name];
+        history[name] = function (s, t, u) {
+          if (typeof u === 'string' && u && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(u)) {
+            try { u = new URL(u, PAGE).href; } catch (e) { u = PAGE; }
+          }
+          try { return raw.call(history, s, t, u); }
+          catch (e) { try { return raw.call(history, s, t, null); } catch (e2) { } }
+        };
+      })(keys[k]);
+    }
+    var _sa = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (n, v) {
+      if ((n === 'href' || n === 'xlink:href') && this.tagName === 'A' &&
+          typeof v === 'string' && v && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(v)) {
+        try { v = new URL(v, PAGE).href; } catch (e) { }
+      }
+      return _sa.call(this, n, v);
+    };
   })();
 
   var RAW = 'https://raw.githubusercontent.com/ytpdre/astrae-studio/main/wiki/';
+  var JD = 'https://cdn.jsdelivr.net/gh/ytpdre/astrae-studio@main/wiki/';
   var H = [
     'https://gh-proxy.com/' + RAW,
     'https://github.fxxk.dedyn.io/' + RAW,
     'https://gh.jsdelivr.fyi/' + RAW,
     'https://v6.gh-proxy.com/' + RAW,
     'https://ghproxy.net/' + RAW,
-    'https://cdn.jsdelivr.net/gh/ytpdre/astrae-studio@main/wiki/',
+    JD,
     RAW
   ];
-  var JD = 'https://cdn.jsdelivr.net/gh/ytpdre/astrae-studio@main/wiki/';
-  var S = [JD].concat(H);
+  var S = [JD].concat(H);              /* module/script hosts: MIME-correct first */
   var cur = 0;
   var DIR = /\/viewer\/[^\/?#]*$/.test(location.pathname) ? 'viewer/' : '';
 
@@ -41,20 +68,21 @@
     p = String(p);
     return p.replace(/^(?:\.\.\/)+/, '').replace(/^\.\//, '').replace(/^\//, '');
   }
-  function rnorm(p) { return DIR + norm(p); }
-  function abs(p) { return H[cur] + norm(p); }
+  function rnorm(p) {
+    p = String(p);
+    if (p.charAt(0) === '/') return norm(p);
+    return DIR + norm(p);
+  }
+  function abs(p) { return H[cur] + rnorm(p); }
   function isRel(u) {
     return typeof u === 'string' && u.length > 0 && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u);
   }
-  function webroot() {
-    return location.href.split('?')[0].split('#')[0].replace(/[^\/]*$/, '');
-  }
+  function webroot() { return PAGE; }
 
-  window.__AS = { hosts: H, abs: abs, norm: norm, dir: DIR, cur: function () { return cur; } };
+  window.__AS = { hosts: H, scriptHosts: S, abs: abs, norm: norm, rnorm: rnorm, dir: DIR, cur: function () { return cur; } };
 
-  /* the mirror root becomes the document base, so <img>, CSS url(), setAttribute()
-     and every dynamic inline style resolve to GitHub mirrors automatically */
-  document.write('<base href="' + H[0] + '">');
+  /* mirror root becomes the document base so <img>, CSS url() and inline styles follow it */
+  document.write('<base href="' + H[0] + DIR + '">');
 
   window.__AS_CSSF = function (el) {
     var rel = el.getAttribute('data-rel');
@@ -62,7 +90,7 @@
     var i = (parseInt(el.getAttribute('data-i'), 10) || 0) + 1;
     if (i >= H.length) return;
     el.setAttribute('data-i', i);
-    el.href = H[i] + rel;
+    el.href = H[i] + rnorm(rel);
   };
 
   window.__AS_CSS = function (list) {
@@ -76,12 +104,11 @@
     var idx = 0;
     function next() {
       if (idx >= list.length) return;
-      var rel = list[idx];
-      var hi = 0;
+      var rel = list[idx], hi = 0;
       (function tryHost() {
         if (hi >= S.length) { idx++; return next(); }
         var s = document.createElement('script');
-        s.src = S[hi] + norm(rel);
+        s.src = S[hi] + rnorm(rel);
         s.async = false;
         s.onerror = function () { hi++; tryHost(); };
         s.onload = function () { idx++; next(); };
@@ -94,16 +121,16 @@
   window.__AS_MOD = function (rel, hi) {
     hi = hi || 0;
     if (hi >= S.length) return;
-    var dir = norm(rel).replace(/[^\/]*$/, '');
-    import(S[hi] + norm(rel)).catch(function () {
+    var url = S[hi] + rnorm(rel), dir = rnorm(rel).replace(/[^\/]*$/, '');
+    import(url).catch(function () {
       if (!window.fetch) return window.__AS_MOD(rel, hi + 1);
-      fetch(S[hi] + norm(rel)).then(function (r) {
+      fetch(url).then(function (r) {
         if (!r.ok) throw 0;
         return r.text();
       }).then(function (code) {
         code = code.replace(/(['"])(\.\.?\/[^'"]+)\1/g, function (m, q, p) { return q + S[hi] + norm(dir + p) + q; });
-        var url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-        import(url).catch(function () { window.__AS_MOD(rel, hi + 1); });
+        var b = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+        import(b).catch(function () { window.__AS_MOD(rel, hi + 1); });
       }).catch(function () { window.__AS_MOD(rel, hi + 1); });
     });
   };
@@ -111,11 +138,11 @@
   window.__AS_IMPORTMAP = function (rel) {
     var el = document.createElement('script');
     el.type = 'importmap';
-    el.textContent = JSON.stringify({ imports: { three: S[0] + norm(rel) } });
+    el.textContent = JSON.stringify({ imports: { three: S[0] + rnorm(rel) } });
     document.head.appendChild(el);
   };
 
-  /* --- data layer: mirrors tried in order, current host first --- */
+  /* ---- data layer: mirrors tried in order, current host first ---- */
   var _fetch = window.fetch ? window.fetch.bind(window) : null;
   var order = [0, 1, 2, 3, 4, 5, 6];
 
@@ -124,7 +151,7 @@
     var i = 0;
     function attempt() {
       if (i >= list.length) return Promise.reject(new Error('astrae mirror exhausted: ' + rel));
-      var url = H[list[i++]] + norm(rel);
+      var url = H[list[i++]] + rel;
       return _fetch(url, init).then(function (r) {
         if (r && (r.ok || r.status === 206)) return r;
         return attempt();
@@ -135,7 +162,7 @@
 
   if (_fetch) {
     window.fetch = function (input, init) {
-      if (typeof input === 'string' && isRel(input) && !/^data:/i.test(input)) {
+      if (typeof input === 'string' && isRel(input)) {
         return multiFetch(rnorm(input), init);
       }
       return _fetch(input, init);
@@ -144,20 +171,18 @@
 
   var _open = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function (method, url) {
-    if (typeof url === 'string' && isRel(url)) {
-      arguments[1] = abs(rnorm(url));
-    }
+    if (typeof url === 'string' && isRel(url)) arguments[1] = abs(url);
     return _open.apply(this, arguments);
   };
 
-  /* --- element layer: rewrite and retry across mirrors --- */
+  /* ---- element layer: rewrite and retry across mirrors ---- */
   var dImg = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   if (dImg && dImg.set) {
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true,
       get: dImg.get,
       set: function (v) {
-        if (isRel(v)) { this.__asRel = rnorm(v); return dImg.set.call(this, abs(rnorm(v))); }
+        if (isRel(v)) { this.__asRel = rnorm(v); return dImg.set.call(this, abs(v)); }
         return dImg.set.call(this, v);
       }
     });
@@ -168,7 +193,7 @@
       configurable: true,
       get: dMedia.get,
       set: function (v) {
-        if (isRel(v)) { this.__asRel = rnorm(v); return dMedia.set.call(this, abs(rnorm(v))); }
+        if (isRel(v)) { this.__asRel = rnorm(v); return dMedia.set.call(this, abs(v)); }
         return dMedia.set.call(this, v);
       }
     });
@@ -185,42 +210,25 @@
     var n = (seen.get(el) || 0) + 1;
     seen.set(el, n);
     if (n >= H.length) return;
-    var url = H[n] + norm(rel);
+    var url = H[n] + rel;
     if (tag === 'LINK') { el.href = url; return; }
     if (tag === 'SOURCE') { el.src = url; el.parentNode && el.parentNode.load && el.parentNode.load(); return; }
     try { el.src = url; } catch (_) { }
     if (tag === 'AUDIO' || tag === 'VIDEO') { try { el.load(); } catch (_) { } }
   }, true);
 
-  /* keep internal page links on the Pages host instead of raw mirrors */
+  /* keep page-to-page links on the Pages host instead of the mirror base */
   function fixLinks() {
-    var pre = webroot();
     var as = document.querySelectorAll('a[href]');
     for (var i = 0; i < as.length; i++) {
       var h = as[i].getAttribute('href');
       if (!h || /^[a-z][a-z0-9+.-]*:/i.test(h) || h.charAt(0) === '#') continue;
-      if (!/\.html?(?:[?#]|$)/i.test(h)) continue;
-      try { as[i].setAttribute('href', new URL(h, pre).href); } catch (_) { }
+      try { as[i].setAttribute('href', new URL(h, webroot()).href); } catch (_) { }
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', fixLinks);
-  } else {
-    fixLinks();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixLinks);
+  else fixLinks();
 })();
-
-window.__AS_MOD = function (rel, hi) {
-  hi = hi || 0;
-  if (hi >= window.__AS.hosts.length) return;
-  import(window.__AS.hosts[hi] + encodeURI(window.__AS.norm(rel))).catch(function () { window.__AS_MOD(rel, hi + 1); });
-};
-window.__AS_IMPORTMAP = function (rel) {
-  var el = document.createElement('script');
-  el.type = 'importmap';
-  el.textContent = JSON.stringify({ imports: { three: window.__AS.abs(rel) } });
-  document.head.appendChild(el);
-};
 
 </script>
 <meta charset="utf-8">
