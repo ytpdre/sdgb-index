@@ -1,5 +1,5 @@
 /* sdgb-index/network 多镜像兜底 Service Worker（同源优先） */
-const VER = 'net-v5';
+const VER = 'net-v6';
 const CACHE = VER + '::assets';
 const MIRRORS = [
  "https://gh-proxy.com/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network/",
@@ -76,10 +76,16 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     try {
       const base = self.registration.scope;
-      const r = await fetch(base + '_net/pages.json', { cache: 'no-store' });
-      if (!r.ok) return;
-      const list = await r.json();
       const cache = await caches.open(CACHE);
+      const list = [];
+      for (const f of ['_net/pages.json', '_net/precache.json']) {
+        try {
+          const r = await fetch(base + f, { cache: 'no-store' });
+          if (!r.ok) continue;
+          const arr = await r.json();
+          for (const x of arr) list.push(x);
+        } catch (_) {}
+      }
       const q = list.slice();
       const w = async () => { while (q.length) { const rel = q.shift(); try { const u = base + rel; if (await cache.match(u)) continue; const res = await fetch(u); if (res && res.ok) await cache.put(u, res); } catch (_) {} } };
       await Promise.all([w(), w(), w(), w()]);
@@ -112,7 +118,7 @@ self.addEventListener('fetch', e => {
   if (!req.url.startsWith(scope)) return;
   let rel = decodeURIComponent(req.url.slice(scope.length).split('?')[0].split('#')[0]);
   if (!rel) rel = 'index.html';
-  if (/^_net\/(sw|boot|mirrors|pages)/.test(rel)) return;
+  if (/^_net\/(sw|sw\.min|pages\.json)/.test(rel)) return;
 
   // 静态站不存在的 PHP 接口：直接给空结果，避免 404 与加载卡顿
   if (rel.indexOf('action/') === 0) {
