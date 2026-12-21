@@ -1,10 +1,10 @@
 /* naominet.dev 完全离线镜像 · Service Worker
  * 策略：AtomGit 内容源优先(主源) -> GitHub Pages 同源兜底 -> Cache Storage -> 中文兜底页
- * 版本：20261221d
+ * 版本：20261221e
  */
 'use strict';
 
-var VERSION = '20261221d';
+var VERSION = '20261221e';
 var SCOPE = self.registration.scope;              // https://<host>/<base>/network2/
 var SCOPE_PATH = new URL(SCOPE).pathname;         // /<base>/network2/
 var CACHE = 'nmn2-atom-' + VERSION;
@@ -239,7 +239,7 @@ function resolveAsset(rel, acceptHtml) {
   return p;
 }
 
-var stats = { atom: 0, parts: 0, blob: 0, github: 0, proxy: 0, cache: 0, miss: 0, bytes: 0 };
+var stats = { atom: 0, parts: 0, blob: 0, github: 0, proxy: 0, cache: 0, miss: 0, bytes: 0, err: '' };
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -287,6 +287,7 @@ self.addEventListener('fetch', function (e) {
     (req.headers.get('accept') || '').indexOf('text/html') >= 0;
 
   e.respondWith((async function () {
+   try {
     var cache = await caches.open(CACHE);
     var key = cacheKey(rel);
 
@@ -340,5 +341,12 @@ self.addEventListener('fetch', function (e) {
       });
     }
     return new Response('', { status: 503, headers: { 'X-NMN-Source': 'unavailable' } });
+   } catch (err) {
+    stats.err = String((err && err.message) || err);
+    return new Response('SWERR ' + stats.err, {
+      status: 200,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-NMN-Source': 'error' }
+    });
+   }
   })());
 });
