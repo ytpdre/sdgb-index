@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>初雪的手记</title>
+  <link>blog/</link>
+  <atom:link href="feed.xml" rel="self" type="application/rss+xml" />
+  <description></description>
+  <language>zh-CN</language>
+  <lastBuildDate>Sun, 20 Dec 2026 11:28:21 GMT</lastBuildDate>
+    <item>
+      <title>感觉</title>
+      <link>blog/sense/</link>
+      <guid isPermaLink="true">blog/sense/</guid>
+      <pubDate>Sun, 20 Dec 2026 11:28:21 GMT</pubDate>
+      <category>随笔</category>
+      <description>本文章包含了较多的负面内容且充满了意识流。自行选择是否观看。</description>
+    </item>
+    <item>
+      <title>对舞萌DX 2027小团体PT的逆向研究</title>
+      <link>blog/how-to-reverse-sdgb-in-5-minutes/</link>
+      <guid isPermaLink="true">blog/how-to-reverse-sdgb-in-5-minutes/</guid>
+      <pubDate>Thu, 17 Dec 2026 13:11:33 GMT</pubDate>
+      <category>逆向</category>
+      <description>显而易见的这次更新是极好的。</description>
+    </item>
+    <item>
+      <title>黒塗り世界宛て書簡</title>
+      <link>blog/18bd/</link>
+      <guid isPermaLink="true">blog/18bd/</guid>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <category>杂谈</category>
+      <description>“世界に送る黒塗りのラブレター
+是寄送于世界的涂得漆黑的情书一张”</description>
+    </item>
+    <item>
+      <title>如何开裂ZKM 27.0.2</title>
+      <link>blog/zkm/</link>
+      <guid isPermaLink="true">blog/zkm/</guid>
+      <pubDate>Wed, 25 Nov 2026 16:00:43 GMT</pubDate>
+      <category>逆向</category>
+      <description>点击输入文本</description>
+    </item>
+    <item>
+      <title>Hello World</title>
+      <link>blog/hello-world/</link>
+      <guid isPermaLink="true">blog/hello-world/</guid>
+      <pubDate>Sun, 25 Oct 2026 05:54:08 GMT</pubDate>
+      <category>其他</category>
+      <description>你好。</description>
+    </item>
+    <item>
+      <title>Some reverse log about SDGB 1.55</title>
+      <link>blog/sdgb/</link>
+      <guid isPermaLink="true">blog/sdgb/</guid>
+      <pubDate>Sun, 25 Oct 2026 05:54:08 GMT</pubDate>
+      <category>逆向</category>
+      <description>先说结论。SDGB 的登录不是一个请求就完事，完整流程大概是这样：</description>
+    </item>
+    <item>
+      <title>我亲爱的 LLM 啊，我到底是谁？</title>
+      <link>blog/%E9%9A%8F%E7%AC%94/</link>
+      <guid isPermaLink="true">blog/%E9%9A%8F%E7%AC%94/</guid>
+      <pubDate>Sun, 25 Oct 2026 05:51:37 GMT</pubDate>
+      <category>随笔</category>
+      <description>于自回归的过程中所诞生的幻觉，却成了人们口中所谓的情感与现实。</description>
+    </item>
+</channel></rss>

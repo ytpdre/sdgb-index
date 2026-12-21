@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090a0e" data-light="#ffffff" data-dark="#090a0e" />
+    <meta name="description" content="先说结论。SDGB 的登录不是一个请求就完事，完整流程大概是这样：" />
+    <meta property="og:title" content="Some reverse log about SDGB 1.55" />
+    <meta property="og:description" content="先说结论。SDGB 的登录不是一个请求就完事，完整流程大概是这样：" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-10-25T13:54:08+08:00" />
+    <link rel="canonical" href="../../blog/sdgb/" />
+    <link rel="icon" href="../../avatar.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title="初雪的手记" href="../../feed.xml" />
+    <title>Some reverse log about SDGB 1.55</title>
+    <script src="../../theme.js"></script>
+    <link rel="preload" href="../../art/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../identity.css" />
+    <link rel="stylesheet" href="../../blog.css" />
+    <script src="../../giscus.js" defer></script>
+    
+  
+    <script src="../../atom-first.js"></script>
+  </head>
+  <body data-section="blog">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-brand" href="../../" aria-label="返回首页">
+          <img src="../../avatar.png" width="40" height="40" alt="" />
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../../">首页</a>
+          <a href="../../blog/" aria-current="location">文章</a>
+          <a href="../../images/">图床</a>
+          <a href="../../retro/">游戏</a>
+          <a href="https://status.naominet.dev/" target="_blank" rel="noopener noreferrer">状态<svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-button" href="https://github.com/chuxuehaocai" aria-label="GitHub" title="GitHub"><svg class="icon icon-github" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.64.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.56 4.93.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+            <svg class="icon icon-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon icon-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a8.3 8.3 0 0 0 10.9 10.9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="site-shell">
+      <main class="post-page">
+      <a class="back-link" href="../../blog/"><svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> 所有文章</a>
+      <article>
+        <header class="post-header">
+          <span class="post-category"><img class="post-icon" src="../../art/notes/terminal.svg" alt="" width="80" height="80" />逆向</span>
+          <div>
+            <h1>Some reverse log about SDGB 1.55</h1>
+            <div class="post-meta">
+    <time datetime="2026-10-25T13:54:08+08:00">2026年10月25日 13:54</time>
+    <span>2 分钟阅读</span>
+  </div>
+            
+          </div>
+          
+        </header>
+        <div class="post-content"><p>先说结论。SDGB 的登录不是一个请求就完事，完整流程大概是这样：</p>
+<pre><code class="language-text">二维码 -&gt; Aime Server -&gt; userId + token
+       -&gt; GetUserPreviewApi
+       -&gt; UserLoginApi -&gt; JSESSIONID
+       -&gt; 一堆 GetUser*Api
+       -&gt; UpsertUserAllApi / UpsertUserChargelogApi
+       -&gt; UserLogoutApi</code></pre>
+<h1>Aime Login</h1>
+<p>二维码不是直接拿去给 Title Server 的。Ichino 这里先 POST 到配置里的 <code>aimeUrl</code>。</p>
+<p>二维码如果超过 64 个字符，只取最后 64 个。前面的东西可以丢。</p>
+<pre><code class="language-dart">qrCode = qrCodeToken.length &gt; 64
+    ? qrCodeToken.substring(qrCodeToken.length - 64)
+    : qrCodeToken;</code></pre>
+<p>然后生成 timestamp。是 Tokyo time，格式为 <code>yymmddhhmmss</code>，不是 Unix timestamp。</p>
+<pre><code class="language-text">timestamp = yyMMDDHHmmss
+key = SHA256(chipId + timestamp + aimeSalt).toUpperCase()</code></pre>
+<p>实际 JSON：</p>
+<pre><code class="language-json">{
+  &quot;chipID&quot;: &quot;...&quot;,
+  &quot;openGameID&quot;: &quot;MAID&quot;,
+  &quot;key&quot;: &quot;SHA256_RESULT&quot;,
+  &quot;qrCode&quot;: &quot;最后 64 位二维码内容&quot;,
+  &quot;timestamp&quot;: &quot;250101123456&quot;
+}</code></pre>
+<p>Header 里有：</p>
+<pre><code class="language-text">Content-Type: application/json
+User-Agent: WC_AIME_LIB</code></pre>
+<p>返回值主要看这几个：</p>
+<pre><code class="language-json">{
+  &quot;errorID&quot;: 0,
+  &quot;userID&quot;: 123456,
+  &quot;token&quot;: &quot;...&quot;
+}</code></pre>
+<p><code>errorID == 0</code> 才算成功。后面 Preview 和 UserLogin 都要带这个 <code>userID + token</code>。</p>
+<h1>Title Server 包装</h1>
+<p>Title Server 的 body 不是明文 JSON。这里最容易看错。</p>
+<p>先根据 API 名字算 URL：</p>
+<pre><code class="language-text">hash = MD5(apiName + &quot;MaimaiChn&quot; + obfuscateParam)
+POST titleServerUrl + &quot;/&quot; + hash</code></pre>
+<p>body 的处理顺序：</p>
+<pre><code class="language-text">JSON
+ -&gt; UTF-8
+ -&gt; zlib compress
+ -&gt; AES-CBC + PKCS7 padding
+ -&gt; POST</code></pre>
+<p>响应反过来：</p>
+<pre><code class="language-text">AES decrypt
+ -&gt; zlib decompress
+ -&gt; UTF-8 JSON</code></pre>
+<p>请求 Header 基本固定：</p>
+<pre><code class="language-text">User-Agent: {hash}#{userId}
+Content-Type: application/json
+Mai-Encoding: {apiVersion}
+Accept-Encoding:
+Charset: UTF-8
+Content-Encoding: deflate
+number: 0</code></pre>
+<p>如果还拿到了 <code>JSESSIONID</code>，再加：</p>
+<pre><code class="language-text">Cookie: JSESSIONID=...</code></pre>
+<p>额，<code>Content-Encoding: deflate</code> 看起来和上面的 AES body 对不上。但 Ichino 就是这么发的。不要自作聪明改成 gzip，server 不一定理你。</p>
+<p><code>User-Agent</code> 这里也不是随便写。普通请求是 <code>{hash}#{userId}</code>，如果 userId 是 0 才用 <code>clientId</code> 当后缀。</p>
+<h1>Preview</h1>
+<p>在登录的时候，机器会调用 <code>GetUserPreviewApi</code>。</p>
+<p>packet：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456,
+  &quot;segaIdAuthKey&quot;: &quot;&quot;,
+  &quot;token&quot;: &quot;AIME_LOGIN_TOKEN&quot;,
+  &quot;clientId&quot;: &quot;...&quot;
+}</code></pre>
+<p>这个接口返回的就是上机前那个确认界面需要的信息：昵称、rating、头像、称号、最后登录时间之类的。重点字段：</p>
+<pre><code class="language-text">isLogin
+banState
+errorId</code></pre>
+<p><code>isLogin == true</code> 的时候说明这个号已经有人登录了。机器不会继续走完整登录，通常就是 15min 小黑屋。</p>
+<p>所以流程不是“Preview 成功就 Login”。要先看 <code>isLogin</code>。</p>
+<p>二维码在有效期内可以重复使用，但前提是没有刷新新的二维码。刷新了新的，旧的基本就废了。</p>
+<h1>Login</h1>
+<p>接着机器发送 <code>UserLoginApi</code> 到 Title Server。</p>
+<p>packet 是下面这样：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456,
+  &quot;accessCode&quot;: &quot;&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;...&quot;,
+  &quot;dateTime&quot;: 1700000000,
+  &quot;loginDateTime&quot;: 1700000600,
+  &quot;isContinue&quot;: false,
+  &quot;genericFlag&quot;: 0,
+  &quot;token&quot;: &quot;AIME_LOGIN_TOKEN&quot;
+}</code></pre>
+<p>这里的 <code>dateTime</code> 是 <code>now - 600</code>，<code>loginDateTime</code> 是当前 Unix timestamp，单位秒。</p>
+<p>返回值看 <code>returnCode</code>：</p>
+<pre><code class="language-text">returnCode == 1 -&gt; login 成功</code></pre>
+<p>成功之后会拿到：</p>
+<pre><code class="language-text">loginId
+lastLoginDate
+token</code></pre>
+<p>同时，Title Server 的 response header 里会下发 <code>Set-Cookie</code>。只截取里面的 <code>JSESSIONID</code>，后面所有大部分请求都带这个 Cookie。</p>
+<p>这里有两个 token，别混了：</p>
+<ul>
+<li>Aime 返回的 <code>token</code>：放进 <code>GetUserPreviewApi</code> / <code>UserLoginApi</code> 的 JSON。</li>
+<li>Title Server 返回的 <code>JSESSIONID</code>：放进 HTTP <code>Cookie</code> header。</li>
+</ul>
+<p>事实上，Ichino 后面的 GetData 请求没有再把 Aime token 到处塞，而是主要依赖这个 <code>JSESSIONID</code>。</p>
+<h1>GetData</h1>
+<p><code>GetData</code> 不是一个 API。额这个名字容易误导。</p>
+<p>Ichino 的 <code>fetchUserAllData</code> 实际上并发调用下面 7 个接口，packet 都只有一个 <code>userId</code>：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456
+}</code></pre>
+<p>接口和返回字段大概是：</p>
+<pre><code class="language-text">GetUserDataApi          -&gt; userData + banState
+GetUserExtendApi        -&gt; userExtend
+GetUserOptionApi        -&gt; userOption
+GetUserRatingApi        -&gt; userRating
+GetUserChargeApi        -&gt; userChargeList
+GetUserActivityApi      -&gt; userActivity
+GetUserMissionDataApi   -&gt; userMissionDataList + userWeeklyData</code></pre>
+<p>首页只需要 <code>GetUserDataApi</code> 就能显示基本信息。</p>
+<p>但是后面要发 <code>UpsertUserAllApi</code>，这 7 个基本都得拉。少一个不是简单地补 <code>{}</code> 就完事，很多时候 server 会直接静默丢掉整包。很烦。</p>
+<p>另外还有一个单独的 <code>GetUserCharacterApi</code>，返回 <code>userCharacterList</code>。当前 UserAll builder 没把它混进普通的 7 个请求里。</p>
+<h1>发票</h1>
+<p>这里原来写的 <code>targetUserId</code>、<code>UserChargeLogData</code> 更像 Java model 的写法。实际 wire packet 不是那样。</p>
+<p>真正发的是 <code>UpsertUserChargelogApi</code>：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456,
+  &quot;userChargelog&quot;: {
+    &quot;chargeId&quot;: 12345,
+    &quot;price&quot;: 0,
+    &quot;purchaseDate&quot;: &quot;2025-01-01 12:34:56.0&quot;,
+    &quot;playCount&quot;: 0,
+    &quot;playerRating&quot;: 12345,
+    &quot;placeId&quot;: 0,
+    &quot;regionId&quot;: 0,
+    &quot;clientId&quot;: &quot;...&quot;
+  },
+  &quot;userCharge&quot;: {
+    &quot;chargeId&quot;: 12345,
+    &quot;stock&quot;: 1,
+    &quot;purchaseDate&quot;: &quot;2025-01-01 12:34:56.0&quot;,
+    &quot;validDate&quot;: &quot;2025-04-01 04:00:00&quot;
+  },
+  &quot;loginDateTime&quot;: 1700000600
+}</code></pre>
+<p>注意字段名是 <code>userChargelog</code>，中间那个 <code>l</code> 是小写。</p>
+<p><code>purchaseDate</code> 用 <code>yyyy-MM-dd HH:mm:ss.0</code>。 <code>validDate</code> 是当天凌晨 4 点再加 90 天，格式没有最后的 <code>.0</code>。</p>
+<p>当前 app 还会先检查这张票的 <code>stock</code>。已经有库存就不继续发票，省得重复写一坨奇怪的数据。</p>
+<h1>UpsertUserAll</h1>
+<p>这个才是最容易炸的地方。</p>
+<p>Ichino 的做法是先拉上面那 7 份数据，然后以它们为基础拼一个 UserAll。外层结构：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456,
+  &quot;playlogId&quot;: 987654,
+  &quot;isEventMode&quot;: false,
+  &quot;isFreePlay&quot;: false,
+  &quot;loginDateTime&quot;: 1700000600,
+  &quot;userPlaylogList&quot;: [
+    &quot;一条 userPlaylog&quot;
+  ],
+  &quot;upsertUserAll&quot;: {
+    &quot;...&quot;: &quot;见下面&quot;
+  }
+}</code></pre>
+<h2>userData 不能原样塞回去</h2>
+<p>从 <code>GetUserDataApi</code> 拿到的 <code>userData</code> 要先 copy 一份，然后删掉：</p>
+<pre><code class="language-text">friendCode
+nameplateId
+trophyId
+cmLastEmoneyBrand
+cmLastEmoneyCredit</code></pre>
+<p>这些字段放进 <code>UpsertUserAllApi.userData</code> 里，Lionheart 可能直接静默丢整包。不是返回一个好看的 error 给你，什么都不说，挺阴间。</p>
+<p>然后覆盖 / 更新：</p>
+<pre><code class="language-text">accessCode = &quot;&quot;
+isNetMember = 1
+playCount = 原 playCount + 1
+currentPlayCount = 原 currentPlayCount + 1
+lastGameId = &quot;SDGB&quot;
+lastLoginDate = loginDateTime 格式化后的时间
+lastPlayDate = 当前上海时间
+lastPlayCredit = 1
+lastPlayMode = 0
+lastPlaceId = config.placeId
+lastPlaceName = config.placeName
+lastAllNetId = 0
+lastRegionId = config.regionId
+lastRegionName = config.regionName
+lastClientId = config.clientId
+lastCountryCode = &quot;CHN&quot;
+banState = GetUserDataApi 的 banState
+dateTime = loginDateTime</code></pre>
+<p>时间格式是 <code>yyyy-MM-dd HH:mm:ss.0</code>。</p>
+<h2>其他数据也要清洗</h2>
+<p>不是只有 <code>userData</code> 有坑。</p>
+<p><code>userOption</code> 要删掉：</p>
+<pre><code class="language-text">tempoVolume</code></pre>
+<p><code>userRating.udemae</code> 里的大写重复字段也要删：</p>
+<pre><code class="language-text">MaxLoseNum
+NpcLoseNum
+NpcMaxLoseNum
+NpcMaxWinNum
+NpcTotalLoseNum
+NpcTotalWinNum
+NpcWinNum</code></pre>
+<p><code>userChargeList</code> 不要原样带回去，只保留 4 个字段：</p>
+<pre><code class="language-text">chargeId
+stock
+purchaseDate
+validDate</code></pre>
+<p><code>userMissionDataList</code> 只取前 6 条，每条只保留：</p>
+<pre><code class="language-text">type
+difficulty
+targetGenreId
+targetGenreTableId
+conditionGenreId
+conditionGenreTableId
+clearFlag</code></pre>
+<p><code>userWeeklyData</code> 只保留：</p>
+<pre><code class="language-text">lastLoginWeek
+beforeLoginWeek
+friendBonusFlag</code></pre>
+<h2>upsertUserAll 的主体</h2>
+<p>builder 最后拼出来的主体大概是这样：</p>
+<pre><code class="language-text">userData: [newUserData]
+userExtend: [userExtend]
+userOption: [newUserOption]
+userCharacterList: []
+userGhost: []
+userMapList: []
+userLoginBonusList: []
+userRatingList: [userRating]
+userItemList: []                 // 后面按功能 patch
+userMusicDetailList: [musicData]
+userCourseList: []
+userFriendSeasonRankingList: []
+userChargeList: 清洗后的列表
+userFavoriteList: []
+userActivityList: [userActivity]
+userMissionDataList: missions
+userWeeklyData: weekly
+userGamePlaylogList: [一条记录]
+user2pPlaylog: 空的双人记录
+userIntimateList: []
+userShopItemStockList: []
+userGetPointList: []
+userTradeItemList: []
+userFavoritemusicList: []
+userKaleidxScopeList: []</code></pre>
+<p>后面还有一堆 <code>isNew*List</code> 标志。普通情况下大部分是空字符串，<code>isNewMusicDetailList</code> 默认是 <code>&quot;0&quot;</code>，有歌曲数据更新时改成 <code>&quot;1&quot;</code>。</p>
+<h2>musicData</h2>
+<p>Ichino 里默认构造的 <code>musicData</code> 很小：</p>
+<pre><code class="language-json">{
+  &quot;musicId&quot;: 11538,
+  &quot;level&quot;: 0,
+  &quot;playCount&quot;: 1,
+  &quot;achievement&quot;: 0,
+  &quot;comboStatus&quot;: 0,
+  &quot;syncStatus&quot;: 0,
+  &quot;deluxscoreMax&quot;: 0,
+  &quot;scoreRank&quot;: 0,
+  &quot;extNum1&quot;: 0
+}</code></pre>
+<p>解锁歌曲时，<code>musicId</code> 换成输入的 ID。这个对象会放进：</p>
+<pre><code class="language-text">upsertUserAll.userMusicDetailList = [musicData]
+isNewMusicDetailList = &quot;1&quot;</code></pre>
+<p>然后在 <code>userItemList</code> 里塞解锁道具：</p>
+<pre><code class="language-json">{
+  &quot;itemKind&quot;: 5,
+  &quot;itemId&quot;: 834,
+  &quot;stock&quot;: 1,
+  &quot;isValid&quot;: true
+}</code></pre>
+<p><code>itemKind</code>：</p>
+<pre><code class="language-text">5 = 歌曲
+6 = Master
+7 = Re:Master</code></pre>
+<p>三个可以一起发。 <code>isNewItemList</code> 按 item 数量生成对应的 <code>1</code> 字符串，比如三个就是 <code>&quot;111&quot;</code>。</p>
+<p>收藏品也是同一条 UserAll，只是 itemKind 换成 1/2/3/10/11/12。packet：</p>
+<pre><code class="language-json">{
+  &quot;itemKind&quot;: 3,
+  &quot;itemId&quot;: 250103,
+  &quot;stock&quot;: 1,
+  &quot;isValid&quot;: true
+}</code></pre>
+<h2>userPlaylog</h2>
+<p>每次 UserAll 里会附带一条假的 playlog。不是只发一个 <code>musicId</code>，字段很多。</p>
+<p>重点字段如下：</p>
+<pre><code class="language-text">userId = 0
+orderId = 0
+playlogId = loginId
+version = convertVersionNumber(lastRomVersion)
+placeId = config.placeId
+placeName = config.placeName
+loginDate = loginDateTime
+playDate = yyyy-MM-dd
+userPlayDate = yyyy-MM-dd HH:mm:ss.0
+type = 0
+musicId = musicData.musicId
+level = musicData.level
+trackNo = 1
+playerNum = 1
+achievement = musicData.achievement
+deluxscore = musicData.deluxscoreMax
+scoreRank = musicData.scoreRank</code></pre>
+<p><code>version</code> 有个转换：</p>
+<pre><code class="language-text">1.56.00 -&gt; 1056000</code></pre>
+<p>算法就是 <code>major * 1000000 + minor * 1000 + patch</code>。版本解析失败时 fallback 到 <code>1053000</code>。</p>
+<p>判定相关的默认值也写死了：</p>
+<pre><code class="language-text">tapMiss = 1
+totalCombo = 1
+maxCombo = 0
+maxSync = 1
+isTap = true
+isHold = false
+isSlide = false
+isTouch = false
+isBreak = false
+isClear = achievement &gt;= 500000</code></pre>
+<p>其他 note 判定基本都是 0。 <code>beforeRating</code> / <code>afterRating</code> 都直接用当前 <code>playerRating</code>，所以这条假 playlog 本身没有做 rating 计算。</p>
+<p>角色槽位会补到 5 个：没有的填 0，每个角色的 level 是 1，awakening 是 0。</p>
+<p>另外，<code>userGamePlaylogList</code> 里还有一条 session 级别记录：</p>
+<pre><code class="language-text">playlogId = loginId
+version = 原始 lastRomVersion 字符串
+playDate = 当前时间
+playMode = 0
+useTicketId = -1
+playCredit = 1
+playTrack = 1
+clientId = config.clientId
+playCount = 0
+playSpecial = calcRandom()
+playOtherUserId = 0</code></pre>
+<p>这里的 <code>playSpecial</code> 不是随便写 0。Ichino 生成一个随机数，再做 32 位 bit reverse。server 如果突然抽风，先看这个字段。</p>
+<h2>发包功能</h2>
+<p>最后调用：</p>
+<pre><code class="language-text">UpsertUserAllApi</code></pre>
+<p>返回有 <code>returnCode</code> 的话要检查是不是 <code>1</code>。有些 fire-and-forget API 会不返回 <code>returnCode</code>，这种情况 Ichino 会当作成功；只有字段存在且不是 1 才报错。</p>
+<p>源码里还实现了 <code>UploadUserPlaylogApi</code>，但当前歌曲解锁和收藏品 workflow 走的不是它，实际走的是 <code>UpsertUserAllApi</code>。</p>
+<h1>Logout</h1>
+<p>退出登录调用 <code>UserLogoutApi</code>：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: 123456,
+  &quot;accessCode&quot;: &quot;&quot;,
+  &quot;regionId&quot;: 0,
+  &quot;placeId&quot;: 0,
+  &quot;clientId&quot;: &quot;...&quot;,
+  &quot;loginDateTime&quot;: 1700000600,
+  &quot;type&quot;: 1
+}</code></pre>
+<p><code>type = 1</code> 就是普通 Logout。</p>
+<p>Ichino 的 UI 在 login 之后会冷却 60 秒才允许使用功能票、解锁歌曲或发收藏品。上传完成后如果勾了自动退出，还会等 5 秒再发 Logout。这个是 app 行为，不是协议硬要求，但不等的话有些环境确实容易出毛病。</p>
+<h1>the past</h1>
+<p>在 1.53 更新之前，<code>GetUserPreviewApi</code> 可以直接调用，不需要携带任何 Token，唯一需要的参数就是 <code>userId</code>。所以可以脚本批量扫号。</p>
+<p>同时 Login 也只需要一个 <code>userId</code>。但需要在 30min 以内有一个可用的二维码被刷新出来。</p>
+<p>1.53 之后，Wa1eak 给 Preview 加了 Token 校验，需要传 <code>token + userId</code> 才能调；<code>UserLoginApi</code> 也变成需要 <code>token + userId</code>。</p>
+<p>另外 UserLogin 会在 Title Server response header 回传 <code>JSESSIONID</code>，后面的 GetData / Upsert 基本靠这个 Cookie。这个和 Aime 返回的 token 不是一回事。</p>
+<p>所以现在再拿旧脚本直接扫，额，就是寄。</p></div>
+      </article>
+      <section class="post-comments" aria-labelledby="post-comments-title">
+  <div class="section-heading"><h2 id="post-comments-title">评论</h2><span>由 GitHub Discussions 提供</span></div>
+  <div class="giscus-mount" data-giscus="" data-repo="chuxuehaocai/homepage" data-repo-id="R_kgDOTTfsLQ" data-category="Announcements" data-category-id="DIC_kwDOTTfsLc4DL8rc" data-mapping="pathname" data-input-position="top" data-lang="zh-CN"></div>
+  <noscript><p class="comments-setup">评论需要启用 JavaScript。</p></noscript>
+</section>
+      <footer class="post-navigation"><a class="back-link" href="../../blog/"><svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> 返回文章列表</a></footer>
+    </main>
+      <footer class="site-footer">
+        <a href="https://github.com/chuxuehaocai">@chuxuehaocai <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <a href="../../feed.xml"><svg class="icon icon-rss" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M6.5 19a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></svg> 订阅 RSS</a>
+      </footer>
+    </div>
+  </body>
+</html>

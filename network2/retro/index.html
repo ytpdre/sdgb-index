@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090a0e" data-light="#ffffff" data-dark="#090a0e" />
+    <meta name="description" content="在线玩 DOS 和 FC 小游戏，启动 DOSBox，挂载本地软盘、光盘或载入 NES ROM。" />
+    <meta property="og:title" content="复古游戏厅" />
+    <meta property="og:description" content="在线玩 DOS 和 FC 小游戏，启动 DOSBox，挂载本地软盘、光盘或载入 NES ROM。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="canonical" href="../retro/" />
+    <link rel="icon" href="../avatar.png" type="image/png" />
+    
+    <title>复古游戏厅</title>
+    <script src="../theme.js"></script>
+    <link rel="preload" href="../art/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../identity.css" />
+    <link rel="stylesheet" href="../blog.css" />
+    <script src="../search.js" defer></script>
+    <link rel="stylesheet" href="../retro/retro.css" /><script type="module" src="../retro/launcher.js"></script>
+  
+    <script src="../atom-first.js"></script>
+  </head>
+  <body data-section="retro">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-brand" href="../" aria-label="返回首页">
+          <img src="../avatar.png" width="40" height="40" alt="" />
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../">首页</a>
+          <a href="../blog/">文章</a>
+          <a href="../images/">图床</a>
+          <a href="../retro/" aria-current="page">游戏</a>
+          <a href="https://status.naominet.dev/" target="_blank" rel="noopener noreferrer">状态<svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-button" href="https://github.com/chuxuehaocai" aria-label="GitHub" title="GitHub"><svg class="icon icon-github" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.64.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.56 4.93.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+            <svg class="icon icon-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon icon-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a8.3 8.3 0 0 0 10.9 10.9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="site-shell">
+      <main class="arcade" aria-label="游戏列表">
+  <div class="masthead">
+    <div class="masthead-copy">
+      <h1>复古游戏厅</h1>
+      <search class="search" hidden>
+        <svg class="icon icon-search" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg>
+        <input type="search" placeholder="搜索游戏" aria-label="搜索游戏" aria-keyshortcuts="/" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="icon-button" aria-label="清空搜索" hidden><svg class="icon icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </search>
+    </div>
+    <div class="orbit" aria-hidden="true">
+    <svg class="emblem" viewBox="0 0 240 240" width="240" height="240">
+      <defs>
+        <linearGradient id="base" x2=".85" y2="1">
+          <stop stop-color="var(--high)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <radialGradient id="front" cx=".85" cy=".95" r="1.1">
+          <stop stop-color="var(--flare)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--high)"/>
+        </radialGradient>
+        <radialGradient id="fold" cx="0" cy=".85" r="1">
+          <stop stop-color="var(--flare)"/><stop offset=".5" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--core)"/>
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-12 120 120)">
+    <path class="back-plane" fill="url(#base)" d="M19 106Q25 57 72 57h96q47 0 53 49l12 65c6 36-34 51-53 28l-27-32H87l-27 32c-19 23-59 8-53-28Z"/>
+    <rect class="front-plane" x="20" y="48" width="200" height="116" rx="58" fill="url(#front)"/>
+    <circle class="turn-plane" cx="162" cy="106" r="58" fill="url(#fold)"/>
+    <g class="details" fill="none" stroke="white" stroke-linecap="round" stroke-width="15">
+      <path pathLength="1" d="M51 106h46"/><path pathLength="1" d="M74 83v46"/>
+    </g>
+    <g class="light" fill="white"><circle cx="150" cy="119" r="11"/><circle cx="177" cy="92" r="11"/></g>
+  </g>
+    </svg>
+  </div>
+  </div>
+  <div class="result-count" role="status" data-unit="款游戏" hidden></div>
+  <section class="dos"><div class="section-heading"><h2>DOS</h2><span>js-dos</span></div>
+    <div class="games"><button class="game" data-file="solar.jsdos">
+    <span class="game-art"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M4 3h8v2H4zM3 5h2v3H3zm8 0h2v3h-2zM1 8h14v5H1zM2 9v2h3V9zm9 0v2h3V9zM2 13h3v2H2zm9 0h3v2h-3z"/></svg></span>
+    <span class="game-name"><strong>日落飞驰</strong> <small lang="en">Solar Drift</small></span>
+    <span class="hint">左右变道，避开路障，收集能量。</span>
+    <span class="play" aria-hidden="true"></span>
+  </button><button class="game" data-file="bloom.jsdos">
+    <span class="game-art"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6 1h4v3h3v2h2v4h-3v3h-2v2H6v-3H3v-2H1V6h3V3h2zM6 6v4h4V6z"/></svg></span>
+    <span class="game-name"><strong>月下花开</strong> <small lang="en">Moon Bloom</small></span>
+    <span class="hint">移动弹板，让小球击碎所有花砖。</span>
+    <span class="play" aria-hidden="true"></span>
+  </button><button class="game" data-file="freedoom.jsdos">
+    <span class="game-art"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6v2h2v2h2v8h-3v2H4v-2H1V5h2V3h2zM3 6v4h3v2h4v-2h3V6z"/></svg></span>
+    <span class="game-name"><strong>Freedoom</strong> <small lang="en">Phase 1</small></span>
+    <span class="hint">探索迷宫，找到出口。约 10 MB。</span>
+    <span class="play" aria-hidden="true"></span>
+  </button></div>
+    <form id="machine">
+      <div class="machine-row"><div><strong>DOSBox</strong><p>进入 DOS 命令行，或挂载本地磁盘。</p></div>
+        <button class="outline" type="submit">启动 DOSBox</button></div>
+      <details id="drives"><summary>磁盘与启动设置</summary>
+        <div class="drive-grid">
+          <label>A: 软盘 <input type="file" name="floppyA" accept=".img,.ima,.dsk,.vfd" /></label>
+          <label>B: 软盘 <input type="file" name="floppyB" accept=".img,.ima,.dsk,.vfd" /></label>
+          <label>C: 文件 <input type="file" multiple name="files" /></label>
+          <label>C: 目录 <input type="file" multiple webkitdirectory name="folder" /></label>
+          <label>D: 光盘 <input type="file" name="iso" accept=".iso" /></label>
+          <label>启动方式 <select name="boot"><option value="dos">内置 DOS</option><option value="floppy">从 A: 引导</option></select></label>
+          <label>内存 <select name="memory"><option>16</option><option>32</option><option>64</option><option>4</option></select> MB</label>
+          <label>CPU 周期 <select name="cycles"><option value="auto">自动</option><option>3000</option><option>12000</option><option>30000</option><option value="max">最大</option></select></label>
+        </div>
+        <label><input type="checkbox" name="blank" /> 空软驱 A: 中创建 1.44 MB 空白软盘</label>
+        <p>支持原始软盘镜像和 ISO 光盘。文件仅在本机使用，总计最多 256 MB。从 A: 引导需要可启动软盘，引导后内置 DOS 的虚拟 C: 和 D: 不可用。</p>
+        <button type="reset">清空设置</button><button type="submit">按设置启动 →</button>
+      </details>
+      <p role="alert" id="setup-error"></p>
+    </form>
+  </section>
+  <section class="fc"><div class="section-heading"><h2>FC</h2><span>JSNES</span></div>
+    <div class="games"><button class="game" data-file="starfall.nes">
+    <span class="game-art"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7 1h2v3h2v2h4v2h-2v2h-2v2h2v3h-3v-2H6v2H3v-3h2v-2H3V8H1V6h4V4h2z"/></svg></span>
+    <span class="game-name"><strong>星雨</strong> <small lang="en">Starfall</small></span>
+    <span class="hint">驾驶飞船接住星星，小心陨石。</span>
+    <span class="play" aria-hidden="true"></span>
+  </button><button class="game" data-file="orchard.nes">
+    <span class="game-art"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M8 1h5v2h-2v1H8zM3 5h4v1h2V5h4v2h2v5h-2v2h-2v1H5v-1H3v-2H1V7h2zM4 7v3h2V7z"/></svg></span>
+    <span class="game-name"><strong>果园</strong> <small lang="en">Orchard</small></span>
+    <span class="hint">带小蛇吃苹果，别撞到围墙和自己。</span>
+    <span class="play" aria-hidden="true"></span>
+  </button></div>
+    <div id="drop"><div><strong>我的 FC 卡带</strong><p>拖入或选择 .nes 文件，仅在本机运行。</p></div>
+      <input hidden type="file" id="rom" accept=".nes" /><button id="choose">选择 ROM</button>
+    </div>
+  </section>
+  <noscript>请启用 JavaScript 来运行模拟器。</noscript>
+  <details><summary>模拟器与许可</summary>
+    <p>请使用有权使用的 ROM，部分卡带芯片暂不支持。</p>
+    <p><a href="https://github.com/freedoom/freedoom/releases/tag/v0.13.0">Freedoom 0.13.0</a> · <a href="../retro/games/freedoom-license.txt">许可</a>　
+    <a href="https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/repositories/1.4/html/en/games/boom/20250409.8/index.html">Boom 2.02a</a> · <a href="../retro/games/boom-source.zip" download>GPL-2.0 源码</a></p>
+    <p><a href="https://github.com/js-dos/emulators/tree/e6f4e5449a5b17ae3ea0fdccfd453c8d299e9ea5">js-dos / emulators 8.5.3</a> · <a href="../retro/vendor/emulators.txt">GPL-2.0</a>　
+    <a href="https://github.com/bfirsh/jsnes">JSNES</a> · <a href="../retro/vendor/jsnes.txt">Apache-2.0</a></p>
+  </details>
+</main>
+<dialog aria-labelledby="title">
+  <div class="bar"><strong id="title"></strong><button id="pause">暂停</button><button id="reset">重来</button><button id="close" autofocus>关闭</button></div>
+  <div class="screen"><canvas width="256" height="240" tabindex="0" aria-label="游戏画面"></canvas><div id="status" role="status"></div></div>
+  <p id="guide"></p>
+  <div id="pad" aria-label="触屏手柄"></div>
+  <details id="cheats" hidden>
+    <summary>金手指</summary>
+    <form><input aria-label="金手指代码" placeholder="Game Genie 或 地址:数值" maxlength="16" autocomplete="off" spellcheck="false" required /><button>添加</button></form>
+    <div role="alert"></div>
+    <button class="example" hidden></button>
+    <ul></ul>
+    <p>支持 6 或 8 位 Game Genie 码、十六进制 AAAA:VV、AAAA:VV?CC 和 AAAA-01-VV。CC 为要匹配的原值。</p>
+    <p>重来保留代码，关闭后清空。停用会停止修改，已改变的数值可能需要重来才能恢复。</p>
+  </details>
+  <div id="console-tools" hidden>
+    <form id="command"><input aria-label="发送到 DOS 的键盘输入" placeholder="输入命令，如 DIR A:，回车发送" maxlength="126" autocomplete="off" autocapitalize="off" spellcheck="false" /><button>发送</button></form>
+    <div class="console-actions"><button id="esc">Esc</button><button id="full">全屏</button><button id="swap">换盘</button><button id="browse">导出磁盘或文件</button></div>
+    <form id="swap-form" hidden>
+      <p>请先回到空白的 DOS 命令提示符。换盘时会发送卸载和挂载命令，原镜像仍可导出。</p>
+      <select aria-label="软驱"><option>A</option><option>B</option></select>
+      <input aria-label="软盘镜像" type="file" required accept=".img,.ima,.dsk,.vfd" /><button>挂载</button>
+    </form>
+    <form id="export" hidden><select aria-label="选择要导出的文件"></select><button>下载</button></form>
+    <p id="console-note" role="status"></p>
+  </div>
+</dialog>
+      <footer class="site-footer">
+        <span>DMCA Takedown 邮件请发送到 <a href="mailto:chuxue@naominet.dev">chuxue@naominet.dev</a>。</span>
+        
+      </footer>
+    </div>
+  </body>
+</html>

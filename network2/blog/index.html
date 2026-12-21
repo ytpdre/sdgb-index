@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090a0e" data-light="#ffffff" data-dark="#090a0e" />
+    <meta name="description" content="初雪的文章与随笔。" />
+    <meta property="og:title" content="初雪的手记" />
+    <meta property="og:description" content="初雪的文章与随笔。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="canonical" href="../blog/" />
+    <link rel="icon" href="../avatar.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title="初雪的手记" href="../feed.xml" />
+    <title>初雪的手记</title>
+    <script src="../theme.js"></script>
+    <link rel="preload" href="../art/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../identity.css" />
+    <link rel="stylesheet" href="../blog.css" />
+    <script src="../search.js" defer></script>
+    
+  
+    <script src="../atom-first.js"></script>
+  </head>
+  <body data-section="blog">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-brand" href="../" aria-label="返回首页">
+          <img src="../avatar.png" width="40" height="40" alt="" />
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../">首页</a>
+          <a href="../blog/" aria-current="page">文章</a>
+          <a href="../images/">图床</a>
+          <a href="../retro/">游戏</a>
+          <a href="https://status.naominet.dev/" target="_blank" rel="noopener noreferrer">状态<svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-button" href="https://github.com/chuxuehaocai" aria-label="GitHub" title="GitHub"><svg class="icon icon-github" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.64.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.56 4.93.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+            <svg class="icon icon-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon icon-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a8.3 8.3 0 0 0 10.9 10.9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="site-shell">
+      <main class="blog-page" aria-label="最近文章">
+      <div class="masthead">
+    <div class="masthead-copy">
+      <h1>初雪的手记</h1>
+      <search class="search" hidden>
+        <svg class="icon icon-search" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg>
+        <input type="search" placeholder="搜索文章" aria-label="搜索文章" aria-keyshortcuts="/" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="icon-button" aria-label="清空搜索" hidden><svg class="icon icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </search>
+    </div>
+    <div class="orbit" aria-hidden="true">
+    <svg class="emblem" viewBox="0 0 240 240" width="240" height="240">
+      <defs>
+        <linearGradient id="base" x2=".85" y2="1">
+          <stop stop-color="var(--high)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <radialGradient id="front" cx=".85" cy=".95" r="1.1">
+          <stop stop-color="var(--flare)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--high)"/>
+        </radialGradient>
+        <radialGradient id="fold" cx="0" cy=".85" r="1">
+          <stop stop-color="var(--flare)"/><stop offset=".5" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--core)"/>
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-9 120 120)">
+    <path class="back-plane" fill="url(#base)" d="M10 66Q10 53 24 53Q83 48 120 74Q157 48 216 53Q230 53 230 66V182Q230 195 216 195Q155 191 133 206Q120 215 107 206Q85 191 24 195Q10 195 10 182Z"/>
+    <path class="front-plane" fill="url(#front)" d="M120 69Q83 37 42 34Q29 33 29 46V155Q29 167 41 168Q86 171 120 199Z"/>
+    <path class="turn-plane" fill="url(#fold)" d="M120 69Q156 37 198 34Q211 33 211 46V155Q211 167 199 168Q154 171 120 199Z"/>
+    <g class="details" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+      <path pathLength="1" d="M56 79q22 4 38 15"/><path pathLength="1" d="M56 110q22 4 38 15"/>
+      <path pathLength="1" d="M146 94q16-11 38-15"/><path pathLength="1" d="M146 125q10-7 20-10"/>
+    </g>
+  </g>
+    </svg>
+  </div>
+  </div>
+      <div class="collection-bar">
+        <div class="category-filter" role="radiogroup" aria-label="文章分类" hidden>
+    <label><input type="radio" name="category" value="" checked />全部</label>
+    <label>
+      <input type="radio" name="category" value="杂谈" />
+      <img class="post-icon" src="../art/notes/chat.svg" alt="" width="80" height="80" />杂谈
+    </label>
+<label>
+      <input type="radio" name="category" value="随笔" />
+      <img class="post-icon" src="../art/notes/pencil.svg" alt="" width="80" height="80" />随笔
+    </label>
+<label>
+      <input type="radio" name="category" value="逆向" />
+      <img class="post-icon" src="../art/notes/terminal.svg" alt="" width="80" height="80" />逆向
+    </label>
+<label>
+      <input type="radio" name="category" value="其他" />
+      <img class="post-icon" src="../art/notes/layers.svg" alt="" width="80" height="80" />其他
+    </label>
+  </div>
+        <span class="result-count" role="status" data-unit="篇文章">共 7 篇文章</span>
+        <a href="../feed.xml"><svg class="icon icon-rss" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M6.5 19a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></svg>订阅 RSS</a>
+      </div>
+      <div class="post-list"><article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/pencil.svg" alt="" width="80" height="80" />随笔</span>
+    <div class="post-preview">
+      <h2><a href="../blog/sense/">感觉</a></h2>
+      <p>本文章包含了较多的负面内容且充满了意识流。自行选择是否观看。</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-12-20T19:28:21+08:00">2026年12月20日 19:28</time>
+    <span>1 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/terminal.svg" alt="" width="80" height="80" />逆向</span>
+    <div class="post-preview">
+      <h2><a href="../blog/how-to-reverse-sdgb-in-5-minutes/">对舞萌DX 2027小团体PT的逆向研究</a></h2>
+      <p>显而易见的这次更新是极好的。</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-12-17T21:11:33+08:00">2026年12月17日 21:11</time>
+    <span>1 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/chat.svg" alt="" width="80" height="80" />杂谈</span>
+    <div class="post-preview">
+      <h2><a href="../blog/18bd/">黒塗り世界宛て書簡</a></h2>
+      <p>“世界に送る黒塗りのラブレター<br />是寄送于世界的涂得漆黑的情书一张”</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-12-03T00:00:00+08:00">2026年12月3日 00:00</time>
+    <span>1 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/terminal.svg" alt="" width="80" height="80" />逆向</span>
+    <div class="post-preview">
+      <h2><a href="../blog/zkm/">如何开裂ZKM 27.0.2</a></h2>
+      <p>点击输入文本</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-11-26T00:00:43+08:00">2026年11月26日 00:00</time>
+    <span>2 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/layers.svg" alt="" width="80" height="80" />其他</span>
+    <div class="post-preview">
+      <h2><a href="../blog/hello-world/">Hello World</a></h2>
+      <p>你好。</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-10-25T13:54:08+08:00">2026年10月25日 13:54</time>
+    <span>1 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/terminal.svg" alt="" width="80" height="80" />逆向</span>
+    <div class="post-preview">
+      <h2><a href="../blog/sdgb/">Some reverse log about SDGB 1.55</a></h2>
+      <p>先说结论。SDGB 的登录不是一个请求就完事，完整流程大概是这样：</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-10-25T13:54:08+08:00">2026年10月25日 13:54</time>
+    <span>2 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article>
+<article class="post-card">
+    <span class="post-category"><img class="post-icon" src="../art/notes/pencil.svg" alt="" width="80" height="80" />随笔</span>
+    <div class="post-preview">
+      <h2><a href="../blog/%E9%9A%8F%E7%AC%94/">我亲爱的 LLM 啊，我到底是谁？</a></h2>
+      <p>于自回归的过程中所诞生的幻觉，却成了人们口中所谓的情感与现实。</p>
+      
+    </div>
+    <div class="post-meta">
+    <time datetime="2026-10-25T13:51:37+08:00">2026年10月25日 13:51</time>
+    <span>1 分钟阅读</span>
+  </div>
+    <svg class="icon icon-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </article></div>
+    </main>
+      <footer class="site-footer">
+        <a href="https://github.com/chuxuehaocai">@chuxuehaocai <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        
+      </footer>
+    </div>
+  </body>
+</html>

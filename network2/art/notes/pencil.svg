@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <radialGradient id="rose" cx=".16" cy=".3" r=".9">
+      <stop stop-color="#ffad9c"/><stop offset=".53" stop-color="#ff658b"/><stop offset="1" stop-color="#e82e77"/>
+    </radialGradient>
+  </defs>
+  <path stroke="#ff9fb6" stroke-width="7" stroke-linecap="round" d="M41 68h28"/>
+  <g transform="rotate(45 40 40)">
+    <path fill="#ffccaa" d="M25 58h30L44 80q-4 7-8 0Z"/>
+    <path fill="url(#rose)" d="M25 8a15 15 0 0 1 30 0v50H25Z"/>
+    <path fill="#ffbbcf" d="M25 8a15 15 0 0 1 30 0v4H25Z"/>
+    <path fill="#fff" d="M25 12h30v5H25Z"/>
+    <path fill="#ffecdb" opacity=".6" d="M25 58h15v24q-2 0-4-2Z"/>
+    <path fill="#c82969" d="M32 72h16l-4 8q-4 7-8 0Z"/>
+  </g>
+</svg>

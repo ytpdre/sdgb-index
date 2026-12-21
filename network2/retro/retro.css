@@ -1,0 +1,220 @@
+.arcade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.arcade > :not(section) { grid-column: 1 / -1; }
+.arcade .result-count { color: var(--muted); margin-bottom: 1rem; font-size: .95rem; }
+.arcade .section-heading { margin-bottom: 1.25rem; gap: .75rem; align-items: baseline; }
+.arcade .section-heading h2 { font-size: clamp(1.7rem, 2.25vw, 2.25rem); letter-spacing: -.04em; line-height: 1.2; }
+.site-footer { line-height: 1.7; overflow-wrap: anywhere; }
+.site-footer a { display: inline; color: var(--accent); }
+:where(.arcade section, dialog) button {
+  background: transparent;
+  color: var(--accent);
+  border-radius: 2rem;
+  padding: .55rem .9rem;
+  min-height: 2.75rem;
+}
+button:disabled { opacity: .45; cursor: default; }
+dialog button:enabled:hover { background: var(--tint); }
+.game {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  color: var(--text);
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  gap: .3rem 1.25rem;
+  padding: 1.4rem 0;
+}
+.game-art {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 32%;
+  color: white;
+  background: radial-gradient(ellipse at 30% 0%, #ffe25a, #ff8a2a 48%, #fb4642);
+}
+.game[data-file="bloom.jsdos"] .game-art { background: radial-gradient(ellipse at 65% 0%, #ffb5de, #e165cf 42%, #823ffd); }
+.game[data-file="freedoom.jsdos"] .game-art { background: radial-gradient(ellipse at 75% 5%, #ff9c67, #ff446d 48%, #cb1153); }
+.game[data-file="starfall.nes"] .game-art { background: radial-gradient(ellipse at 25% 0%, #8af4ff, #3987ff 50%, #5734e9); }
+.game[data-file="orchard.nes"] .game-art { background: radial-gradient(ellipse at 80% 0%, #d7f586, #48cd7d 55%, #00a198); }
+.game-art svg { width: 55%; height: auto; shape-rendering: crispEdges; }
+.game-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; }
+.game-name strong { font-weight: 550; font-size: clamp(1.25rem, 1.6vw, 1.45rem); line-height: 1.35; }
+.game-name small { font-size: .95rem; color: var(--muted); }
+.hint { grid-column: 2; }
+.play {
+  grid-area: 1 / 3 / 3 / 4;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50%;
+}
+.play::after {
+  content: '';
+  margin-left: .2rem;
+  border-block: .43rem solid transparent;
+  border-left: .66rem solid;
+}
+.game:is(:hover, :focus-visible) .play { color: #351300; background: var(--core); }
+.hint, .machine-row p, #drop p, details, #guide, #console-note { color: var(--muted); font-size: .925rem; line-height: 1.6; }
+#machine, #drop { padding: clamp(1rem, 1.6vw, 1.5rem); margin-top: .7rem; border-radius: 1.5rem; background: var(--surface); }
+.machine-row, #drop { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; }
+.machine-row strong, #drop strong { font-size: 1.24rem; letter-spacing: -.025em; font-weight: 550; }
+.machine-row p, #drop p, #console-note { margin: .35rem 0 0; }
+#drop.over { outline: 2px dashed var(--accent); background: var(--tint); }
+#choose, .outline {
+  flex: none;
+  padding: .7rem 1.1rem;
+  color: light-dark(#fff, #331600);
+  background: light-dark(#b64600, #ffb875);
+  font-size: .925rem;
+  font-weight: 550;
+}
+#choose:hover, .machine-row .outline:hover { color: var(--background); background: var(--text); }
+#machine p:empty, #console-note:empty, .machine #pad { display: none; }
+#machine #setup-error, #cheats [role=alert] { color: light-dark(#a12331, #ff917d); overflow-wrap: anywhere; }
+.arcade > details { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.arcade > details p { margin: .6rem 0; }
+#drives { margin: .5rem 0 -.4rem; }
+.drive-grid { display: grid; gap: .85rem; margin: .85rem 0 1.25rem; }
+.drive-grid label { display: flex; gap: .75rem; align-items: center; white-space: nowrap; color: var(--body); }
+input, select { accent-color: var(--accent); font: inherit; color: var(--body); min-width: 0; max-width: 100%; }
+.drive-grid input, .drive-grid select { margin-left: auto; width: 73%; }
+input::file-selector-button, select, #command input, #cheats form input {
+  padding: .6rem;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+}
+input::file-selector-button { cursor: pointer; margin-right: .65rem; }
+#drives button { margin-right: .9rem; }
+#drives [type=reset] { color: var(--muted); }
+#drives button:hover { color: var(--background); background: var(--accent); }
+
+/* Player and controls */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  padding: 1.2rem;
+  width: min(43rem, 96%);
+  max-width: 100%;
+  max-height: 100dvh;
+  color: var(--text);
+  border: 0;
+  border-radius: 1.7rem;
+  background: var(--background);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #05060ccc; backdrop-filter: blur(12px); }
+.bar { display: flex; align-items: center; gap: .3rem; margin-bottom: 1rem; }
+.bar strong { font-weight: 500; font-size: 1.45rem; margin-right: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar button { font-size: .95rem; flex: none; }
+#close { color: var(--text); background: var(--surface); }
+#close:hover { color: var(--background); background: var(--text); }
+.screen { position: relative; background: #000; border-radius: .9rem; }
+.screen:has(canvas:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.screen canvas:focus-visible { outline: 0; }
+canvas { display: block; width: 100%; aspect-ratio: 4/3; max-height: 60dvh; object-fit: contain; image-rendering: pixelated; outline-offset: 2px; }
+#status:not(:empty) { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: #030205cc; text-align: center; font-size: 1.2rem; padding: 1rem; border-radius: inherit; }
+#status.loading {
+  background: radial-gradient(ellipse 75% 42% at 50% 112%, #ff986b80, #e7443029 55%, transparent) center top / 100% 100% no-repeat #090a0e;
+}
+#guide { margin: 1rem 0 0; text-align: center; }
+dialog.machine { width: min(50rem, 100%); }
+.machine canvas { touch-action: none; max-height: 58dvh; aspect-ratio: auto; }
+.machine canvas:fullscreen { max-height: none; height: 100%; }
+#console-tools { margin-top: .8rem; font-size: .9rem; }
+#command, #export:not([hidden]), #swap-form:not([hidden]), .console-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+#swap-form p { width: 100%; color: var(--muted); margin: .5rem 0; }
+#swap-form input { flex: 1; }
+#command input, #export select { flex: 1; font-family: var(--mono); }
+#browse { margin-left: auto; }
+#cheats { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .25rem; }
+#cheats form, #cheats li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#cheats form { margin-top: .5rem; }
+#cheats form input { flex: 1; font-size: 1rem; }
+#cheats ul { padding: 0; margin: 0; }
+#cheats li { border-bottom: 1px solid var(--line); }
+#cheats label { font: 1rem var(--mono); color: var(--text); cursor: pointer; padding-block: .6rem; }
+#cheats p { margin: .4rem 0 0; }
+#pad { display: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pad button { min-width: 2.65rem; padding-inline: .55rem; font: 600 .95rem var(--mono); touch-action: none; background: var(--surface); }
+#pad .directions button { border-radius: .9rem; color: var(--text); }
+#pad .actions button { background: var(--tint); }
+#pad button.held { background: var(--accent); color: var(--background); }
+@media (prefers-reduced-motion: no-preference) {
+  .game-art, .play, #choose, .outline { transition: transform .4s var(--ease), background-color .25s, color .25s; }
+  .game:is(:hover, :focus-visible) .game-art { transform: rotate(-7deg) scale(1.08); }
+  .game:is(:hover, :focus-visible) .play { transform: scale(1.1); }
+  .game:active .play { transform: scale(.92); }
+  #status.loading { animation: loading 1.6s ease-in-out alternate infinite; }
+  dialog[open] { animation: open-player .25s var(--ease); }
+}
+@keyframes loading { to { background-position: center bottom; background-size: 135% 145%; } }
+@keyframes open-player { from { opacity: 0; transform: translateY(.7rem); } }
+@media (max-width: 58rem) {
+  .arcade { grid-template-columns: minmax(0, 1fr); }
+  .dos:not([hidden]) + .fc { margin-top: 2rem; }
+  .game { gap: .3rem 1rem; }
+}
+@media (max-width: 42rem) {
+  .arcade .section-heading { margin-bottom: 1rem; }
+  .game { grid-template-columns: 2.8rem 1fr auto; gap: .35rem .8rem; padding-block: 1.2rem; }
+  .play { width: 2.3rem; height: 2.3rem; }
+  .game-name small { font-size: .9rem; }
+  .machine-row, #drop { gap: .6rem; flex-wrap: wrap; }
+  .machine-row > div, #drop > div { flex: 1 1 10rem; }
+  .outline, #choose { padding-inline: .7rem; }
+  .bar { gap: .1rem; margin-bottom: .6rem; }
+  .bar strong { font-size: 1.1rem; }
+  .bar button { padding-inline: .45rem; }
+  #guide { font-size: .85rem; }
+}
+@media (pointer: coarse), (max-width: 42rem) {
+  dialog { padding: .65rem; border-radius: 1.15rem; }
+  #pad { display: flex; justify-content: space-between; align-items: center; gap: .25rem; margin-top: .8rem; }
+  #pad div { display: flex; gap: .2rem; }
+  #pad .directions { display: grid; grid-template-columns: repeat(3,auto); }
+  [data-key=ArrowUp] { grid-column: 2; }
+  [data-key=ArrowLeft] { grid-column: 1; grid-row: 2; }
+  [data-key=ArrowDown] { grid-column: 2; grid-row: 3; }
+  [data-key=ArrowRight] { grid-column: 3; grid-row: 2; }
+  #pad .system { flex-direction: column; }
+  #pad .system button { font-size: .75rem; padding-inline: .25rem; }
+  canvas { max-height: max(38dvh, calc(95dvh - 19rem)); }
+}
+/* Leave the middle of a short landscape screen clear for the game. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 32rem) and (max-height: 32rem) {
+  dialog[open]:not(.machine) {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) 9rem;
+    width: min(100%, 62rem);
+  }
+  .bar, #guide, #cheats { grid-column: 1 / -1; }
+  .bar { margin-bottom: .4rem; }
+  dialog:not(.machine) .screen { grid-area: 2 / 2; align-self: center; }
+  canvas { max-height: calc(100dvh - 6.75rem); }
+  #pad { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: 9rem 1fr 9rem; margin: 0; pointer-events: none; }
+  #pad div { justify-self: center; pointer-events: auto; }
+  #pad div:first-child { grid-area: 1 / 1 / 3 / 2; }
+  #pad div:last-child { grid-area: 1 / 3 / 3 / 4; }
+  #pad .system { grid-area: 1 / 3; flex-direction: row; align-self: end; }
+  #pad .actions:last-child { grid-area: 2 / 3; align-self: start; }
+  #guide { margin-top: .5rem; font-size: .85rem; }
+  dialog:has(#cheats:not([hidden])) canvas { max-height: calc(100dvh - 10rem); }
+  #cheats { margin-top: .25rem; padding-top: 0; }
+}
+@media (max-width: 23rem) {
+  #pad button { min-width: 2.25rem; padding-inline: .3rem; }
+}

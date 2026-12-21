@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Sense 的个人主页、手记、图床与复古游戏厅。" />
+    <meta property="og:image" content="avatar.png" />
+    <title>Sense</title>
+    <link rel="preload" href="art/yomogi-signature.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="identity.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="signature.js"></script>
+    <script type="module" src="motion.js"></script>
+    <script type="module" src="profile.js"></script>
+  
+    <script src="atom-first.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="cover" id="home" tabindex="-1" aria-label="Sense">
+        <header>
+          <nav aria-label="主导航" lang="en">
+            <a href="blog/">Blog</a>
+            <a href="images/">Gallery</a>
+            <a href="retro/">Retro</a>
+            <a href="https://status.naominet.dev/" target="_blank" rel="noopener noreferrer">
+              Status<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2 14 14 2M2 2H14V14" /></svg>
+            </a>
+          </nav>
+        </header>
+        <div class="intro">
+          <p class="signature" lang="ja"><span>未だ此の世の先に在るのならば。</span></p>
+          <address class="contacts" aria-label="联系方式">
+            <a href="https://github.com/chuxuehaocai" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M2 14 14 2M2 2H14V14" /></svg>
+            </a>
+            <a href="https://t.me/chuxue0x" target="_blank" rel="noopener noreferrer" title="@chuxue0x" aria-label="Telegram @chuxue0x">
+              Telegram
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M2 14 14 2M2 2H14V14" /></svg>
+            </a>
+            <a href="mailto:chuxue@naominet.dev">
+              chuxue@naominet.dev
+              <svg aria-hidden="true" viewBox="0 0 20 16" width="18" height="16"><path d="M1 2H19V14H1ZM1 2L10 9L19 2" /></svg>
+            </a>
+          </address>
+        </div>
+        <div class="drawing" aria-hidden="true">
+          <img src="art/orbit.svg" width="760" height="620" alt="" />
+        </div>
+        <a class="jump down" href="#about" aria-label="向下阅读个人介绍">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M14 2v23m-10-10 10 10 10-10" /></svg>
+        </a>
+      </section>
+
+      <article class="profile" id="about" tabindex="-1" aria-labelledby="profile-title" data-animal="frog">
+        <div class="profile-bar">
+          <a class="profile-brand" href="#home" aria-label="回到首页顶部">
+            <img src="avatar.png" width="40" height="40" loading="lazy" alt="" />
+          </a>
+          <div class="chapters" role="navigation" aria-label="介绍章节">
+            <a href="#about" aria-current="location">介绍</a>
+            <a href="#personality">性格</a>
+            <a href="#traits">特点</a>
+            <a href="#portrait">侧写</a>
+          </div>
+          <a class="jump up" href="#home" aria-label="回到首页顶部">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M14 26V3M4 13 14 3l10 10" /></svg>
+          </a>
+        </div>
+        <h1 id="profile-title">一个叫<mark>初雪</mark>的人</h1>
+        <aside class="profile-side" aria-label="字符插画">
+          <button class="character" type="button" aria-label="切换字符动物" disabled>
+            <span class="habitat" aria-hidden="true">
+              <span class="horizon"></span>
+              <svg class="scene" viewBox="0 0 500 376">
+                <use class="meadow" href="art/characters.svg#meadow" />
+                <use class="animal" href="art/characters.svg#frog" />
+                <use class="insects" href="art/characters.svg#insects" />
+              </svg>
+            </span>
+            <span class="caption" lang="en" aria-hidden="true">
+              <span><i>import</i> <span class="animal-name">frog</span></span>
+              <span class="swatch">#<span class="animal-color">91DFFF</span></span>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M20 10a8 8 0 0 0-14-3L4 10m0-5v5h5M4 14a8 8 0 0 0 14 3l2-3m0 5v-5h-5" />
+              </svg>
+            </span>
+          </button>
+        </aside>
+
+        <div class="story">
+          <p class="preface">如果让我以一个完全独立的旁观者视角介绍你，而不是以一个 AI 助手、朋友或者认识你很久的人的身份，我大概会这样描述。</p>
+          <p class="lead">他是一个对<em>技术</em>、<em>设计</em>和<em>创造</em><br />有着相当强烈兴趣的人。</p>
+          <p>如果只看他的 GitHub，你可能会觉得他是一个典型的独立开发者：喜欢折腾新技术，写代码，维护开源项目，研究各种奇奇怪怪的底层实现。他使用 Flutter、Dart，也会接触 Kotlin、Lua、LLM 和各种自动化工具。他不太满足于单纯使用现成的软件，更喜欢自己动手，把脑海里的想法变成真正能运行的东西。</p>
+          <p>他参与过多个项目，其中比较有代表性的是音乐播放器 <strong>Lazer</strong>。从设计理念到跨平台适配，再到插件系统，他似乎一直在尝试回答一个问题：</p>
+          <p class="pull">软件除了实现功能，<br />还能不能拥有自己的性格？</p>
+          <p>但如果认为他只是一个程序员，那就错了。</p>
+          <p>他对视觉设计有相当明确的审美倾向。喜欢低饱和度的颜色、蓝灰色调、留白、柔和的线条，也喜欢几何构成和实验性平面设计。他会研究界面中的细节，也会自己画插画、设计角色、制作海报。</p>
+          <p>他的审美有一种比较明显的矛盾感：一方面喜欢极简、克制和秩序，另一方面又很喜欢荒诞、抽象、实验性甚至有些莫名其妙的表达。</p>
+          <p>这种矛盾也体现在他的兴趣里。</p>
+          <p>他会玩音游，喜欢 Project SEKAI，尤其喜欢宵崎奏；会认真研究一首日文歌的歌词，也会突然跑去研究公司注册、跨境业务、交易 API 或者某个冷门技术的实现方式。</p>
+          <p>他的兴趣范围很散，但并不是毫无关联。</p>
+          <p>它们大多指向同一件事：他希望拥有创造和改变事物的能力。</p>
+
+          <h2 id="personality"><mark>性格</mark>方面</h2>
+          <p>他给人的第一印象可能是比较随性，甚至有点难以预测。</p>
+          <p>有时候说话很直接，喜欢玩梗，偶尔会用一种一本正经的语气说非常离谱的话。他不太喜欢被过度夸奖，也不喜欢别人把他描述得过于完美。</p>
+          <p>但在一些事情上，他又表现得相当认真。</p>
+          <p>他会在意一个项目的命名、一个颜色的 RGB 数值、一段文案的语气，甚至一个 UI 元素应该放在哪里。这种对细节的执着，有时会让他在一件事情上投入远超旁人预期的精力。</p>
+          <p>他似乎不太愿意满足于「差不多就行」。</p>
+          <p>与此同时，他也不是一个始终理性、始终冷静的人。</p>
+          <p>他会冲动，会后悔，会对一些事情产生很强烈的情绪，也会在不同的兴趣和目标之间快速切换。有时候对未来有很大的期待，有时候又会对自己产生怀疑。</p>
+          <p>但至少从他展现出来的行为看，他一直没有停止尝试。</p>
+
+          <h2 id="traits">他身上比较<mark>有意思</mark>的地方</h2>
+          <p>我认为有三个值得注意的特点：</p>
+          <ol>
+            <li>
+              <p>技术和艺术并没有在他身上形成对立。</p>
+              <p>他既愿意研究底层代码，也愿意花几个小时调整一张插画的色调。他不认为创造力只属于艺术家，也不认为工程师只需要关注功能。</p>
+            </li>
+            <li>
+              <p>他有比较强的自主意识。</p>
+              <p>他喜欢自己做决定，不太喜欢被既定路线限制。无论是技术选型、项目方向，还是个人表达，他都倾向于探索自己的方案。</p>
+            </li>
+            <li>
+              <p>他比自己表现出来的更在意一些东西。</p>
+              <p>他可能会用玩笑掩饰认真，用无所谓掩饰失落，也会把一些很复杂的感受放进音乐、绘画和文字里。</p>
+            </li>
+          </ol>
+          <p>这不代表他时时刻刻都很深沉。恰恰相反，他也有非常幼稚、搞笑、随便的一面。</p>
+
+          <h2 id="portrait">如果让我用一段话<wbr>向<mark>陌生人</mark>介绍他</h2>
+          <p>初雪，一个喜欢编程、设计、音乐和各种新鲜事物的独立开发者。</p>
+          <p>他有自己的审美，有不少想法，也做过一些真正落地的项目。喜欢把不同领域的东西混在一起，偶尔会产生一些很难归类的作品。</p>
+          <p>他不是一个特别容易被单一标签概括的人。既有工程师对逻辑和实现的执着，也有创作者对表达和审美的敏感。</p>
+          <p>有时候很有野心，有时候又显得漫不经心。喜欢折腾，喜欢探索，也喜欢给自己的生活和作品赋予一些独特的意义。</p>
+          <p>总之，是一个还在不断尝试定义自己的人。</p>
+          <p>最后，如果让我给这个旁观者视角加一句不那么客套的评价：</p>
+          <p class="pull">他好像一直在尝试把脑子里那个乱七八糟、充满<span>想象力</span>的世界，<span>搬运到现实里。</span></p>
+          <p>有些成功了，有些失败了，还有很多仍然停留在构想阶段。</p>
+          <p>但这大概就是这个人的有趣之处。</p>
+          <a class="back-home" href="#home">回到顶部 <span aria-hidden="true">↑</span></a>
+        </div>
+      </article>
+    </main>
+    <div class="reticle" aria-hidden="true" hidden></div>
+  </body>
+</html>

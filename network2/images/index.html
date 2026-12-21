@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090a0e" data-light="#ffffff" data-dark="#090a0e" />
+    <meta name="description" content="博客的图片目录，按 /images/ 路径直接引用。" />
+    <meta property="og:title" content="图床" />
+    <meta property="og:description" content="博客的图片目录，按 /images/ 路径直接引用。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="canonical" href="../images/" />
+    <link rel="icon" href="../avatar.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title="初雪的手记" href="../feed.xml" />
+    <title>图床</title>
+    <script src="../theme.js"></script>
+    <link rel="preload" href="../art/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../identity.css" />
+    <link rel="stylesheet" href="../blog.css" />
+    <script src="../search.js" defer></script>
+    
+  
+    <script src="../atom-first.js"></script>
+  </head>
+  <body data-section="images">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-brand" href="../" aria-label="返回首页">
+          <img src="../avatar.png" width="40" height="40" alt="" />
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../">首页</a>
+          <a href="../blog/">文章</a>
+          <a href="../images/" aria-current="page">图床</a>
+          <a href="../retro/">游戏</a>
+          <a href="https://status.naominet.dev/" target="_blank" rel="noopener noreferrer">状态<svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-button" href="https://github.com/chuxuehaocai" aria-label="GitHub" title="GitHub"><svg class="icon icon-github" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.64.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.56 4.93.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+            <svg class="icon icon-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon icon-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a8.3 8.3 0 0 0 10.9 10.9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="site-shell">
+      <main class="gallery-page" aria-label="图床">
+    <div class="masthead">
+    <div class="masthead-copy">
+      <h1>图床</h1>
+      <search class="search" hidden>
+        <svg class="icon icon-search" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg>
+        <input type="search" placeholder="搜索文件名" aria-label="搜索文件名" aria-keyshortcuts="/" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="icon-button" aria-label="清空搜索" hidden><svg class="icon icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </search>
+    </div>
+    <div class="orbit" aria-hidden="true">
+    <svg class="emblem" viewBox="0 0 240 240" width="240" height="240">
+      <defs>
+        <linearGradient id="base" x2=".85" y2="1">
+          <stop stop-color="var(--high)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <radialGradient id="front" cx=".85" cy=".95" r="1.1">
+          <stop stop-color="var(--flare)"/><stop offset=".55" stop-color="var(--core)"/><stop offset="1" stop-color="var(--high)"/>
+        </radialGradient>
+        <radialGradient id="fold" cx="0" cy=".85" r="1">
+          <stop stop-color="var(--flare)"/><stop offset=".5" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--core)"/>
+        </radialGradient>
+      </defs>
+      <g transform="rotate(9 120 120)">
+    <g transform="rotate(-23 120 120) translate(12 -22)">
+      <rect class="back-plane" fill="url(#base)" x="18" y="38" width="184" height="156" rx="36"/>
+    </g>
+    <g class="front-plane">
+      <clipPath id="frame"><rect x="40" y="46" width="186" height="156" rx="36"/></clipPath>
+      <g clip-path="url(#frame)">
+        <rect x="40" y="46" width="186" height="156" fill="url(#front)"/>
+        <path class="turn-plane" fill="url(#fold)" d="m40 174 41-43q12-13 26 0l19 19 41-41q13-14 27 0l36 37v65H40Z"/>
+        <path fill="#c1ffba" opacity=".65" d="m40 174 41-43q12-13 26 0l73 73H40Z"/>
+        <circle class="light" fill="#fff" cx="102" cy="90" r="17"/>
+      </g>
+    </g>
+  </g>
+    </svg>
+  </div>
+  </div>
+    <div class="collection-bar">
+      <span class="result-count" role="status" data-unit="张图片">共 10 张图片</span>
+      <span class="copy-status" role="status"></span>
+    </div>
+    <div class="image-bank">
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/18.png">
+      <img data-src="../images/18.png" alt="18.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/18.png" alt="18.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">18.png</span>
+      <span class="image-card-meta">1.2 MB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/18.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/18.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/ZkmCracked.png">
+      <img data-src="../images/ZkmCracked.png" alt="ZkmCracked.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/ZkmCracked.png" alt="ZkmCracked.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">ZkmCracked.png</span>
+      <span class="image-card-meta">42 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/ZkmCracked.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/ZkmCracked.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/ZkmDefault.png">
+      <img data-src="../images/ZkmDefault.png" alt="ZkmDefault.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/ZkmDefault.png" alt="ZkmDefault.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">ZkmDefault.png</span>
+      <span class="image-card-meta">60 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/ZkmDefault.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/ZkmDefault.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/ZkmMail.png">
+      <img data-src="../images/ZkmMail.png" alt="ZkmMail.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/ZkmMail.png" alt="ZkmMail.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">ZkmMail.png</span>
+      <span class="image-card-meta">115 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/ZkmMail.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/ZkmMail.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/ZkmTry.png">
+      <img data-src="../images/ZkmTry.png" alt="ZkmTry.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/ZkmTry.png" alt="ZkmTry.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">ZkmTry.png</span>
+      <span class="image-card-meta">138 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/ZkmTry.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/ZkmTry.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/ZkmWeb.png">
+      <img data-src="../images/ZkmWeb.png" alt="ZkmWeb.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/ZkmWeb.png" alt="ZkmWeb.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">ZkmWeb.png</span>
+      <span class="image-card-meta">289 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/ZkmWeb.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/ZkmWeb.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/end.png">
+      <img data-src="../images/end.png" alt="end.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/end.png" alt="end.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">end.png</span>
+      <span class="image-card-meta">899 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/end.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/end.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/f8fq.png">
+      <img data-src="../images/f8fq.png" alt="f8fq.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/f8fq.png" alt="f8fq.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">f8fq.png</span>
+      <span class="image-card-meta">1.9 MB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/f8fq.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/f8fq.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/wumengxiaotuanti.png">
+      <img data-src="../images/wumengxiaotuanti.png" alt="wumengxiaotuanti.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/wumengxiaotuanti.png" alt="wumengxiaotuanti.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">wumengxiaotuanti.png</span>
+      <span class="image-card-meta">655 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/wumengxiaotuanti.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/wumengxiaotuanti.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+<figure class="image-card">
+    <a class="image-card-preview" href="../images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png">
+      <img data-src="../images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png" alt="小团体.png" loading="lazy" decoding="async" />
+      <noscript><img src="../images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png" alt="小团体.png" loading="lazy" /></noscript>
+      <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <figcaption>
+      <span class="image-card-name">小团体.png</span>
+      <span class="image-card-meta">127 KB</span>
+      <button class="icon-button copy-image" type="button" aria-label="复制图片链接" title="复制图片链接" hidden>
+        <svg class="icon icon-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></svg><svg class="icon icon-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <span class="image-card-path">/images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png</span>
+      <details>
+        <summary>引用代码</summary>
+        <code class="image-card-snippet">&lt;img src=&quot;images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png&quot; alt=&quot;&quot; align=&quot;center&quot;&gt;</code>
+      </details>
+    </figcaption>
+  </figure>
+</div><script src="../gallery.js" defer></script>
+  </main>
+      <footer class="site-footer">
+        <a href="https://github.com/chuxuehaocai">@chuxuehaocai <svg class="icon icon-external" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <a href="../feed.xml"><svg class="icon icon-rss" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M6.5 19a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></svg> 订阅 RSS</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="gold" x2=".4" y2="1">
+      <stop stop-color="#fff38e"/><stop offset=".5" stop-color="#ffbf24"/><stop offset="1" stop-color="#ff743a"/>
+    </linearGradient>
+    <path id="layer" d="M10 22 35 9q5-3 10 0l25 13q8 5 0 10L45 45q-5 3-10 0L10 32q-8-5 0-10Z"/>
+  </defs>
+  <use href="#layer" y="26" fill="#f55a42"/>
+  <use href="#layer" y="13" fill="#ff9881"/>
+  <use href="#layer" fill="url(#gold)"/>
+</svg>

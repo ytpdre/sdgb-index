@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url('art/dm-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Shared by the inner pages and the part of the homepage below the cover. */
+:where(body[data-section], .profile) {
+  --core: #2783ff;
+  --high: #81e6ff;
+  --deep: #254df3;
+  --flare: #c5adff;
+  --accent: light-dark(#175bcb, #91bfff);
+  --ease: cubic-bezier(.2, .78, .23, 1);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+body[data-section="images"] {
+  --core: #00bd94;
+  --high: #96ffcc;
+  --deep: #008181;
+  --flare: #5bedff;
+  --accent: light-dark(#00745e, #63edc3);
+}
+body[data-section="retro"] {
+  --core: #ff831d;
+  --high: #ffe45a;
+  --deep: #f54137;
+  --flare: #ffaada;
+  --accent: light-dark(#ad4600, #ffad6e);
+}
+
+/* The ellipse and the satellites echo the drawing on the cover. */
+.orbit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.86;
+  background:
+    radial-gradient(circle at 16% 65%, var(--high), var(--core) 1.1%, transparent 1.3%),
+    radial-gradient(circle at 77% 78%, var(--flare), var(--deep) 1.9%, transparent 2.1%),
+    radial-gradient(circle at 87% 40%, var(--high), var(--core) .55%, transparent .75%),
+    radial-gradient(ellipse 49% 49% at 51% 55%, color-mix(in srgb, var(--core) 19%, transparent), transparent);
+}
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 29% 5%;
+  border-radius: 100%;
+  border: 1px solid color-mix(in srgb, var(--accent) 53%, transparent);
+  transform: rotate(-15deg);
+  mask-image: linear-gradient(140deg, transparent 14%, black 36%, transparent 54%, black 76%, transparent 99%);
+  z-index: -1;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 14% 16% auto auto;
+  width: 8.5%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, var(--high), var(--core) 55%, var(--flare));
+  mask: radial-gradient(circle at 0 0, transparent 69%, #000 71%) 0 0 / 50% 50% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 69%, #000 71%) 0 100% / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 69%, #000 71%) 100% 0 / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 69%, #000 71%) 100% 100% / 50% 50% no-repeat;
+}
+.emblem { width: 47%; height: auto; overflow: visible; }
+.emblem :is(.back-plane, .front-plane, .turn-plane, .light) { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .emblem .back-plane { animation: gather-back .76s var(--ease) both; }
+  .emblem .front-plane { animation: gather-front .75s .06s var(--ease) both; }
+  .emblem .turn-plane { animation: unfold .74s .14s var(--ease) both; }
+  .emblem .light, .orbit::after { animation: kindle .72s .36s var(--ease) both; }
+  .emblem .details path { stroke-dasharray: 1; animation: write-line .45s .42s var(--ease) both; }
+  .emblem .details path:nth-child(even) { animation-delay: .52s; }
+  .emblem { animation: float 7s 1s ease-in-out infinite; }
+}
+@keyframes gather-back {
+  from { opacity: 0; transform: translate(-18%, 20%) scale(.65) rotate(-16deg); }
+}
+@keyframes gather-front {
+  from { opacity: 0; transform: translate(12%, -18%) scale(.8) rotate(14deg); }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateX(-30%) scaleX(.3); }
+  62% { opacity: 1; transform: scaleX(1.05); }
+}
+@keyframes write-line { from { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes kindle {
+  0% { opacity: 0; transform: scale(.2); }
+  45% { opacity: 1; transform: scale(1.22); filter: drop-shadow(0 0 10px var(--high)); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3%) rotate(2deg); }
+}

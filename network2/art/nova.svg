@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 364" fill="#fff">
+  <defs>
+    <clipPath id="disc"><circle cx="212" cy="184" r="110"/></clipPath>
+    <path id="flare" d="M212 30C212 150 189 184 49 184C189 184 212 202 212 343C212 202 235 184 385 184C235 184 212 150 212 30Z"/>
+  </defs>
+
+  <path d="M0 126H212V184H0ZM94 0H110V126H94Z" fill="#2065fa"/>
+  <path d="M0 184H152L83 234H0Z" fill="#103eae"/>
+  <path d="M78 0H88V126H78ZM0 234H83L0 295Z"/>
+  <path d="M322 74H363L322 115Z" fill="#78aaff"/>
+  <g clip-path="url(#disc)">
+    <path fill="#0a2048" d="M102 74H322V294H102Z"/>
+    <path fill="#2065fa" d="M212 74H322V184H212ZM102 184H212V294H102Z"/>
+    <path d="M102 74H212V184H102Z"/>
+    <path fill="#3479ff" d="M102 184A110 110 0 0 0 212 294V272A88 88 0 0 1 124 184Z"/>
+    <path fill="#78aaff" d="M212 294A110 110 0 0 0 322 184H305A93 93 0 0 1 212 277Z"/>
+  </g>
+  <use href="#flare"/>
+  <path fill="#000" d="M102 184H212V74C207 154 189 179 102 184Z"/>
+  <g fill="none" stroke="#fff" stroke-width=".8">
+    <circle cx="212" cy="184" r="110"/>
+    <ellipse cx="212" cy="184" rx="201" ry="40" transform="rotate(-26 212 184)"/>
+    <path d="M212 0V354M34 184H420M102 74H373M322 22V259M102 294H268M46 15L296 317"/>
+    <path d="M51 308L363 74" stroke="#5897ff"/>
+    <path d="M238 55A132 132 0 0 1 344 184M212 316A132 132 0 0 1 80 184" stroke="#5897ff" stroke-width="2"/>
+    <path d="M212 326A142 142 0 0 0 354 184" stroke-dasharray="1 7" stroke-width="5"/>
+    <path d="M381 184V275H322V307M312 275H332M322 265V285"/>
+  </g>
+  <path d="M99 71h6v6h-6zM319 181h6v6h-6zM378 181h6v6h-6zM209 291h6v6h-6z"/>
+  <path d="M209 181h6v6h-6zM377 271h8v8h-8zM318 70h8v8h-8z" fill="#5897ff"/>
+</svg>
