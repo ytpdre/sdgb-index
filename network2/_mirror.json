@@ -1,7 +1,7 @@
 {
  "site": "naominet.dev",
- "version": "20261221d",
- "built_at": "2026-12-21T13:28:29",
+ "version": "20261221f",
+ "built_at": "2026-12-21",
  "source_host": "https://naominet.dev",
  "pages": "https://ytpdre.github.io/sdgb-index/network2/",
  "atomgit": "https://atomgit.com/aztcd/Music-game-collection/tree/main/arcade/sega/gekichumai/maimai/blog",
@@ -21,5 +21,15 @@
     "_parts/d357b97b2f_freedoom.jsdos/p005"
    ]
   }
- }
+ },
+ "status_offline": true,
+ "parts_strategy": [
+  "atomgit-contents(primary)",
+  "atomgit-parts",
+  "github-pages-same-origin",
+  "github-mirror-proxy",
+  "cache-storage",
+  "zh-fallback"
+ ],
+ "files": 73
 }
