@@ -1,10 +1,10 @@
 /* naominet.dev 完全离线镜像 · Service Worker
  * 策略：AtomGit 内容源优先(主源) -> GitHub Pages 同源兜底 -> Cache Storage -> 中文兜底页
- * 版本：20261221a
+ * 版本：20261221b
  */
 'use strict';
 
-var VERSION = '20261221a';
+var VERSION = '20261221b';
 var SCOPE = self.registration.scope;              // https://<host>/<base>/network2/
 var SCOPE_PATH = new URL(SCOPE).pathname;         // /<base>/network2/
 var CACHE = 'nmn2-atom-' + VERSION;
@@ -14,12 +14,15 @@ var GH_PROXY = [
   'https://gh-proxy.com/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network2/',
   'https://ghfast.top/https://raw.githubusercontent.com/ytpdre/sdgb-index/main/network2/'
 ];
-var ATOM_MAX = 900 * 1024;        // Contents API 单文件走 base64 的上限
-var T_ATOM = 4000;                // AtomGit 单请求超时
+var ATOM_MAX = 3 * 1024 * 1024;   // Contents API 单文件走 base64 的上限（实测 2MB 稳定）
+var T_ATOM = 6000;                // AtomGit 单请求超时
 var T_SAME = 9000;                // 同源 GitHub Pages 超时
 
 /* 构建期内联的文件表：rel -> [size, ctype] */
-var FILES = {"index.html":[10548,"text/html; charset=utf-8"],"signature.js":[1865,"application/javascript; charset=utf-8"],"styles.css":[15068,"text/css; charset=utf-8"],"avatar.png":[122937,"image/png"],"motion.js":[1311,"application/javascript; charset=utf-8"],"profile.js":[2251,"application/javascript; charset=utf-8"],"identity.css":[3704,"text/css; charset=utf-8"],"feed.xml":[2819,"application/xml; charset=utf-8"],"theme.js":[1154,"application/javascript; charset=utf-8"],"blog.css":[20577,"text/css; charset=utf-8"],"search.js":[2189,"application/javascript; charset=utf-8"],"gallery.js":[1675,"application/javascript; charset=utf-8"],"giscus.js":[2496,"application/javascript; charset=utf-8"],"atom-first.js":[2409,"application/javascript; charset=utf-8"],"blog/index.html":[11804,"text/html; charset=utf-8"],"blog/how-to-reverse-sdgb-in-5-minutes/index.html":[17862,"text/html; charset=utf-8"],"blog/sense/index.html":[11004,"text/html; charset=utf-8"],"blog/hello-world/index.html":[5917,"text/html; charset=utf-8"],"blog/18bd/index.html":[10357,"text/html; charset=utf-8"],"blog/sdgb/index.html":[22542,"text/html; charset=utf-8"],"blog/%E9%9A%8F%E7%AC%94/index.html":[7110,"text/html; charset=utf-8"],"blog/zkm/index.html":[20657,"text/html; charset=utf-8"],"images/index.html":[19714,"text/html; charset=utf-8"],"images/f8fq.png":[2010173,"image/png"],"images/wumengxiaotuanti.png":[670895,"image/png"],"images/ZkmCracked.png":[43373,"image/png"],"images/%E5%B0%8F%E5%9B%A2%E4%BD%93.png":[130524,"image/png"],"images/end.png":[920080,"image/png"],"images/ZkmTry.png":[141060,"image/png"],"images/18.png":[1280579,"image/png"],"images/ZkmMail.png":[118186,"image/png"],"images/ZkmWeb.png":[295480,"image/png"],"images/ZkmDefault.png":[61365,"image/png"],"retro/index.html":[13599,"text/html; charset=utf-8"],"retro/retro.css":[11009,"text/css; charset=utf-8"],"retro/launcher.js":[1558,"application/javascript; charset=utf-8"],"retro/player.js":[8331,"application/javascript; charset=utf-8"],"retro/dosbox.js":[9497,"application/javascript; charset=utf-8"],"retro/engines.js":[4668,"application/javascript; charset=utf-8"],"retro/cheats.js":[3807,"application/javascript; charset=utf-8"],"retro/games/freedoom-license.txt":[1614,"text/plain; charset=utf-8"],"retro/games/boom-source.zip":[995971,"application/zip"],"retro/games/bloom.jsdos":[8949,"application/zip"],"retro/games/freedoom.jsdos":[10700524,"application/zip"],"retro/games/orchard.nes":[24592,"application/octet-stream"],"retro/games/solar.jsdos":[6611,"application/zip"],"retro/games/starfall.nes":[24592,"application/octet-stream"],"retro/vendor/emulators.txt":[18092,"text/plain; charset=utf-8"],"retro/vendor/jsnes.txt":[10758,"text/plain; charset=utf-8"],"retro/vendor/jsnes.js":[149608,"application/javascript; charset=utf-8"],"retro/vendor/emulators.js":[90841,"application/javascript; charset=utf-8"],"retro/vendor/wdosbox.wasm":[1459535,"application/wasm"],"retro/vendor/wdosbox.js":[114763,"application/javascript; charset=utf-8"],"art/orbit.svg":[3030,"image/svg+xml"],"art/characters.svg":[4853,"image/svg+xml"],"art/yomogi-signature.woff2":[38020,"font/woff2"],"art/dm-sans.woff2":[62724,"font/woff2"],"art/nova.svg":[1700,"image/svg+xml"],"art/guides.svg":[1741,"image/svg+xml"],"art/notes/chat.svg":[539,"image/svg+xml"],"art/notes/layers.svg":[496,"image/svg+xml"],"art/notes/terminal.svg":[576,"image/svg+xml"],"art/notes/pencil.svg":[750,"image/svg+xml"]};
+var FILES = {"index.html":[10548,"text/html; charset=utf-8"],"signature.js":[1865,"application/javascript; charset=utf-8"],"styles.css":[15068,"text/css; charset=utf-8"],"avatar.png":[122937,"image/png"],"motion.js":[1311,"application/javascript; charset=utf-8"],"profile.js":[2251,"application/javascript; charset=utf-8"],"identity.css":[3704,"text/css; charset=utf-8"],"feed.xml":[2819,"application/xml; charset=utf-8"],"theme.js":[1154,"application/javascript; charset=utf-8"],"blog.css":[20577,"text/css; charset=utf-8"],"search.js":[2189,"application/javascript; charset=utf-8"],"gallery.js":[1675,"application/javascript; charset=utf-8"],"giscus.js":[2496,"application/javascript; charset=utf-8"],"atom-first.js":[2409,"application/javascript; charset=utf-8"],"_mirror.json":[4976,"application/json; charset=utf-8"],"404.html":[607,"text/html; charset=utf-8"],"blog/index.html":[11804,"text/html; charset=utf-8"],"blog/how-to-reverse-sdgb-in-5-minutes/index.html":[17862,"text/html; charset=utf-8"],"blog/sense/index.html":[11004,"text/html; charset=utf-8"],"blog/hello-world/index.html":[5917,"text/html; charset=utf-8"],"blog/18bd/index.html":[10357,"text/html; charset=utf-8"],"blog/sdgb/index.html":[22542,"text/html; charset=utf-8"],"blog/zkm/index.html":[20657,"text/html; charset=utf-8"],"blog/随笔/index.html":[7110,"text/html; charset=utf-8"],"images/index.html":[19714,"text/html; charset=utf-8"],"images/f8fq.png":[2010173,"image/png"],"images/wumengxiaotuanti.png":[670895,"image/png"],"images/ZkmCracked.png":[43373,"image/png"],"images/end.png":[920080,"image/png"],"images/ZkmTry.png":[141060,"image/png"],"images/18.png":[1280579,"image/png"],"images/ZkmMail.png":[118186,"image/png"],"images/ZkmWeb.png":[295480,"image/png"],"images/ZkmDefault.png":[61365,"image/png"],"images/小团体.png":[130524,"image/png"],"retro/index.html":[13599,"text/html; charset=utf-8"],"retro/retro.css":[11009,"text/css; charset=utf-8"],"retro/launcher.js":[1558,"application/javascript; charset=utf-8"],"retro/player.js":[8331,"application/javascript; charset=utf-8"],"retro/dosbox.js":[9497,"application/javascript; charset=utf-8"],"retro/engines.js":[4668,"application/javascript; charset=utf-8"],"retro/cheats.js":[3807,"application/javascript; charset=utf-8"],"retro/games/freedoom-license.txt":[1614,"text/plain; charset=utf-8"],"retro/games/boom-source.zip":[995971,"application/zip"],"retro/games/bloom.jsdos":[8949,"application/zip"],"retro/games/freedoom.jsdos":[10700524,"application/zip"],"retro/games/orchard.nes":[24592,"application/octet-stream"],"retro/games/solar.jsdos":[6611,"application/zip"],"retro/games/starfall.nes":[24592,"application/octet-stream"],"retro/vendor/emulators.txt":[18092,"text/plain; charset=utf-8"],"retro/vendor/jsnes.txt":[10758,"text/plain; charset=utf-8"],"retro/vendor/jsnes.js":[149608,"application/javascript; charset=utf-8"],"retro/vendor/emulators.js":[90841,"application/javascript; charset=utf-8"],"retro/vendor/wdosbox.wasm":[1459535,"application/wasm"],"retro/vendor/wdosbox.js":[114763,"application/javascript; charset=utf-8"],"art/orbit.svg":[3030,"image/svg+xml"],"art/characters.svg":[4853,"image/svg+xml"],"art/yomogi-signature.woff2":[38020,"font/woff2"],"art/dm-sans.woff2":[62724,"font/woff2"],"art/nova.svg":[1700,"image/svg+xml"],"art/guides.svg":[1741,"image/svg+xml"],"art/notes/chat.svg":[539,"image/svg+xml"],"art/notes/layers.svg":[496,"image/svg+xml"],"art/notes/terminal.svg":[576,"image/svg+xml"],"art/notes/pencil.svg":[750,"image/svg+xml"],"_parts/d357b97b2f_freedoom.jsdos/p000":[2097152,"application/octet-stream"],"_parts/d357b97b2f_freedoom.jsdos/p001":[2097152,"application/octet-stream"],"_parts/d357b97b2f_freedoom.jsdos/p002":[2097152,"application/octet-stream"],"_parts/d357b97b2f_freedoom.jsdos/p003":[2097152,"application/octet-stream"],"_parts/d357b97b2f_freedoom.jsdos/p004":[2097152,"application/octet-stream"],"_parts/d357b97b2f_freedoom.jsdos/p005":[214764,"application/octet-stream"]};
+
+/* 超大文件分片表（AtomGit Contents API 逐片取回后本地拼接，规避单文件上限） */
+var PARTS = {"retro/games/freedoom.jsdos":{"s":10700524,"p":["_parts/d357b97b2f_freedoom.jsdos/p000","_parts/d357b97b2f_freedoom.jsdos/p001","_parts/d357b97b2f_freedoom.jsdos/p002","_parts/d357b97b2f_freedoom.jsdos/p003","_parts/d357b97b2f_freedoom.jsdos/p004","_parts/d357b97b2f_freedoom.jsdos/p005"]}};
 
 var MIME = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8',
@@ -107,6 +110,36 @@ function fetchAtom(rel) {
   }).catch(function () { try { release(); } catch (e) {} return null; });
 }
 
+/* 超大文件：按分片走 AtomGit Contents API，本地拼接为同源响应 */
+function fetchParts(rel) {
+  var meta = PARTS[rel];
+  if (!meta || !meta.p || !meta.p.length) return Promise.resolve(null);
+  return Promise.all(meta.p.map(function (p) { return fetchAtom(p); }))
+    .then(function (rs) {
+      if (!rs.length || rs.some(function (r) { return !r; })) return null;
+      return Promise.all(rs.map(function (r) { return r.arrayBuffer(); }))
+        .then(function (bufs) {
+          var total = 0, i;
+          for (i = 0; i < bufs.length; i++) total += bufs[i].byteLength;
+          if (total !== meta.s) return null;
+          var out = new Uint8Array(total), off = 0;
+          for (i = 0; i < bufs.length; i++) {
+            out.set(new Uint8Array(bufs[i]), off);
+            off += bufs[i].byteLength;
+          }
+          return new Response(out, {
+            status: 200,
+            headers: {
+              'Content-Type': mimeOf(rel),
+              'Content-Length': String(total),
+              'X-NMN-Source': 'atomgit-parts',
+              'X-NMN-Path': rel
+            }
+          });
+        });
+    }).catch(function () { return null; });
+}
+
 /* 大文件走 AtomGit blob（无 CORS 时自动失败，回落同源） */
 function fetchAtomBlob(rel) {
   var rec = FILES[rel];
@@ -179,7 +212,12 @@ function resolveAsset(rel, acceptHtml) {
       var a = await fetchAtom(list[i]);
       if (a) return { res: a, rel: list[i], src: 'atomgit-contents' };
     }
-    // 1b) AtomGit blob（大文件）
+    // 1b) AtomGit 分片拼接（超大文件）
+    for (var q = 0; q < list.length; q++) {
+      var pt = await fetchParts(list[q]);
+      if (pt) return { res: pt, rel: list[q], src: 'atomgit-parts' };
+    }
+    // 1c) AtomGit blob（大文件直链，CORS 不通时自动跳过）
     for (var j = 0; j < list.length; j++) {
       var ab = await fetchAtomBlob(list[j]);
       if (ab) return { res: ab, rel: list[j], src: 'atomgit-blob' };
@@ -201,7 +239,7 @@ function resolveAsset(rel, acceptHtml) {
   return p;
 }
 
-var stats = { atom: 0, blob: 0, github: 0, proxy: 0, cache: 0, miss: 0, bytes: 0 };
+var stats = { atom: 0, parts: 0, blob: 0, github: 0, proxy: 0, cache: 0, miss: 0, bytes: 0 };
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -271,6 +309,7 @@ self.addEventListener('fetch', function (e) {
       var body = await got.res.arrayBuffer();
       stats.bytes += body.byteLength;
       if (got.src === 'atomgit-contents') stats.atom++;
+      else if (got.src === 'atomgit-parts') stats.parts++;
       else if (got.src === 'atomgit-blob') stats.blob++;
       else if (got.src === 'github') stats.github++;
       else stats.proxy++;
