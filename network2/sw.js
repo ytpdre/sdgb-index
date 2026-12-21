@@ -1,10 +1,10 @@
 /* naominet.dev 完全离线镜像 · Service Worker
  * 策略：AtomGit 内容源优先(主源) -> GitHub Pages 同源兜底 -> Cache Storage -> 中文兜底页
- * 版本：20261221e
+ * 版本：20261221f
  */
 'use strict';
 
-var VERSION = '20261221e';
+var VERSION = '20261221f';
 var SCOPE = self.registration.scope;              // https://<host>/<base>/network2/
 var SCOPE_PATH = new URL(SCOPE).pathname;         // /<base>/network2/
 var CACHE = 'nmn2-atom-' + VERSION;
@@ -104,7 +104,7 @@ function fetchAtom(rel) {
         'Content-Length': String(buf.length),
         'Cache-Control': 'public, max-age=172800',
         'X-NMN-Source': 'atomgit-contents',
-        'X-NMN-Path': rel
+        'X-NMN-Path': encPath(rel)
       }
     });
   }).catch(function () { try { release(); } catch (e) {} return null; });
@@ -133,7 +133,7 @@ function fetchParts(rel) {
               'Content-Type': mimeOf(rel),
               'Content-Length': String(total),
               'X-NMN-Source': 'atomgit-parts',
-              'X-NMN-Path': rel
+              'X-NMN-Path': encPath(rel)
             }
           });
         });
@@ -152,7 +152,7 @@ function fetchAtomBlob(rel) {
         if (!b.byteLength) return null;
         return new Response(b, {
           status: 200,
-          headers: { 'Content-Type': mimeOf(rel), 'X-NMN-Source': 'atomgit-blob', 'X-NMN-Path': rel }
+          headers: { 'Content-Type': mimeOf(rel), 'X-NMN-Source': 'atomgit-blob', 'X-NMN-Path': encPath(rel) }
         });
       });
     }).catch(function () { return null; });
@@ -177,7 +177,7 @@ function proxyFetch(rel) {
           if (!b.byteLength) return next();
           return new Response(b, {
             status: 200,
-            headers: { 'Content-Type': mimeOf(rel), 'X-NMN-Source': 'github-proxy', 'X-NMN-Path': rel }
+            headers: { 'Content-Type': mimeOf(rel), 'X-NMN-Source': 'github-proxy', 'X-NMN-Path': encPath(rel) }
           });
         });
       }).catch(function () { return next(); });
@@ -324,7 +324,7 @@ self.addEventListener('fetch', function (e) {
           'Content-Type': mimeOf(got.rel),
           'Content-Length': String(body.byteLength),
           'X-NMN-Source': got.src,
-          'X-NMN-Path': got.rel,
+          'X-NMN-Path': encPath(got.rel),
           'Cache-Control': 'public, max-age=172800'
         }
       });
@@ -343,8 +343,8 @@ self.addEventListener('fetch', function (e) {
     return new Response('', { status: 503, headers: { 'X-NMN-Source': 'unavailable' } });
    } catch (err) {
     stats.err = String((err && err.message) || err);
-    return new Response('SWERR ' + stats.err, {
-      status: 200,
+    return new Response('资源取回失败', {
+      status: 503,
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-NMN-Source': 'error' }
     });
    }
