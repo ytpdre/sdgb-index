@@ -1,10 +1,10 @@
 /* naominet.dev 完全离线镜像 · Service Worker
  * 策略：AtomGit 内容源优先(主源) -> GitHub Pages 同源兜底 -> Cache Storage -> 中文兜底页
- * 版本：20261221b
+ * 版本：20261221d
  */
 'use strict';
 
-var VERSION = '20261221b';
+var VERSION = '20261221d';
 var SCOPE = self.registration.scope;              // https://<host>/<base>/network2/
 var SCOPE_PATH = new URL(SCOPE).pathname;         // /<base>/network2/
 var CACHE = 'nmn2-atom-' + VERSION;
@@ -276,6 +276,8 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
+  // 自身脚本不能被拦截，否则浏览器无法检查 SW 更新
+  if (url.pathname === SCOPE_PATH + 'sw.js' || url.pathname === SCOPE_PATH + 'sw.min.js') return;
 
   var rel = url.pathname.slice(SCOPE_PATH.length);
   // pathname 保留百分号编码，统一归一化为解码形式，保证 FILES 表（中文路径）可命中
