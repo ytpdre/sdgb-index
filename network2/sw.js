@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '20261221g';
+var VERSION = '20261221h';
 var SCOPE = self.registration.scope;              // https://<host>/<base>/network2/
 var SCOPE_PATH = new URL(SCOPE).pathname;         // /<base>/network2/
 var CACHE = 'nmn2-atom-' + VERSION;
@@ -187,12 +187,13 @@ function proxyFetch(rel) {
 
 /* ---------- 路径变体 ---------- */
 function variants(rel) {
-  var out = [rel];
+  var out = [];
   if (rel.slice(-1) === '/') {
-    out.push(rel + 'index.html');
+    out.push(rel + 'index.html', rel);
   } else if (!/\.[a-z0-9]{2,5}$/i.test(rel)) {
-    out.push(rel + '/index.html');
-    out.push(rel + '.html');
+    out.push(rel + '/index.html', rel + '.html', rel);
+  } else {
+    out.push(rel);
   }
   return out;
 }
@@ -328,7 +329,8 @@ self.addEventListener('fetch', function (e) {
           'Cache-Control': 'public, max-age=172800'
         }
       });
-      cache.put(key, out.clone()).catch(function () {});
+      // 镜像站返回的 HTML 不落缓存，避免代理错误页被固化
+      if (!(isNav && got.src === 'github-proxy')) cache.put(key, out.clone()).catch(function () {});
       return out;
     }
 
